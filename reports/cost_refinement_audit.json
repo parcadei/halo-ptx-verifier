@@ -1,0 +1,1275 @@
+{
+  "cost_observer_cegar": {
+    "cases": {
+      "cta_bijection_observer_vs_l2_thrash": {
+        "alias": {
+          "observation": {
+            "outer_kv_mib": 1,
+            "total_ctas": 256
+          },
+          "status": "sat",
+          "x": {
+            "concurrent_heads": 1,
+            "inner_qdo_mib": 8,
+            "l2_working_set_mib": 9,
+            "outer_kv_mib": 1,
+            "policy": "accept",
+            "total_ctas": 256
+          },
+          "y": {
+            "concurrent_heads": 16,
+            "inner_qdo_mib": 4,
+            "l2_working_set_mib": 65,
+            "outer_kv_mib": 1,
+            "policy": "reject",
+            "total_ctas": 256
+          }
+        },
+        "catalog": [
+          {
+            "cost": 1,
+            "name": "inner_qdo_size_only"
+          },
+          {
+            "cost": 2,
+            "name": "l2_working_set_and_cap"
+          },
+          {
+            "cost": 3,
+            "name": "full_cta_wave_schedule"
+          }
+        ],
+        "post_refinement": {
+          "status": "unsat",
+          "witness": null
+        },
+        "probe": {
+          "cost": 2,
+          "name": "l2_working_set_and_cap",
+          "x": {
+            "exceeds_l2_cap": 0,
+            "l2_working_set_mib": 9
+          },
+          "y": {
+            "exceeds_l2_cap": 1,
+            "l2_working_set_mib": 65
+          }
+        },
+        "refinement_checks": [
+          {
+            "cost": 1,
+            "name": "inner_qdo_size_only",
+            "status": "sat"
+          },
+          {
+            "cost": 2,
+            "name": "l2_working_set_and_cap",
+            "status": "unsat"
+          }
+        ],
+        "universe": "L2-blind CTA-count and outer-tile observer aliases an in-L2 schedule (<= 50 MiB) with a head-fastest grid reordering that overflows H200's 50 MiB L2."
+      },
+      "fp8_tflops_observer_vs_cast_and_fast_accum": {
+        "alias": {
+          "observation": {
+            "peak_fp8_tflops": 989
+          },
+          "status": "sat",
+          "x": {
+            "extra_cast_hbm_mib": 0,
+            "peak_fp8_tflops": 989,
+            "policy": "accept",
+            "use_fast_accum": 1
+          },
+          "y": {
+            "extra_cast_hbm_mib": 128,
+            "peak_fp8_tflops": 989,
+            "policy": "reject",
+            "use_fast_accum": 0
+          }
+        },
+        "catalog": [
+          {
+            "cost": 1,
+            "name": "fast_accum_only"
+          },
+          {
+            "cost": 2,
+            "name": "fast_accum_and_cast_bytes"
+          },
+          {
+            "cost": 3,
+            "name": "full_fp8_kernel_profile"
+          }
+        ],
+        "post_refinement": {
+          "status": "unsat",
+          "witness": null
+        },
+        "probe": {
+          "cost": 2,
+          "name": "fast_accum_and_cast_bytes",
+          "x": {
+            "extra_cast_hbm_mib": 0,
+            "use_fast_accum": 1
+          },
+          "y": {
+            "extra_cast_hbm_mib": 128,
+            "use_fast_accum": 0
+          }
+        },
+        "refinement_checks": [
+          {
+            "cost": 1,
+            "name": "fast_accum_only",
+            "status": "sat"
+          },
+          {
+            "cost": 2,
+            "name": "fast_accum_and_cast_bytes",
+            "status": "unsat"
+          }
+        ],
+        "universe": "Peak-FP8-TFLOPS observer aliases a fast fused use_fast_accum=True FP8 kernel (extra_cast_hbm_mib=0) with a slow unfused use_fast_accum=False FP8 kernel paying standalone quantize/transpose HBM traffic."
+      },
+      "hbm_observer_vs_pipe_demotion": {
+        "alias": {
+          "observation": {
+            "hbm_bytes": 16
+          },
+          "status": "sat",
+          "x": {
+            "hbm_bytes": 16,
+            "pipe_class": 1,
+            "policy": "accept",
+            "spill_bytes": 0
+          },
+          "y": {
+            "hbm_bytes": 16,
+            "pipe_class": 0,
+            "policy": "reject",
+            "spill_bytes": 64
+          }
+        },
+        "catalog": [
+          {
+            "cost": 1,
+            "name": "pipe_class_only"
+          },
+          {
+            "cost": 2,
+            "name": "pipe_class_and_spill_bytes"
+          },
+          {
+            "cost": 3,
+            "name": "full_ptx_profile"
+          }
+        ],
+        "post_refinement": {
+          "status": "unsat",
+          "witness": null
+        },
+        "probe": {
+          "cost": 2,
+          "name": "pipe_class_and_spill_bytes",
+          "x": {
+            "pipe_class": 1,
+            "spill_bytes": 0
+          },
+          "y": {
+            "pipe_class": 0,
+            "spill_bytes": 64
+          }
+        },
+        "refinement_checks": [
+          {
+            "cost": 1,
+            "name": "pipe_class_only",
+            "status": "sat"
+          },
+          {
+            "cost": 2,
+            "name": "pipe_class_and_spill_bytes",
+            "status": "unsat"
+          }
+        ],
+        "universe": "Single-axis HBM traffic observer aliases a fast BF16 WGMMA kernel (pipe_class=1, spill_bytes=0) with a slow pipe-demoted FP32 CUDA-core kernel (pipe_class=0, spill_bytes=64)."
+      },
+      "synthetic_dp_observer_vs_regime_reachability": {
+        "alias": {
+          "observation": {
+            "synthetic_dp_gain_pct": 1
+          },
+          "status": "sat",
+          "x": {
+            "layer_variance_bps": 250,
+            "live_vram_gib": 150,
+            "policy": "accept",
+            "synthetic_dp_gain_pct": 1,
+            "tier_reachable": 1
+          },
+          "y": {
+            "layer_variance_bps": 0,
+            "live_vram_gib": 102,
+            "policy": "reject",
+            "synthetic_dp_gain_pct": 1,
+            "tier_reachable": 0
+          }
+        },
+        "catalog": [
+          {
+            "cost": 1,
+            "name": "tier_reachability_only"
+          },
+          {
+            "cost": 2,
+            "name": "regime_reachability_and_variance"
+          },
+          {
+            "cost": 3,
+            "name": "full_regime_profile"
+          }
+        ],
+        "post_refinement": {
+          "status": "unsat",
+          "witness": null
+        },
+        "probe": {
+          "cost": 2,
+          "name": "regime_reachability_and_variance",
+          "x": {
+            "is_heterogeneous": 1,
+            "tier_reachable": 1
+          },
+          "y": {
+            "is_heterogeneous": 0,
+            "tier_reachable": 0
+          }
+        },
+        "refinement_checks": [
+          {
+            "cost": 1,
+            "name": "tier_reachability_only",
+            "status": "sat"
+          },
+          {
+            "cost": 2,
+            "name": "regime_reachability_and_variance",
+            "status": "unsat"
+          }
+        ],
+        "universe": "Reachability-blind synthetic DP observer aliases an active heterogeneous checkpoint stack (>= 141 GiB, variance > 0) with a dead or homogeneous stack."
+      }
+    },
+    "solver": {
+      "memory_max_size": 512,
+      "timeout": 2000
+    }
+  },
+  "hardware": {
+    "bf16_wgmma_tflops": 989.0,
+    "fp32_cuda_tflops": 67.0,
+    "hbm_bw_gbps": 4800.0,
+    "hbm_cap_bytes": 151397597184,
+    "l2_cap_bytes": 52428800,
+    "name": "H200_SXM",
+    "pipe_demotion_ratio": 14.761,
+    "reg_cap_per_thread": 128,
+    "sm_count": 132
+  },
+  "ptx_calibration_sm90": [
+    {
+      "ffma_ops": 4,
+      "file": "track01__masked_softmax_backward.ptx",
+      "kernel_name": "masked_softmax_backward",
+      "ldg_ops": 14,
+      "local_spills": 0,
+      "regs_per_thread": null,
+      "regs_source": "uncalibrated_ptx_only",
+      "scalar_b16_io": 8,
+      "smem_bytes": null,
+      "spill_bytes": 0,
+      "target_arch": "sm_90a",
+      "virtual_regs_total": 119,
+      "wgmma_ops": 0
+    },
+    {
+      "ffma_ops": 131,
+      "file": "track02__softcap_cross_entropy.ptx",
+      "kernel_name": "softcap_cross_entropy",
+      "ldg_ops": 18,
+      "local_spills": 0,
+      "regs_per_thread": null,
+      "regs_source": "uncalibrated_ptx_only",
+      "scalar_b16_io": 33,
+      "smem_bytes": null,
+      "spill_bytes": 0,
+      "target_arch": "sm_90a",
+      "virtual_regs_total": 965,
+      "wgmma_ops": 0
+    },
+    {
+      "ffma_ops": 32,
+      "file": "track03__moe_gather_reduce.ptx",
+      "kernel_name": "moe_gather_reduce",
+      "ldg_ops": 40,
+      "local_spills": 0,
+      "regs_per_thread": null,
+      "regs_source": "uncalibrated_ptx_only",
+      "scalar_b16_io": 40,
+      "smem_bytes": null,
+      "spill_bytes": 0,
+      "target_arch": "sm_90a",
+      "virtual_regs_total": 253,
+      "wgmma_ops": 0
+    },
+    {
+      "ffma_ops": 14,
+      "file": "track04__fused_add_rmsnorm.ptx",
+      "kernel_name": "fused_add_rmsnorm",
+      "ldg_ops": 40,
+      "local_spills": 0,
+      "regs_per_thread": null,
+      "regs_source": "uncalibrated_ptx_only",
+      "scalar_b16_io": 72,
+      "smem_bytes": null,
+      "spill_bytes": 0,
+      "target_arch": "sm_90a",
+      "virtual_regs_total": 376,
+      "wgmma_ops": 0
+    },
+    {
+      "ffma_ops": 32,
+      "file": "track04__half_rope_qk.ptx",
+      "kernel_name": "half_rope_qk",
+      "ldg_ops": 48,
+      "local_spills": 0,
+      "regs_per_thread": null,
+      "regs_source": "uncalibrated_ptx_only",
+      "scalar_b16_io": 64,
+      "smem_bytes": null,
+      "spill_bytes": 0,
+      "target_arch": "sm_90a",
+      "virtual_regs_total": 511,
+      "wgmma_ops": 0
+    },
+    {
+      "ffma_ops": 14,
+      "file": "track05__zero_centered_rmsnorm.ptx",
+      "kernel_name": "zero_centered_rmsnorm",
+      "ldg_ops": 24,
+      "local_spills": 0,
+      "regs_per_thread": null,
+      "regs_source": "uncalibrated_ptx_only",
+      "scalar_b16_io": 40,
+      "smem_bytes": null,
+      "spill_bytes": 0,
+      "target_arch": "sm_90a",
+      "virtual_regs_total": 253,
+      "wgmma_ops": 0
+    },
+    {
+      "ffma_ops": 0,
+      "file": "track06__fused_relu2.ptx",
+      "kernel_name": "fused_relu2",
+      "ldg_ops": 16,
+      "local_spills": 0,
+      "regs_per_thread": null,
+      "regs_source": "uncalibrated_ptx_only",
+      "scalar_b16_io": 32,
+      "smem_bytes": null,
+      "spill_bytes": 0,
+      "target_arch": "sm_90a",
+      "virtual_regs_total": 187,
+      "wgmma_ops": 0
+    },
+    {
+      "ffma_ops": 0,
+      "file": "track06__moe_route_histogram.ptx",
+      "kernel_name": "moe_route_histogram",
+      "ldg_ops": 8,
+      "local_spills": 0,
+      "regs_per_thread": null,
+      "regs_source": "uncalibrated_ptx_only",
+      "scalar_b16_io": 0,
+      "smem_bytes": null,
+      "spill_bytes": 0,
+      "target_arch": "sm_90a",
+      "virtual_regs_total": 583,
+      "wgmma_ops": 0
+    }
+  ],
+  "retrospective_10case": {
+    "cases": [
+      {
+        "case_id": "neg1_toeplitz_onchip",
+        "description": "On-chip 16-pass FP32 FFMA + 2D gather Toeplitz bias fusion bypassing Hopper WGMMA fast path despite 170x HBM materialization reduction.",
+        "expected_verdict": "REJECT",
+        "failed_gates": [
+          "pipe_and_register_gate",
+          "critical_path_pareto_gate"
+        ],
+        "gates": {
+          "critical_path_pareto_gate": {
+            "gate": "critical_path_pareto_gate",
+            "metrics": {
+              "active_hot_path_gain_pct": 0.0,
+              "baseline_critical_path_us": 430.0,
+              "baseline_host_syncs": 0,
+              "candidate_critical_path_us": 1160.0,
+              "candidate_host_syncs": 0,
+              "regressions": [
+                "pipe/register axis regressed",
+                "critical-path latency regressed (430.0 -> 1160.0 us)"
+              ],
+              "strict_wins": [],
+              "vram_delta_gib": 0.0
+            },
+            "passed": false,
+            "reason": "REJECT: Pareto dominance violated (pipe/register axis regressed; critical-path latency regressed (430.0 -> 1160.0 us))"
+          },
+          "l2_reuse_distance_gate": {
+            "gate": "l2_reuse_distance_gate",
+            "metrics": {
+              "baseline_inner_ws_mib": 4.0,
+              "baseline_total_ws_mib": 5.0,
+              "candidate_inner_ws_mib": 4.0,
+              "candidate_total_ws_mib": 5.0,
+              "inner_to_outer_ratio": 128.0,
+              "l2_cap_mib": 50.0
+            },
+            "passed": true,
+            "reason": "PASS: inner-loop L2 working set 4.0 MiB <= 50.0 MiB"
+          },
+          "pipe_and_register_gate": {
+            "gate": "pipe_and_register_gate",
+            "metrics": {
+              "baseline_floor_us": 447.392,
+              "baseline_regs": 96,
+              "baseline_spill_bytes": 0,
+              "candidate_active_cta_tiles": null,
+              "candidate_floor_us": 2.621,
+              "candidate_regs": 160,
+              "candidate_spill_bytes": 64,
+              "fp8_slow_unfused": false,
+              "reg_cap": 128,
+              "sm_count": 132,
+              "wave_underfill": false,
+              "wgmma_to_ffma": true
+            },
+            "passed": false,
+            "reason": "REJECT: wgmma_to_ffma pipe demotion (14.8x compute cliff); register spill regression (0 -> 64 B); occupancy cliff regression (160 > 128 regs/thread); bypasses verified tensor-core fast path"
+          },
+          "regime_reachability_gate": {
+            "gate": "regime_reachability_gate",
+            "metrics": {
+              "effective_alpha": 1.0,
+              "hbm_cap_gib": 141.0,
+              "homogeneous_collapse": false,
+              "layer_cost_variance": 0.0,
+              "live_peak_vram_gib": 102.0,
+              "requires_heterogeneity": false,
+              "target_tier_trigger_gib": 0.0,
+              "tier_unreachable": false
+            },
+            "passed": true,
+            "reason": "PASS: active regime reachable (alpha=1.00)"
+          }
+        },
+        "live_h200_outcome": "2.6-2.8x slower (4K: 10,185 -> 3,936 tok/s; 8K: 11,197 -> 3,974 tok/s)",
+        "matched": true,
+        "name": "On-chip Toeplitz bias",
+        "verdict": "REJECT"
+      },
+      {
+        "case_id": "neg2_dkv_reorder_grid",
+        "description": "CTA grid bijection switching from k_blk-fastest to head-fastest, multiplying concurrent inner-loop (Q, dO) L2 working set by H_Q=32 at S=8K.",
+        "expected_verdict": "REJECT",
+        "failed_gates": [
+          "l2_reuse_distance_gate",
+          "critical_path_pareto_gate"
+        ],
+        "gates": {
+          "critical_path_pareto_gate": {
+            "gate": "critical_path_pareto_gate",
+            "metrics": {
+              "active_hot_path_gain_pct": 0.0,
+              "baseline_critical_path_us": 900.0,
+              "baseline_host_syncs": 0,
+              "candidate_critical_path_us": 910.0,
+              "candidate_host_syncs": 0,
+              "regressions": [
+                "L2 working-set axis regressed",
+                "critical-path latency regressed (900.0 -> 910.0 us)"
+              ],
+              "strict_wins": [],
+              "vram_delta_gib": 0.0
+            },
+            "passed": false,
+            "reason": "REJECT: Pareto dominance violated (L2 working-set axis regressed; critical-path latency regressed (900.0 -> 910.0 us))"
+          },
+          "l2_reuse_distance_gate": {
+            "gate": "l2_reuse_distance_gate",
+            "metrics": {
+              "baseline_inner_ws_mib": 4.0,
+              "baseline_total_ws_mib": 5.0,
+              "candidate_inner_ws_mib": 128.0,
+              "candidate_total_ws_mib": 128.031,
+              "inner_to_outer_ratio": 128.0,
+              "l2_cap_mib": 50.0
+            },
+            "passed": false,
+            "reason": "REJECT: inner-loop L2 working set 128.0 MiB exceeds 50.0 MiB L2 cap (baseline 4.0 MiB)"
+          },
+          "pipe_and_register_gate": {
+            "gate": "pipe_and_register_gate",
+            "metrics": {
+              "baseline_floor_us": 55.924,
+              "baseline_regs": 96,
+              "baseline_spill_bytes": 0,
+              "candidate_active_cta_tiles": null,
+              "candidate_floor_us": 55.924,
+              "candidate_regs": 96,
+              "candidate_spill_bytes": 0,
+              "fp8_slow_unfused": false,
+              "reg_cap": 128,
+              "sm_count": 132,
+              "wave_underfill": false,
+              "wgmma_to_ffma": false
+            },
+            "passed": true,
+            "reason": "PASS: WGMMA pipe, zero-spill invariant, wave occupancy, and <=128 reg ceiling preserved"
+          },
+          "regime_reachability_gate": {
+            "gate": "regime_reachability_gate",
+            "metrics": {
+              "effective_alpha": 1.0,
+              "hbm_cap_gib": 141.0,
+              "homogeneous_collapse": false,
+              "layer_cost_variance": 0.0,
+              "live_peak_vram_gib": 102.0,
+              "requires_heterogeneity": false,
+              "target_tier_trigger_gib": 0.0,
+              "tier_unreachable": false
+            },
+            "passed": true,
+            "reason": "PASS: active regime reachable (alpha=1.00)"
+          }
+        },
+        "live_h200_outcome": "-1.06% slower @ 8K (11,260 -> 11,141 tok/s), neutral @ 4K",
+        "matched": true,
+        "name": "Head-first dKV grid",
+        "verdict": "REJECT"
+      },
+      {
+        "case_id": "neg3_laminar_dp_tier2",
+        "description": "Exact laminar tree-knapsack DP + inverted TIER_2 checkpointing on homogeneous transformer stack operating at 101.83 GiB < 141 GiB H200 HBM capacity.",
+        "expected_verdict": "REJECT",
+        "failed_gates": [
+          "regime_reachability_gate",
+          "critical_path_pareto_gate"
+        ],
+        "gates": {
+          "critical_path_pareto_gate": {
+            "gate": "critical_path_pareto_gate",
+            "metrics": {
+              "active_hot_path_gain_pct": 0.0,
+              "baseline_critical_path_us": 1000.0,
+              "baseline_host_syncs": 0,
+              "candidate_critical_path_us": 1000.0,
+              "candidate_host_syncs": 0,
+              "regressions": [
+                "regime reachability/heterogeneity failed"
+              ],
+              "strict_wins": [],
+              "vram_delta_gib": 0.0
+            },
+            "passed": false,
+            "reason": "REJECT: Pareto dominance violated (regime reachability/heterogeneity failed)"
+          },
+          "l2_reuse_distance_gate": {
+            "gate": "l2_reuse_distance_gate",
+            "metrics": {
+              "baseline_inner_ws_mib": 4.0,
+              "baseline_total_ws_mib": 5.0,
+              "candidate_inner_ws_mib": 4.0,
+              "candidate_total_ws_mib": 5.0,
+              "inner_to_outer_ratio": 128.0,
+              "l2_cap_mib": 50.0
+            },
+            "passed": true,
+            "reason": "PASS: inner-loop L2 working set 4.0 MiB <= 50.0 MiB"
+          },
+          "pipe_and_register_gate": {
+            "gate": "pipe_and_register_gate",
+            "metrics": {
+              "baseline_floor_us": 55.924,
+              "baseline_regs": 96,
+              "baseline_spill_bytes": 0,
+              "candidate_active_cta_tiles": null,
+              "candidate_floor_us": 55.924,
+              "candidate_regs": 96,
+              "candidate_spill_bytes": 0,
+              "fp8_slow_unfused": false,
+              "reg_cap": 128,
+              "sm_count": 132,
+              "wave_underfill": false,
+              "wgmma_to_ffma": false
+            },
+            "passed": true,
+            "reason": "PASS: WGMMA pipe, zero-spill invariant, wave occupancy, and <=128 reg ceiling preserved"
+          },
+          "regime_reachability_gate": {
+            "gate": "regime_reachability_gate",
+            "metrics": {
+              "effective_alpha": 0.0,
+              "hbm_cap_gib": 141.0,
+              "homogeneous_collapse": true,
+              "layer_cost_variance": 0.0,
+              "live_peak_vram_gib": 101.83,
+              "requires_heterogeneity": true,
+              "target_tier_trigger_gib": 141.0,
+              "tier_unreachable": true
+            },
+            "passed": false,
+            "reason": "REJECT: target tier unreachable (V_peak 101.83 GiB < V_trigger 141.00 GiB => alpha=0); homogeneous layer stack collapse (layer_cost_variance=0 => exact DP equals greedy)"
+          }
+        },
+        "live_h200_outcome": "0.0% live gain (4K: 4,869 vs 4,852; 16K: 4,073 vs 4,072; 32K: 3,410 vs 3,404 tok/s)",
+        "matched": true,
+        "name": "Laminar checkpoint scheduling",
+        "verdict": "REJECT"
+      },
+      {
+        "case_id": "neg4_fp8_unfused_slow_accum",
+        "description": "Rowwise FP8 linear path with use_fast_accum=False (halving Hopper FP8 Tensor-Core throughput back to BF16) plus standalone bf16->fp8 quantize/transpose HBM passes despite -30.5 GiB VRAM savings.",
+        "expected_verdict": "REJECT",
+        "failed_gates": [
+          "pipe_and_register_gate",
+          "critical_path_pareto_gate"
+        ],
+        "gates": {
+          "critical_path_pareto_gate": {
+            "gate": "critical_path_pareto_gate",
+            "metrics": {
+              "active_hot_path_gain_pct": 0.0,
+              "baseline_critical_path_us": 1000.0,
+              "baseline_host_syncs": 0,
+              "candidate_critical_path_us": 1182.0,
+              "candidate_host_syncs": 0,
+              "regressions": [
+                "pipe/register axis regressed",
+                "critical-path latency regressed (1000.0 -> 1182.0 us)"
+              ],
+              "strict_wins": [
+                "vram_delta -30.5 GiB"
+              ],
+              "vram_delta_gib": -30.5
+            },
+            "passed": false,
+            "reason": "REJECT: Pareto dominance violated (pipe/register axis regressed; critical-path latency regressed (1000.0 -> 1182.0 us))"
+          },
+          "l2_reuse_distance_gate": {
+            "gate": "l2_reuse_distance_gate",
+            "metrics": {
+              "baseline_inner_ws_mib": 4.0,
+              "baseline_total_ws_mib": 5.0,
+              "candidate_inner_ws_mib": 4.0,
+              "candidate_total_ws_mib": 5.0,
+              "inner_to_outer_ratio": 128.0,
+              "l2_cap_mib": 50.0
+            },
+            "passed": true,
+            "reason": "PASS: inner-loop L2 working set 4.0 MiB <= 50.0 MiB"
+          },
+          "pipe_and_register_gate": {
+            "gate": "pipe_and_register_gate",
+            "metrics": {
+              "baseline_floor_us": 55.924,
+              "baseline_regs": 96,
+              "baseline_spill_bytes": 0,
+              "candidate_active_cta_tiles": null,
+              "candidate_floor_us": 83.886,
+              "candidate_regs": 96,
+              "candidate_spill_bytes": 0,
+              "fp8_slow_unfused": true,
+              "reg_cap": 128,
+              "sm_count": 132,
+              "wave_underfill": false,
+              "wgmma_to_ffma": false
+            },
+            "passed": false,
+            "reason": "REJECT: fp8 slow-accum + unfused cast regression (use_fast_accum=False, +128.0 MiB cast HBM)"
+          },
+          "regime_reachability_gate": {
+            "gate": "regime_reachability_gate",
+            "metrics": {
+              "effective_alpha": 1.0,
+              "hbm_cap_gib": 141.0,
+              "homogeneous_collapse": false,
+              "layer_cost_variance": 0.0,
+              "live_peak_vram_gib": 134.2,
+              "requires_heterogeneity": false,
+              "target_tier_trigger_gib": 0.0,
+              "tier_unreachable": false
+            },
+            "passed": true,
+            "reason": "PASS: active regime reachable (alpha=1.00)"
+          }
+        },
+        "live_h200_outcome": "-15.4% @ 4kx6 (19,697 -> 16,667 tok/s), -26.4% @ 4kx1 (16,865 -> 12,417 tok/s), -30.5 GiB",
+        "matched": true,
+        "name": "Unfused rowwise FP8 (slow accumulation)",
+        "verdict": "REJECT"
+      },
+      {
+        "case_id": "neg5_quack_evt_t4096",
+        "description": "The 128x192 pingpong EVT grid has 1,632 CTAs, but its 32 M-tiles do not amortize the persistent prologue.",
+        "expected_verdict": "REJECT",
+        "failed_gates": [
+          "critical_path_pareto_gate",
+          "gate_b"
+        ],
+        "gates": {
+          "critical_path_pareto_gate": {
+            "gate": "critical_path_pareto_gate",
+            "metrics": {
+              "active_hot_path_gain_pct": 0.0,
+              "baseline_critical_path_us": 1000.0,
+              "baseline_host_syncs": 0,
+              "candidate_critical_path_us": 1034.2,
+              "candidate_host_syncs": 0,
+              "regressions": [
+                "critical-path latency regressed (1000.0 -> 1034.2 us)"
+              ],
+              "strict_wins": [],
+              "vram_delta_gib": 0.0
+            },
+            "passed": false,
+            "reason": "REJECT: Pareto dominance violated (critical-path latency regressed (1000.0 -> 1034.2 us))"
+          },
+          "gate_b": {
+            "gate": "gate_b",
+            "metrics": {
+              "cta_tiles_2d": 1632,
+              "m_tiles": 32,
+              "n_tiles": 51,
+              "projected_vram_bytes": 68719476736,
+              "vram_cap_bytes": 135291469824,
+              "wave_occupancy_pct": 95.1,
+              "wave_slots": 1716
+            },
+            "passed": false,
+            "reason": "REJECT: 128-row pingpong EVT needs at least 64 M-tiles"
+          },
+          "l2_reuse_distance_gate": {
+            "gate": "l2_reuse_distance_gate",
+            "metrics": {
+              "baseline_inner_ws_mib": 4.0,
+              "baseline_total_ws_mib": 5.0,
+              "candidate_inner_ws_mib": 4.0,
+              "candidate_total_ws_mib": 5.0,
+              "inner_to_outer_ratio": 128.0,
+              "l2_cap_mib": 50.0
+            },
+            "passed": true,
+            "reason": "PASS: inner-loop L2 working set 4.0 MiB <= 50.0 MiB"
+          },
+          "pipe_and_register_gate": {
+            "gate": "pipe_and_register_gate",
+            "metrics": {
+              "baseline_floor_us": 55.924,
+              "baseline_regs": 96,
+              "baseline_spill_bytes": 0,
+              "candidate_active_cta_tiles": null,
+              "candidate_floor_us": 41.943,
+              "candidate_regs": 128,
+              "candidate_spill_bytes": 0,
+              "fp8_slow_unfused": false,
+              "reg_cap": 128,
+              "sm_count": 132,
+              "wave_underfill": false,
+              "wgmma_to_ffma": false
+            },
+            "passed": true,
+            "reason": "PASS: WGMMA pipe, zero-spill invariant, wave occupancy, and <=128 reg ceiling preserved"
+          },
+          "regime_reachability_gate": {
+            "gate": "regime_reachability_gate",
+            "metrics": {
+              "effective_alpha": 1.0,
+              "hbm_cap_gib": 141.0,
+              "homogeneous_collapse": false,
+              "layer_cost_variance": 0.0,
+              "live_peak_vram_gib": 64.0,
+              "requires_heterogeneity": false,
+              "target_tier_trigger_gib": 0.0,
+              "tier_unreachable": false
+            },
+            "passed": true,
+            "reason": "PASS: active regime reachable (alpha=1.00)"
+          }
+        },
+        "live_h200_outcome": "-3.3% slower @ 4kx1 (17,063 -> 16,498 tok/s) with only 32 M-tiles to amortize the EVT prologue",
+        "matched": true,
+        "name": "Pingpong EVT @ T=4096 (4kx1)",
+        "verdict": "REJECT"
+      },
+      {
+        "case_id": "pos1_causal_target_seal",
+        "description": "Zero-sync CPU metadata seal (weakref + version/ptr/shape/stride) eliminating per-step GPU->CPU synchronization stalls with zero kernel or L2 regression.",
+        "expected_verdict": "ADMIT",
+        "failed_gates": [],
+        "gates": {
+          "critical_path_pareto_gate": {
+            "gate": "critical_path_pareto_gate",
+            "metrics": {
+              "active_hot_path_gain_pct": 5.0,
+              "baseline_critical_path_us": 1000.0,
+              "baseline_host_syncs": 3,
+              "candidate_critical_path_us": 952.0,
+              "candidate_host_syncs": 0,
+              "regressions": [],
+              "strict_wins": [
+                "host_syncs 3->0",
+                "critical_path_us 1000.0->952.0",
+                "hot_path_gain +5.0%"
+              ],
+              "vram_delta_gib": 0.0
+            },
+            "passed": true,
+            "reason": "PASS: strict multi-axis Pareto win (host_syncs 3->0, critical_path_us 1000.0->952.0, hot_path_gain +5.0%)"
+          },
+          "l2_reuse_distance_gate": {
+            "gate": "l2_reuse_distance_gate",
+            "metrics": {
+              "baseline_inner_ws_mib": 4.0,
+              "baseline_total_ws_mib": 5.0,
+              "candidate_inner_ws_mib": 4.0,
+              "candidate_total_ws_mib": 5.0,
+              "inner_to_outer_ratio": 128.0,
+              "l2_cap_mib": 50.0
+            },
+            "passed": true,
+            "reason": "PASS: inner-loop L2 working set 4.0 MiB <= 50.0 MiB"
+          },
+          "pipe_and_register_gate": {
+            "gate": "pipe_and_register_gate",
+            "metrics": {
+              "baseline_floor_us": 55.924,
+              "baseline_regs": 96,
+              "baseline_spill_bytes": 0,
+              "candidate_active_cta_tiles": null,
+              "candidate_floor_us": 55.924,
+              "candidate_regs": 96,
+              "candidate_spill_bytes": 0,
+              "fp8_slow_unfused": false,
+              "reg_cap": 128,
+              "sm_count": 132,
+              "wave_underfill": false,
+              "wgmma_to_ffma": false
+            },
+            "passed": true,
+            "reason": "PASS: WGMMA pipe, zero-spill invariant, wave occupancy, and <=128 reg ceiling preserved"
+          },
+          "regime_reachability_gate": {
+            "gate": "regime_reachability_gate",
+            "metrics": {
+              "effective_alpha": 1.0,
+              "hbm_cap_gib": 141.0,
+              "homogeneous_collapse": false,
+              "layer_cost_variance": 0.0,
+              "live_peak_vram_gib": 64.0,
+              "requires_heterogeneity": false,
+              "target_tier_trigger_gib": 0.0,
+              "tier_unreachable": false
+            },
+            "passed": true,
+            "reason": "PASS: active regime reachable (alpha=1.00)"
+          }
+        },
+        "live_h200_outcome": "+5.0% warm @ 1024x1, +2.8% @ 4096x1",
+        "matched": true,
+        "name": "Causal target metadata seal",
+        "verdict": "ADMIT"
+      },
+      {
+        "case_id": "pos2_opt_gpt_oss",
+        "description": "Active hot-path dispatch optimization and live memory reduction preserving WGMMA occupancy and inner-loop L2 locality.",
+        "expected_verdict": "ADMIT",
+        "failed_gates": [],
+        "gates": {
+          "critical_path_pareto_gate": {
+            "gate": "critical_path_pareto_gate",
+            "metrics": {
+              "active_hot_path_gain_pct": 47.6,
+              "baseline_critical_path_us": 1000.0,
+              "baseline_host_syncs": 1,
+              "candidate_critical_path_us": 678.0,
+              "candidate_host_syncs": 0,
+              "regressions": [],
+              "strict_wins": [
+                "host_syncs 1->0",
+                "critical_path_us 1000.0->678.0",
+                "hot_path_gain +47.6%",
+                "vram_delta -17.1 GiB"
+              ],
+              "vram_delta_gib": -17.1
+            },
+            "passed": true,
+            "reason": "PASS: strict multi-axis Pareto win (host_syncs 1->0, critical_path_us 1000.0->678.0, hot_path_gain +47.6%, vram_delta -17.1 GiB)"
+          },
+          "l2_reuse_distance_gate": {
+            "gate": "l2_reuse_distance_gate",
+            "metrics": {
+              "baseline_inner_ws_mib": 4.0,
+              "baseline_total_ws_mib": 5.0,
+              "candidate_inner_ws_mib": 4.0,
+              "candidate_total_ws_mib": 5.0,
+              "inner_to_outer_ratio": 128.0,
+              "l2_cap_mib": 50.0
+            },
+            "passed": true,
+            "reason": "PASS: inner-loop L2 working set 4.0 MiB <= 50.0 MiB"
+          },
+          "pipe_and_register_gate": {
+            "gate": "pipe_and_register_gate",
+            "metrics": {
+              "baseline_floor_us": 55.924,
+              "baseline_regs": 96,
+              "baseline_spill_bytes": 0,
+              "candidate_active_cta_tiles": null,
+              "candidate_floor_us": 55.924,
+              "candidate_regs": 96,
+              "candidate_spill_bytes": 0,
+              "fp8_slow_unfused": false,
+              "reg_cap": 128,
+              "sm_count": 132,
+              "wave_underfill": false,
+              "wgmma_to_ffma": false
+            },
+            "passed": true,
+            "reason": "PASS: WGMMA pipe, zero-spill invariant, wave occupancy, and <=128 reg ceiling preserved"
+          },
+          "regime_reachability_gate": {
+            "gate": "regime_reachability_gate",
+            "metrics": {
+              "effective_alpha": 1.0,
+              "hbm_cap_gib": 141.0,
+              "homogeneous_collapse": false,
+              "layer_cost_variance": 0.0,
+              "live_peak_vram_gib": 96.0,
+              "requires_heterogeneity": false,
+              "target_tier_trigger_gib": 0.0,
+              "tier_unreachable": false
+            },
+            "passed": true,
+            "reason": "PASS: active regime reachable (alpha=1.00)"
+          }
+        },
+        "live_h200_outcome": "+47.6% @ 1024x1, +7.0% and -17.1 GiB @ 1024x8",
+        "matched": true,
+        "name": "Hot-path dispatch",
+        "verdict": "ADMIT"
+      },
+      {
+        "case_id": "pos3_quack_evt_t24576",
+        "description": "The 128x192 pingpong EVT grid has 9,792 CTAs and 192 M-tiles, enough to fill waves and amortize the prologue.",
+        "expected_verdict": "ADMIT",
+        "failed_gates": [],
+        "gates": {
+          "critical_path_pareto_gate": {
+            "gate": "critical_path_pareto_gate",
+            "metrics": {
+              "active_hot_path_gain_pct": 4.0,
+              "baseline_critical_path_us": 1000.0,
+              "baseline_host_syncs": 0,
+              "candidate_critical_path_us": 961.3,
+              "candidate_host_syncs": 0,
+              "regressions": [],
+              "strict_wins": [
+                "critical_path_us 1000.0->961.3",
+                "hot_path_gain +4.0%",
+                "vram_delta -33.5 GiB"
+              ],
+              "vram_delta_gib": -33.5
+            },
+            "passed": true,
+            "reason": "PASS: strict multi-axis Pareto win (critical_path_us 1000.0->961.3, hot_path_gain +4.0%, vram_delta -33.5 GiB)"
+          },
+          "gate_b": {
+            "gate": "gate_b",
+            "metrics": {
+              "cta_tiles_2d": 9792,
+              "m_tiles": 192,
+              "n_tiles": 51,
+              "projected_vram_bytes": 67108864000,
+              "vram_cap_bytes": 135291469824,
+              "wave_occupancy_pct": 98.91,
+              "wave_slots": 9900
+            },
+            "passed": true,
+            "reason": "PASS: Gate B"
+          },
+          "l2_reuse_distance_gate": {
+            "gate": "l2_reuse_distance_gate",
+            "metrics": {
+              "baseline_inner_ws_mib": 4.0,
+              "baseline_total_ws_mib": 5.0,
+              "candidate_inner_ws_mib": 4.0,
+              "candidate_total_ws_mib": 5.0,
+              "inner_to_outer_ratio": 128.0,
+              "l2_cap_mib": 50.0
+            },
+            "passed": true,
+            "reason": "PASS: inner-loop L2 working set 4.0 MiB <= 50.0 MiB"
+          },
+          "pipe_and_register_gate": {
+            "gate": "pipe_and_register_gate",
+            "metrics": {
+              "baseline_floor_us": 55.924,
+              "baseline_regs": 96,
+              "baseline_spill_bytes": 0,
+              "candidate_active_cta_tiles": null,
+              "candidate_floor_us": 41.943,
+              "candidate_regs": 128,
+              "candidate_spill_bytes": 0,
+              "fp8_slow_unfused": false,
+              "reg_cap": 128,
+              "sm_count": 132,
+              "wave_underfill": false,
+              "wgmma_to_ffma": false
+            },
+            "passed": true,
+            "reason": "PASS: WGMMA pipe, zero-spill invariant, wave occupancy, and <=128 reg ceiling preserved"
+          },
+          "regime_reachability_gate": {
+            "gate": "regime_reachability_gate",
+            "metrics": {
+              "effective_alpha": 1.0,
+              "hbm_cap_gib": 141.0,
+              "homogeneous_collapse": false,
+              "layer_cost_variance": 0.0,
+              "live_peak_vram_gib": 96.0,
+              "requires_heterogeneity": false,
+              "target_tier_trigger_gib": 0.0,
+              "tier_unreachable": false
+            },
+            "passed": true,
+            "reason": "PASS: active regime reachable (alpha=1.00)"
+          }
+        },
+        "live_h200_outcome": "+4.0% @ 4kx6 (19,167 -> 19,939 tok/s), -33.5 GiB VRAM",
+        "matched": true,
+        "name": "Pingpong EVT @ T=24576 (4kx6)",
+        "verdict": "ADMIT"
+      },
+      {
+        "case_id": "pos4_fp8_fused_fast_accum",
+        "description": "Rowwise FP8 linear path with use_fast_accum=True, fused SwiGLU+quantize, and zero-copy colwise transpose-quantize on interior layers [2..N-3] at T=24576 (4kx6). The cost model uses a 13.8% active hot-path gain.",
+        "expected_verdict": "ADMIT",
+        "failed_gates": [],
+        "gates": {
+          "critical_path_pareto_gate": {
+            "gate": "critical_path_pareto_gate",
+            "metrics": {
+              "active_hot_path_gain_pct": 13.8,
+              "baseline_critical_path_us": 1000.0,
+              "baseline_host_syncs": 0,
+              "candidate_critical_path_us": 878.7,
+              "candidate_host_syncs": 0,
+              "regressions": [],
+              "strict_wins": [
+                "critical_path_us 1000.0->878.7",
+                "hot_path_gain +13.8%",
+                "vram_delta -33.5 GiB"
+              ],
+              "vram_delta_gib": -33.5
+            },
+            "passed": true,
+            "reason": "PASS: strict multi-axis Pareto win (critical_path_us 1000.0->878.7, hot_path_gain +13.8%, vram_delta -33.5 GiB)"
+          },
+          "gate_b": {
+            "gate": "gate_b",
+            "metrics": {
+              "cta_tiles_2d": 14592,
+              "m_tiles": 192,
+              "n_tiles": 76,
+              "projected_vram_bytes": 41339060224,
+              "vram_cap_bytes": 135291469824,
+              "wave_occupancy_pct": 99.59,
+              "wave_slots": 14652
+            },
+            "passed": true,
+            "reason": "PASS: Gate B"
+          },
+          "l2_reuse_distance_gate": {
+            "gate": "l2_reuse_distance_gate",
+            "metrics": {
+              "baseline_inner_ws_mib": 4.0,
+              "baseline_total_ws_mib": 5.0,
+              "candidate_inner_ws_mib": 4.0,
+              "candidate_total_ws_mib": 5.0,
+              "inner_to_outer_ratio": 128.0,
+              "l2_cap_mib": 50.0
+            },
+            "passed": true,
+            "reason": "PASS: inner-loop L2 working set 4.0 MiB <= 50.0 MiB"
+          },
+          "pipe_and_register_gate": {
+            "gate": "pipe_and_register_gate",
+            "metrics": {
+              "baseline_floor_us": 55.924,
+              "baseline_regs": 96,
+              "baseline_spill_bytes": 0,
+              "candidate_active_cta_tiles": null,
+              "candidate_floor_us": 27.962,
+              "candidate_regs": 128,
+              "candidate_spill_bytes": 0,
+              "fp8_slow_unfused": false,
+              "reg_cap": 128,
+              "sm_count": 132,
+              "wave_underfill": false,
+              "wgmma_to_ffma": false
+            },
+            "passed": true,
+            "reason": "PASS: WGMMA pipe, zero-spill invariant, wave occupancy, and <=128 reg ceiling preserved"
+          },
+          "regime_reachability_gate": {
+            "gate": "regime_reachability_gate",
+            "metrics": {
+              "effective_alpha": 1.0,
+              "hbm_cap_gib": 141.0,
+              "homogeneous_collapse": false,
+              "layer_cost_variance": 0.0,
+              "live_peak_vram_gib": 72.0,
+              "requires_heterogeneity": false,
+              "target_tier_trigger_gib": 0.0,
+              "tier_unreachable": false
+            },
+            "passed": true,
+            "reason": "PASS: active regime reachable (alpha=1.00)"
+          }
+        },
+        "live_h200_outcome": "4kx6 throughput: 16,667 (unfused) -> 22,053 (fused) tok/s (+32.3%); modeled hot-path gain: +13.8%; 7/7 checks PASS",
+        "matched": true,
+        "name": "Fused FP8 (fast accumulation)",
+        "verdict": "ADMIT"
+      },
+      {
+        "case_id": "pos5_fp8_frozen_lora_inkling",
+        "description": "Pre-quantized frozen-base FP8 LoRA (zero weight quantize cost, use_fast_accum=True) on dense projections (alpha_dense=0.15 on MoE).",
+        "expected_verdict": "ADMIT",
+        "failed_gates": [],
+        "gates": {
+          "critical_path_pareto_gate": {
+            "gate": "critical_path_pareto_gate",
+            "metrics": {
+              "active_hot_path_gain_pct": 0.6,
+              "baseline_critical_path_us": 1000.0,
+              "baseline_host_syncs": 0,
+              "candidate_critical_path_us": 994.2,
+              "candidate_host_syncs": 0,
+              "regressions": [],
+              "strict_wins": [
+                "critical_path_us 1000.0->994.2",
+                "hot_path_gain +0.6%"
+              ],
+              "vram_delta_gib": 0.0
+            },
+            "passed": true,
+            "reason": "PASS: strict multi-axis Pareto win (critical_path_us 1000.0->994.2, hot_path_gain +0.6%)"
+          },
+          "gate_b": {
+            "gate": "gate_b",
+            "metrics": {
+              "cta_tiles_2d": 1152,
+              "m_tiles": 32,
+              "n_tiles": 36,
+              "projected_vram_bytes": 117896852275,
+              "vram_cap_bytes": 135291469824,
+              "wave_occupancy_pct": 96.97,
+              "wave_slots": 1188
+            },
+            "passed": true,
+            "reason": "PASS: Gate B"
+          },
+          "l2_reuse_distance_gate": {
+            "gate": "l2_reuse_distance_gate",
+            "metrics": {
+              "baseline_inner_ws_mib": 4.0,
+              "baseline_total_ws_mib": 5.0,
+              "candidate_inner_ws_mib": 4.0,
+              "candidate_total_ws_mib": 5.0,
+              "inner_to_outer_ratio": 128.0,
+              "l2_cap_mib": 50.0
+            },
+            "passed": true,
+            "reason": "PASS: inner-loop L2 working set 4.0 MiB <= 50.0 MiB"
+          },
+          "pipe_and_register_gate": {
+            "gate": "pipe_and_register_gate",
+            "metrics": {
+              "baseline_floor_us": 55.924,
+              "baseline_regs": 96,
+              "baseline_spill_bytes": 0,
+              "candidate_active_cta_tiles": null,
+              "candidate_floor_us": 41.943,
+              "candidate_regs": 96,
+              "candidate_spill_bytes": 0,
+              "fp8_slow_unfused": false,
+              "reg_cap": 128,
+              "sm_count": 132,
+              "wave_underfill": false,
+              "wgmma_to_ffma": false
+            },
+            "passed": true,
+            "reason": "PASS: WGMMA pipe, zero-spill invariant, wave occupancy, and <=128 reg ceiling preserved"
+          },
+          "regime_reachability_gate": {
+            "gate": "regime_reachability_gate",
+            "metrics": {
+              "effective_alpha": 0.15,
+              "hbm_cap_gib": 141.0,
+              "homogeneous_collapse": false,
+              "layer_cost_variance": 0.0,
+              "live_peak_vram_gib": 109.8,
+              "requires_heterogeneity": false,
+              "target_tier_trigger_gib": 0.0,
+              "tier_unreachable": false
+            },
+            "passed": true,
+            "reason": "PASS: active regime reachable (alpha=0.15)"
+          }
+        },
+        "live_h200_outcome": "End-to-end throughput: 11,326 (baseline) -> 11,392 (FP8 LoRA) tok/s (1.0058x, +0.6%); 100% PASS",
+        "matched": true,
+        "name": "Frozen-base FP8 LoRA",
+        "verdict": "ADMIT"
+      }
+    ],
+    "hardware": {
+      "bf16_wgmma_tflops": 989.0,
+      "fp32_cuda_tflops": 67.0,
+      "hbm_bw_gbps": 4800.0,
+      "hbm_cap_bytes": 151397597184,
+      "l2_cap_bytes": 52428800,
+      "name": "H200_SXM",
+      "pipe_demotion_ratio": 14.761,
+      "reg_cap_per_thread": 128,
+      "sm_count": 132
+    },
+    "summary": {
+      "accuracy": 1.0,
+      "correct": 10,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "gpu_cost_usd": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "total": 10,
+      "true_negatives": 5,
+      "true_positives": 5
+    }
+  }
+}

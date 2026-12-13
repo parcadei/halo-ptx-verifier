@@ -1,0 +1,1817 @@
+{
+  "findings": [
+    {
+      "code": "TRITON_INT32_OFFSET_OVERFLOW",
+      "severity": "P1_HIGH",
+      "message": "An index-times-stride product can wrap before pointer addition.",
+      "line": 263,
+      "kernel": "_gated_rms_norm_bwd_dw_partial_kernel",
+      "path": "halo/kernels/nemotron_gated_norm.py",
+      "counterexample": {
+        "rows": 2147483648,
+        "row": 1305762399,
+        "stride": 1073741825,
+        "offset": 1402051701318638175
+      },
+      "tracks": [
+        "nemotron"
+      ]
+    },
+    {
+      "code": "TRITON_INT32_OFFSET_OVERFLOW",
+      "severity": "P1_HIGH",
+      "message": "An index-times-stride product can wrap before pointer addition.",
+      "line": 264,
+      "kernel": "_gated_rms_norm_bwd_dw_partial_kernel",
+      "path": "halo/kernels/nemotron_gated_norm.py",
+      "counterexample": {
+        "rows": 2147483648,
+        "row": 268435457,
+        "stride": 536870913,
+        "offset": 144115188881162241
+      },
+      "tracks": [
+        "nemotron"
+      ]
+    },
+    {
+      "code": "TRITON_INT32_OFFSET_OVERFLOW",
+      "severity": "P1_HIGH",
+      "message": "An index-times-stride product can wrap before pointer addition.",
+      "line": 266,
+      "kernel": "_gated_rms_norm_bwd_dw_partial_kernel",
+      "path": "halo/kernels/nemotron_gated_norm.py",
+      "counterexample": {
+        "rows": 2147483648,
+        "row": 17301504,
+        "stride": 1025,
+        "offset": 17734041600
+      },
+      "tracks": [
+        "nemotron"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 263,
+      "kernel": "_bwd_preprocess_delta_kernel",
+      "path": "halo/kernels/causal_wide_attention.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 264,
+      "kernel": "_bwd_preprocess_delta_kernel",
+      "path": "halo/kernels/causal_wide_attention.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 182,
+      "kernel": "_fused_grad_norm_sq_kernel",
+      "path": "halo/kernels/fused_grad_norm.py",
+      "counterexample": {},
+      "tracks": [
+        "gpt-oss"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 191,
+      "kernel": "_fused_grad_norm_sq_kernel",
+      "path": "halo/kernels/fused_grad_norm.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma",
+        "hf",
+        "nemotron"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 260,
+      "kernel": "_fused_direct_norm_sq_accum_kernel",
+      "path": "halo/kernels/fused_grad_norm.py",
+      "counterexample": {},
+      "tracks": [
+        "gpt-oss"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 48,
+      "kernel": "_relu2_fwd_kernel",
+      "path": "halo/kernels/fused_relu2.py",
+      "counterexample": {},
+      "tracks": [
+        "nemotron"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 50,
+      "kernel": "_relu2_fwd_kernel",
+      "path": "halo/kernels/fused_relu2.py",
+      "counterexample": {},
+      "tracks": [
+        "nemotron"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 70,
+      "kernel": "_relu2_bwd_kernel",
+      "path": "halo/kernels/fused_relu2.py",
+      "counterexample": {},
+      "tracks": [
+        "nemotron"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 71,
+      "kernel": "_relu2_bwd_kernel",
+      "path": "halo/kernels/fused_relu2.py",
+      "counterexample": {},
+      "tracks": [
+        "nemotron"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 73,
+      "kernel": "_relu2_bwd_kernel",
+      "path": "halo/kernels/fused_relu2.py",
+      "counterexample": {},
+      "tracks": [
+        "nemotron"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 186,
+      "kernel": "_hopper_safe_chunk_bwd_ds_kernel",
+      "path": "halo/kernels/gated_delta_backward.py",
+      "counterexample": {},
+      "tracks": [
+        "hf"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 285,
+      "kernel": "_hopper_safe_chunk_bwd_dq_kernel",
+      "path": "halo/kernels/gated_delta_backward.py",
+      "counterexample": {},
+      "tracks": [
+        "hf"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 423,
+      "kernel": "_hopper_safe_chunk_bwd_dk_dg_kernel",
+      "path": "halo/kernels/gated_delta_backward.py",
+      "counterexample": {},
+      "tracks": [
+        "hf"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1100,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1101,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1128,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1131,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1134,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1136,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1138,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1140,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1142,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1145,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1148,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1203,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1208,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1229,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1230,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1253,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1254,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1262,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1263,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1294,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1297,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1301,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1303,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1305,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1307,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1351,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1354,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1358,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1360,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1362,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1364,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1397,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1400,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1403,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1435,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1439,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1462,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1467,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1490,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1491,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1515,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1518,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1522,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1525,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1529,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1562,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1567,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1588,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1591,
+      "kernel": "_qk_norm_rope_bwd_kernel",
+      "path": "halo/kernels/gemma4_ops.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 403,
+      "kernel": "_gemma4_route_hist_kernel",
+      "path": "halo/kernels/gemma4_sonic_moe.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 724,
+      "kernel": "_sonic_gather_reduce_kernel",
+      "path": "halo/kernels/gemma4_sonic_moe.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 735,
+      "kernel": "_sonic_gather_reduce_kernel",
+      "path": "halo/kernels/gemma4_sonic_moe.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 151,
+      "kernel": "_inplace_scale_by_fp32_scalar_kernel",
+      "path": "halo/kernels/gptoss_linear_ce.py",
+      "counterexample": {},
+      "tracks": [
+        "gpt-oss"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 152,
+      "kernel": "_inplace_scale_by_fp32_scalar_kernel",
+      "path": "halo/kernels/gptoss_linear_ce.py",
+      "counterexample": {},
+      "tracks": [
+        "gpt-oss"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1617,
+      "kernel": "_rel_attn_fwd_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1637,
+      "kernel": "_rel_attn_fwd_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1660,
+      "kernel": "_rel_attn_fwd_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1661,
+      "kernel": "_rel_attn_fwd_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 1662,
+      "kernel": "_rel_attn_fwd_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2037,
+      "kernel": "_rel_attn_bwd_dq_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2045,
+      "kernel": "_rel_attn_bwd_dq_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2058,
+      "kernel": "_rel_attn_bwd_dq_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2059,
+      "kernel": "_rel_attn_bwd_dq_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2060,
+      "kernel": "_rel_attn_bwd_dq_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2068,
+      "kernel": "_rel_attn_bwd_dq_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2370,
+      "kernel": "_rel_attn_bwd_dk_dv_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2371,
+      "kernel": "_rel_attn_bwd_dk_dv_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2372,
+      "kernel": "_rel_attn_bwd_dk_dv_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2373,
+      "kernel": "_rel_attn_bwd_dk_dv_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2374,
+      "kernel": "_rel_attn_bwd_dk_dv_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2392,
+      "kernel": "_rel_attn_bwd_dk_dv_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2393,
+      "kernel": "_rel_attn_bwd_dk_dv_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2394,
+      "kernel": "_rel_attn_bwd_dk_dv_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2395,
+      "kernel": "_rel_attn_bwd_dk_dv_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2407,
+      "kernel": "_rel_attn_bwd_dk_dv_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2762,
+      "kernel": "_rel_attn_bwd_dk_dv_split_q_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2763,
+      "kernel": "_rel_attn_bwd_dk_dv_split_q_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2764,
+      "kernel": "_rel_attn_bwd_dk_dv_split_q_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2788,
+      "kernel": "_rel_attn_bwd_dk_dv_split_q_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2789,
+      "kernel": "_rel_attn_bwd_dk_dv_split_q_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2790,
+      "kernel": "_rel_attn_bwd_dk_dv_split_q_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2791,
+      "kernel": "_rel_attn_bwd_dk_dv_split_q_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2792,
+      "kernel": "_rel_attn_bwd_dk_dv_split_q_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2816,
+      "kernel": "_rel_attn_bwd_dk_dv_split_q_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2817,
+      "kernel": "_rel_attn_bwd_dk_dv_split_q_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2818,
+      "kernel": "_rel_attn_bwd_dk_dv_split_q_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2819,
+      "kernel": "_rel_attn_bwd_dk_dv_split_q_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2831,
+      "kernel": "_rel_attn_bwd_dk_dv_split_q_kernel",
+      "path": "halo/kernels/inkling2_relative_attn.py",
+      "counterexample": {},
+      "tracks": [
+        "inkling"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 54,
+      "kernel": "_histogram_kernel",
+      "path": "halo/kernels/moe_route_sort.py",
+      "counterexample": {},
+      "tracks": [
+        "gpt-oss"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2885,
+      "kernel": "_shared_relu2_bwd_kernel",
+      "path": "halo/kernels/nemotron_sonic_moe.py",
+      "counterexample": {},
+      "tracks": [
+        "nemotron"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2888,
+      "kernel": "_shared_relu2_bwd_kernel",
+      "path": "halo/kernels/nemotron_sonic_moe.py",
+      "counterexample": {},
+      "tracks": [
+        "nemotron"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2890,
+      "kernel": "_shared_relu2_bwd_kernel",
+      "path": "halo/kernels/nemotron_sonic_moe.py",
+      "counterexample": {},
+      "tracks": [
+        "nemotron"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 2891,
+      "kernel": "_shared_relu2_bwd_kernel",
+      "path": "halo/kernels/nemotron_sonic_moe.py",
+      "counterexample": {},
+      "tracks": [
+        "nemotron"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 102,
+      "kernel": "_softcap_ce_chunk_kernel",
+      "path": "halo/kernels/softcap_cross_entropy.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 113,
+      "kernel": "_softcap_ce_chunk_kernel",
+      "path": "halo/kernels/softcap_cross_entropy.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 167,
+      "kernel": "_softcap_ce_chunk_kernel",
+      "path": "halo/kernels/softcap_cross_entropy.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 180,
+      "kernel": "_softcap_ce_chunk_kernel",
+      "path": "halo/kernels/softcap_cross_entropy.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 469,
+      "kernel": "_adam_bf16_sr_streaming_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "nemotron"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 470,
+      "kernel": "_adam_bf16_sr_streaming_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "nemotron"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 475,
+      "kernel": "_adam_bf16_sr_streaming_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "nemotron"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 476,
+      "kernel": "_adam_bf16_sr_streaming_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "nemotron"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 494,
+      "kernel": "_adam_bf16_sr_streaming_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "nemotron"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 504,
+      "kernel": "_adam_bf16_sr_streaming_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "nemotron"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 517,
+      "kernel": "_adam_bf16_sr_streaming_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "nemotron"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 664,
+      "kernel": "_adam_bf16_sr_streaming_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gpt-oss"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 665,
+      "kernel": "_adam_bf16_sr_streaming_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gpt-oss"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 670,
+      "kernel": "_adam_bf16_sr_streaming_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gpt-oss"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 671,
+      "kernel": "_adam_bf16_sr_streaming_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gpt-oss"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 676,
+      "kernel": "_adam_bf16_sr_streaming_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 677,
+      "kernel": "_adam_bf16_sr_streaming_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 682,
+      "kernel": "_adam_bf16_sr_streaming_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 683,
+      "kernel": "_adam_bf16_sr_streaming_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 689,
+      "kernel": "_adam_bf16_sr_streaming_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gpt-oss"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 699,
+      "kernel": "_adam_bf16_sr_streaming_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gpt-oss"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 701,
+      "kernel": "_adam_bf16_sr_streaming_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 711,
+      "kernel": "_adam_bf16_sr_streaming_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 712,
+      "kernel": "_adam_bf16_sr_streaming_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gpt-oss"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 724,
+      "kernel": "_adam_bf16_sr_streaming_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 857,
+      "kernel": "_adam_bf16_sr_streaming_capped_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gpt-oss"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 858,
+      "kernel": "_adam_bf16_sr_streaming_capped_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gpt-oss"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 863,
+      "kernel": "_adam_bf16_sr_streaming_capped_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gpt-oss"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 864,
+      "kernel": "_adam_bf16_sr_streaming_capped_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gpt-oss"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 869,
+      "kernel": "_adam_bf16_sr_streaming_capped_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 870,
+      "kernel": "_adam_bf16_sr_streaming_capped_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 875,
+      "kernel": "_adam_bf16_sr_streaming_capped_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 876,
+      "kernel": "_adam_bf16_sr_streaming_capped_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 882,
+      "kernel": "_adam_bf16_sr_streaming_capped_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gpt-oss"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 892,
+      "kernel": "_adam_bf16_sr_streaming_capped_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gpt-oss"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 894,
+      "kernel": "_adam_bf16_sr_streaming_capped_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 904,
+      "kernel": "_adam_bf16_sr_streaming_capped_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 907,
+      "kernel": "_adam_bf16_sr_streaming_capped_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gpt-oss"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 919,
+      "kernel": "_adam_bf16_sr_streaming_capped_kernel",
+      "path": "halo/optimizers/adamw_bf16.py",
+      "counterexample": {},
+      "tracks": [
+        "gemma"
+      ]
+    }
+  ],
+  "files_scanned": {
+    "mistral": 17,
+    "inkling": 17,
+    "meta": 10,
+    "gemma": 12,
+    "gpt-oss": 39,
+    "hf": 21,
+    "nemotron": 18
+  },
+  "errors": [],
+  "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+  "files_unsupported": {
+    "mistral": 0,
+    "inkling": 0,
+    "meta": 0,
+    "gemma": 0,
+    "gpt-oss": 0,
+    "hf": 0,
+    "nemotron": 0
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "lean_certificate": {
+    "custom_axiom_count": 0,
+    "disallowed": {},
+    "module": "HaloCerts.TapedAutograd",
+    "sorry_count": 0,
+    "theorem_count": 22,
+    "theorems": {
+      "HaloCerts.TapedAutograd.chainLe_forward_reverse": [
+        "propext"
+      ],
+      "HaloCerts.TapedAutograd.chainLe_param_forward": [
+        "propext"
+      ],
+      "HaloCerts.TapedAutograd.chainLe_refl": [],
+      "HaloCerts.TapedAutograd.chainLe_trans": [],
+      "HaloCerts.TapedAutograd.drop_recompute_congruent": [],
+      "HaloCerts.TapedAutograd.excess_pop_is_unbalanced": [
+        "propext"
+      ],
+      "HaloCerts.TapedAutograd.glue_assoc": [
+        "propext"
+      ],
+      "HaloCerts.TapedAutograd.glue_backward_restores_tape": [
+        "propext"
+      ],
+      "HaloCerts.TapedAutograd.glue_balanced": [
+        "propext"
+      ],
+      "HaloCerts.TapedAutograd.glue_depth": [
+        "propext"
+      ],
+      "HaloCerts.TapedAutograd.glue_forward": [
+        "propext"
+      ],
+      "HaloCerts.TapedAutograd.glue_grabs_safe": [
+        "propext"
+      ],
+      "HaloCerts.TapedAutograd.grab_disjoint_from_freed": [],
+      "HaloCerts.TapedAutograd.grab_preserved_across_disjoint_free": [],
+      "HaloCerts.TapedAutograd.leaked_slot_is_unbalanced": [
+        "propext"
+      ],
+      "HaloCerts.TapedAutograd.not_chainLe_reverse_forward": [
+        "propext"
+      ],
+      "HaloCerts.TapedAutograd.recompute_fails_when_dep_evicted": [
+        "propext"
+      ],
+      "HaloCerts.TapedAutograd.tapePushMany_append": [
+        "propext"
+      ],
+      "HaloCerts.TapedAutograd.tapePushMany_eq_reverse_append": [
+        "propext"
+      ],
+      "HaloCerts.TapedAutograd.tape_pop_many_push_many": [
+        "propext"
+      ],
+      "HaloCerts.TapedAutograd.tape_pop_push": [],
+      "HaloCerts.TapedAutograd.taped_block_balanced": [
+        "propext"
+      ]
+    }
+  },
+  "optimizer": {
+    "glue_deforestation": {
+      "base_regs_per_thread": 64,
+      "certified_unsat": true,
+      "deforested_schedule_name": "sm90_deforestation_bench_deforested",
+      "fused_slots": [
+        "imm_rmsnorm_scale",
+        "imm_swiglu_gate"
+      ],
+      "hbm_bytes_eliminated": 402653184,
+      "max_regs_per_thread": 128,
+      "original_schedule_name": "sm90_deforestation_bench",
+      "rejected_slots": {
+        "imm_heavy_mma_tile": "exceeds_sm90_register_cap",
+        "outer_qkv": "not_immediate_push_pop"
+      },
+      "slot_bytes_eliminated": 201326592,
+      "verification": {
+        "peak_host_pinned_bytes": 0,
+        "peak_vram_bytes": 1006632960,
+        "safe": true,
+        "schedule_name": "sm90_deforestation_bench_deforested",
+        "tape_depth": 2,
+        "verdict": "UNSAT",
+        "violations": []
+      }
+    },
+    "laminar_dp": {
+      "assignments": {
+        "layer0_attn_qkv": "offload_host",
+        "layer0_attn_scores": "keep_vram",
+        "layer0_attn_softmax": "keep_vram",
+        "layer0_mlp_gate": "keep_vram",
+        "layer0_mlp_norm": "keep_vram",
+        "layer0_mlp_swiglu": "keep_vram"
+      },
+      "certified_unsat": true,
+      "feasible": true,
+      "max_host_bytes": 6442450944,
+      "max_vram_bytes": 21474836480,
+      "pareto_states_evaluated": 128,
+      "peak_host_bytes": 4294967296,
+      "peak_vram_bytes": 21474836480,
+      "schedule_name": "laminar_dp_32k_branching",
+      "total_overhead_ms": 2.2,
+      "verification": {
+        "peak_host_pinned_bytes": 4294967296,
+        "peak_vram_bytes": 21474836480,
+        "safe": true,
+        "schedule_name": "laminar_dp_32k_branching",
+        "tape_depth": 6,
+        "verdict": "UNSAT",
+        "violations": []
+      }
+    },
+    "setup_epoch_consensus": {
+      "admitted": true,
+      "certified_unsat": true,
+      "consensus_host_bytes": 4294967296,
+      "consensus_vram_bytes": 17179869184,
+      "epoch_name": "epoch0_8rank_32k",
+      "host_syncs_per_step": 0,
+      "optimization": {
+        "assignments": {
+          "blk0_attn": "keep_vram",
+          "blk0_ffn": "keep_vram",
+          "blk0_qkv": "keep_vram"
+        },
+        "certified_unsat": true,
+        "feasible": true,
+        "max_host_bytes": 4294967296,
+        "max_vram_bytes": 17179869184,
+        "pareto_states_evaluated": 35,
+        "peak_host_bytes": 0,
+        "peak_vram_bytes": 17179869184,
+        "schedule_name": "epoch0_8rank_32k_consensus",
+        "total_overhead_ms": 0.0,
+        "verification": {
+          "peak_host_pinned_bytes": 0,
+          "peak_vram_bytes": 17179869184,
+          "safe": true,
+          "schedule_name": "epoch0_8rank_32k_consensus",
+          "tape_depth": 3,
+          "verdict": "UNSAT",
+          "violations": []
+        }
+      },
+      "rank_count": 8,
+      "setup_boundary_syncs": 1,
+      "split_rank_verdict": "UNSAT",
+      "verification": {
+        "peak_host_pinned_bytes": 0,
+        "peak_vram_bytes": 17179869184,
+        "safe": true,
+        "schedule_name": "epoch0_8rank_32k_consensus",
+        "tape_depth": 3,
+        "verdict": "UNSAT",
+        "violations": []
+      }
+    }
+  },
+  "reference": {
+    "arxiv": "https://arxiv.org/html/2612.04311v1",
+    "authors": "Vincent Abbott, Gioele Zardini",
+    "date": "2026-12-02",
+    "paper": "Grab, Drop, Glue: Formalizing Deep Learning's Data Flows"
+  },
+  "schedules": [
+    {
+      "peak_host_pinned_bytes": 0,
+      "peak_vram_bytes": 1006632960,
+      "safe": true,
+      "schedule_name": "gemma4_tiled_tapesac",
+      "tape_depth": 3,
+      "verdict": "UNSAT",
+      "violations": []
+    },
+    {
+      "peak_host_pinned_bytes": 1610612736,
+      "peak_vram_bytes": 1207959552,
+      "safe": true,
+      "schedule_name": "meta_raw_offload",
+      "tape_depth": 3,
+      "verdict": "UNSAT",
+      "violations": []
+    },
+    {
+      "peak_host_pinned_bytes": 0,
+      "peak_vram_bytes": 1644167168,
+      "safe": true,
+      "schedule_name": "gpt_oss_aligned_expert",
+      "tape_depth": 3,
+      "verdict": "UNSAT",
+      "violations": []
+    },
+    {
+      "peak_host_pinned_bytes": 0,
+      "peak_vram_bytes": 1644167168,
+      "safe": false,
+      "schedule_name": "mutant_premature_free_grab",
+      "tape_depth": 3,
+      "verdict": "SAT",
+      "violations": [
+        {
+          "code": "premature_free_grab",
+          "message": "Shard 'ep_expert_lane0' freed at step 5 before backward consumer at step 8 (grabbed at 1).",
+          "witness": {
+            "bwd_use_step": 8,
+            "free_step": 5,
+            "grab_step": 1,
+            "shard_id": "ep_expert_lane0"
+          }
+        }
+      ]
+    },
+    {
+      "peak_host_pinned_bytes": 0,
+      "peak_vram_bytes": 1006632960,
+      "safe": false,
+      "schedule_name": "mutant_lifo_slot_overwrite",
+      "tape_depth": 3,
+      "verdict": "SAT",
+      "violations": [
+        {
+          "code": "lifo_slot_overwrite",
+          "message": "Pool write 'cuda_graph_premature_reuse_slot0' overwrites pool slot 0 at step 5 while taped slot 'attn_qkv_tile' is live (1..9).",
+          "witness": {
+            "bwd_pop_step": 9,
+            "fwd_push_step": 1,
+            "pool_slot_id": 0,
+            "slot_uid": "attn_qkv_tile",
+            "write_step": 5,
+            "writer_label": "cuda_graph_premature_reuse_slot0"
+          }
+        }
+      ]
+    },
+    {
+      "peak_host_pinned_bytes": 4294967296,
+      "peak_vram_bytes": 30064771072,
+      "safe": false,
+      "schedule_name": "mutant_phase_peak_oom_32k",
+      "tape_depth": 3,
+      "verdict": "SAT",
+      "violations": [
+        {
+          "code": "phase_peak_oom",
+          "message": "Phase 'long_context_32768x1' (32768x1) exceeds memory budget at step 3: VRAM 28672 MiB / 24576 MiB, Host 4096 MiB / 8192 MiB.",
+          "witness": {
+            "live_host_pinned_bytes": 4294967296,
+            "live_vram_bytes": 30064771072,
+            "max_host_pinned_bytes": 8589934592,
+            "max_vram_bytes": 25769803776,
+            "micro_batch": 1,
+            "phase_name": "long_context_32768x1",
+            "seq_len": 32768,
+            "step": 3
+          }
+        }
+      ]
+    },
+    {
+      "peak_host_pinned_bytes": 1610612736,
+      "peak_vram_bytes": 1207959552,
+      "safe": false,
+      "schedule_name": "mutant_split_rank_refusal",
+      "tape_depth": 3,
+      "verdict": "SAT",
+      "violations": [
+        {
+          "code": "split_rank_refusal",
+          "message": "Play #5 split-rank admission deadlock: rank 0 admitted fast path while rank 1 refused.",
+          "witness": {
+            "admit_free_vram_bytes": 4294967296,
+            "admit_rank": 0,
+            "refuse_free_vram_bytes": 1073741824,
+            "refuse_rank": 1,
+            "required_vram_bytes": 2147483648
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "mutants_caught_sat_count": 4,
+    "safe_unsat_count": 3,
+    "total_schedules": 7
+  },
+  "z3_caps": {
+    "memory_max_size_mb": 512,
+    "timeout_ms": 2000
+  }
+}

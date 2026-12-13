@@ -1,0 +1,589 @@
+{
+  "cases": {
+    "ACCEPT": {
+      "claim": "Exact vector recipes under the capsule's pointwise BF16 slice contract.",
+      "ptx": "reports/ptx_dumps/sm90/track06__fused_relu2.ptx",
+      "ptx_sha256": "300ea3564a77c88149e633a89a8b01bdf517e210f9db9078c6971255ea479516",
+      "receipt": {
+        "artifacts": {
+          "baseline_cubin_sha256": null,
+          "baseline_ptx_sha256": "300ea3564a77c88149e633a89a8b01bdf517e210f9db9078c6971255ea479516",
+          "candidate_cubin_sha256": null,
+          "candidate_ptx_sha256": null,
+          "recipe_sha256": "7dab970f012cff7509a84588195348e681d5b9becf936557fedfccdf6b4e18bb"
+        },
+        "calibration": {
+          "reason": "no hardware calibration attached",
+          "tag": "unknown",
+          "value": null
+        },
+        "fallback": "unchanged baseline outside the slice premises",
+        "finding": {
+          "effect": "disjoint_pointwise_bf16_map",
+          "entry": "fused_relu2",
+          "file": "track06__fused_relu2.ptx",
+          "kind": "vectorize",
+          "ptx_sha256": "300ea3564a77c88149e633a89a8b01bdf517e210f9db9078c6971255ea479516"
+        },
+        "kind": "ptx-perf-rewrite",
+        "lean": {
+          "reason": "solver and algebraic slice receipts only",
+          "tag": "unknown",
+          "value": null
+        },
+        "paired_performance": {
+          "reason": "no paired baseline and candidate runs",
+          "tag": "unknown",
+          "value": null
+        },
+        "policy": {
+          "budget": 32,
+          "rules": [
+            "conversion",
+            "divide",
+            "vectorize"
+          ],
+          "top_k": 4
+        },
+        "promotion": {
+          "reason": "no assembled candidate, whole-kernel replay or paired timing",
+          "tag": "unknown",
+          "value": null
+        },
+        "result": {
+          "baseline": {
+            "cost": {
+              "model": "relative slice weights; vector cost assumes a full aligned group",
+              "tag": "estimated",
+              "value": {
+                "critical_path": 4,
+                "error": "0",
+                "launch_edges": 0,
+                "peak_liveness": 1,
+                "spill_risk": 0,
+                "traffic": 1
+              }
+            },
+            "expression": {
+              "data": null,
+              "dtype": "bf16[]",
+              "inputs": [],
+              "op": "scalar_map"
+            },
+            "sha256": "a9859af19224a6a282fb9084492df70558ca4e4cf71375416d6ebc8d6bacb28f"
+          },
+          "bounded_refinements": [],
+          "budget": {
+            "attempted": 2,
+            "budget": 32,
+            "exhausted": false
+          },
+          "exact_candidates": [
+            {
+              "cost": {
+                "model": "relative slice weights; vector cost assumes a full aligned group",
+                "tag": "estimated",
+                "value": {
+                  "critical_path": 1,
+                  "error": "0",
+                  "launch_edges": 0,
+                  "peak_liveness": 3,
+                  "spill_risk": 1,
+                  "traffic": 1
+                }
+              },
+              "expression": {
+                "data": {
+                  "alignment": null,
+                  "element_bytes": 2,
+                  "lane_order": [],
+                  "mask": "lt",
+                  "stride": null,
+                  "width": 4
+                },
+                "dtype": "bf16[]",
+                "inputs": [],
+                "op": "vector_map"
+              },
+              "lowering": {
+                "guard": "index + 4 <= extent and input_base % 8 == 0 and output_base % 8 == 0",
+                "inactive": "no read or write",
+                "index": "group * 4",
+                "interior": [
+                  "ld.global.v4.b16",
+                  "apply unchanged element map componentwise",
+                  "st.global.v4.b16"
+                ],
+                "residue": [
+                  "ld.global.b16",
+                  "apply unchanged element map",
+                  "st.global.b16"
+                ],
+                "residue_mask": "index + component < extent"
+              },
+              "sha256": "636562f892125b5793410805424f05f0792c883fc40403c7badc62ca7ebc3a94"
+            },
+            {
+              "cost": {
+                "model": "relative slice weights; vector cost assumes a full aligned group",
+                "tag": "estimated",
+                "value": {
+                  "critical_path": 2,
+                  "error": "0",
+                  "launch_edges": 0,
+                  "peak_liveness": 2,
+                  "spill_risk": 0,
+                  "traffic": 1
+                }
+              },
+              "expression": {
+                "data": {
+                  "alignment": null,
+                  "element_bytes": 2,
+                  "lane_order": [],
+                  "mask": "lt",
+                  "stride": null,
+                  "width": 2
+                },
+                "dtype": "bf16[]",
+                "inputs": [],
+                "op": "vector_map"
+              },
+              "lowering": {
+                "guard": "index + 2 <= extent and input_base % 4 == 0 and output_base % 4 == 0",
+                "inactive": "no read or write",
+                "index": "group * 2",
+                "interior": [
+                  "ld.global.v2.b16",
+                  "apply unchanged element map componentwise",
+                  "st.global.v2.b16"
+                ],
+                "residue": [
+                  "ld.global.b16",
+                  "apply unchanged element map",
+                  "st.global.b16"
+                ],
+                "residue_mask": "index + component < extent"
+              },
+              "sha256": "f30442f717c4ceeedbfe31ce70eb01928a12e912781c2b3b4fd8fb8fc62d7f99"
+            },
+            {
+              "cost": {
+                "model": "relative slice weights; vector cost assumes a full aligned group",
+                "tag": "estimated",
+                "value": {
+                  "critical_path": 4,
+                  "error": "0",
+                  "launch_edges": 0,
+                  "peak_liveness": 1,
+                  "spill_risk": 0,
+                  "traffic": 1
+                }
+              },
+              "expression": {
+                "data": null,
+                "dtype": "bf16[]",
+                "inputs": [],
+                "op": "scalar_map"
+              },
+              "sha256": "a9859af19224a6a282fb9084492df70558ca4e4cf71375416d6ebc8d6bacb28f"
+            }
+          ],
+          "exact_explanations": [
+            {
+              "left": 0,
+              "proof": {
+                "arms": {
+                  "aligned_interior": {
+                    "status": "sat"
+                  },
+                  "misaligned_fallback": {
+                    "status": "sat"
+                  },
+                  "odd_tail": {
+                    "status": "sat"
+                  }
+                },
+                "assumptions": [
+                  "extent 1..4096; both allocations contain extent times element width bytes",
+                  "disjoint allocations; natural scalar alignment; independent groups",
+                  "whole-array group ownership by quotient and remainder",
+                  "ordinary input reads/output writes; no volatile, atomic, alias or cross-element effects",
+                  "identical per-element bit computation and inactive output unchanged"
+                ],
+                "checks": {
+                  "alignment": {
+                    "status": "unsat"
+                  },
+                  "bounds_and_no_wrap": {
+                    "status": "unsat"
+                  },
+                  "byte_lane_and_writer_correspondence": {
+                    "status": "unsat"
+                  },
+                  "coverage": {
+                    "status": "unsat"
+                  },
+                  "mask_and_default": {
+                    "status": "unsat"
+                  },
+                  "one_writer": {
+                    "status": "unsat"
+                  }
+                },
+                "tag": "exact_under",
+                "value": "unsat"
+              },
+              "right": 1,
+              "rule": "vectorize"
+            },
+            {
+              "left": 0,
+              "proof": {
+                "arms": {
+                  "aligned_interior": {
+                    "status": "sat"
+                  },
+                  "misaligned_fallback": {
+                    "status": "sat"
+                  },
+                  "odd_tail": {
+                    "status": "sat"
+                  }
+                },
+                "assumptions": [
+                  "extent 1..4096; both allocations contain extent times element width bytes",
+                  "disjoint allocations; natural scalar alignment; independent groups",
+                  "whole-array group ownership by quotient and remainder",
+                  "ordinary input reads/output writes; no volatile, atomic, alias or cross-element effects",
+                  "identical per-element bit computation and inactive output unchanged"
+                ],
+                "checks": {
+                  "alignment": {
+                    "status": "unsat"
+                  },
+                  "bounds_and_no_wrap": {
+                    "status": "unsat"
+                  },
+                  "byte_lane_and_writer_correspondence": {
+                    "status": "unsat"
+                  },
+                  "coverage": {
+                    "status": "unsat"
+                  },
+                  "mask_and_default": {
+                    "status": "unsat"
+                  },
+                  "one_writer": {
+                    "status": "unsat"
+                  }
+                },
+                "tag": "exact_under",
+                "value": "unsat"
+              },
+              "right": 2,
+              "rule": "vectorize"
+            }
+          ],
+          "rejections": []
+        },
+        "root_sha256": "5850c396efda1ea2d2f452061b10d79c54979ce3ca4e01c11ab49f8c152bf138",
+        "schema_version": 1,
+        "site_binding": {
+          "reason": "PTX digest anchors the pilot; pointwise slice contract has not been re-lifted",
+          "tag": "unknown"
+        },
+        "solver": {
+          "memory_mb": 512,
+          "timeout_ms": 2000
+        }
+      },
+      "vector_widths": [
+        2,
+        4
+      ]
+    },
+    "OBSERVER_CEGAR": {
+      "cases": {
+        "equal_first_store_broken_second_store": {
+          "alias": {
+            "observation": {
+              "addr0": 0,
+              "val0": 0
+            },
+            "status": "sat",
+            "x": {
+              "addr0": 0,
+              "addr1": 1,
+              "extent_bytes": 3,
+              "policy": "accept",
+              "val0": 0,
+              "val1": 0
+            },
+            "y": {
+              "addr0": 0,
+              "addr1": 3,
+              "extent_bytes": 3,
+              "policy": "reject",
+              "val0": 0,
+              "val1": 0
+            }
+          },
+          "catalog": [
+            {
+              "cost": 1,
+              "name": "second_store_value"
+            },
+            {
+              "cost": 2,
+              "name": "whole_footprint_bounds"
+            },
+            {
+              "cost": 3,
+              "name": "full_store_trace"
+            }
+          ],
+          "post_refinement": {
+            "status": "unsat",
+            "witness": null
+          },
+          "probe": {
+            "cost": 2,
+            "name": "whole_footprint_bounds",
+            "x": {
+              "end_byte_exclusive": 2,
+              "extent_bytes": 3,
+              "start_byte": 0
+            },
+            "y": {
+              "end_byte_exclusive": 4,
+              "extent_bytes": 3,
+              "start_byte": 0
+            }
+          },
+          "refinement_checks": [
+            {
+              "cost": 1,
+              "name": "second_store_value",
+              "status": "sat"
+            },
+            {
+              "cost": 2,
+              "name": "whole_footprint_bounds",
+              "status": "unsat"
+            }
+          ],
+          "universe": "Two one-byte stores in increasing address order share an odd extent of 3\u201315 bytes. The last store may hit the first byte past the end."
+        },
+        "equal_norm_different_update": {
+          "alias": {
+            "observation": {
+              "l2_squared": 20
+            },
+            "status": "sat",
+            "x": {
+              "d": 2,
+              "e": 4,
+              "expert_bucket": 0,
+              "policy": "accept"
+            },
+            "y": {
+              "d": -2,
+              "e": 4,
+              "expert_bucket": 0,
+              "policy": "reject"
+            }
+          },
+          "catalog": [
+            {
+              "cost": 1,
+              "name": "owner_only"
+            },
+            {
+              "cost": 2,
+              "name": "owned_bucket_directions"
+            },
+            {
+              "cost": 3,
+              "name": "full_gradient"
+            }
+          ],
+          "post_refinement": {
+            "status": "unsat",
+            "witness": null
+          },
+          "probe": {
+            "cost": 2,
+            "name": "owned_bucket_directions",
+            "x": {
+              "d_direction": 1,
+              "e_direction": 1,
+              "expert_bucket": 0
+            },
+            "y": {
+              "d_direction": -1,
+              "e_direction": 1,
+              "expert_bucket": 0
+            }
+          },
+          "refinement_checks": [
+            {
+              "cost": 1,
+              "name": "owner_only",
+              "status": "sat"
+            },
+            {
+              "cost": 2,
+              "name": "owned_bucket_directions",
+              "status": "unsat"
+            }
+          ],
+          "universe": "Nonzero integer slots d and e in [-4, 4]; the dense slot stays positive. Either slot can own the expert update. The reference direction is (+1, +1)."
+        },
+        "equal_top30_different_critical_path": {
+          "alias": {
+            "observation": {
+              "makespan_ms": 21,
+              "total_self_ms": 31
+            },
+            "status": "sat",
+            "x": {
+              "consumer_ms": 11,
+              "p1_ms": 10,
+              "p2_ms": 10,
+              "policy": "critical"
+            },
+            "y": {
+              "consumer_ms": 1,
+              "p1_ms": 10,
+              "p2_ms": 20,
+              "policy": "slack"
+            }
+          },
+          "catalog": [
+            {
+              "cost": 1,
+              "name": "consumer_duration"
+            },
+            {
+              "cost": 2,
+              "name": "causal_delay_p1_5ms"
+            },
+            {
+              "cost": 3,
+              "name": "full_schedule"
+            }
+          ],
+          "post_refinement": {
+            "status": "unsat",
+            "witness": null
+          },
+          "probe": {
+            "cost": 2,
+            "name": "causal_delay_p1_5ms",
+            "x": {
+              "makespan_shift_ms": 5
+            },
+            "y": {
+              "makespan_shift_ms": 0
+            }
+          },
+          "refinement_checks": [
+            {
+              "cost": 1,
+              "name": "consumer_duration",
+              "status": "sat"
+            },
+            {
+              "cost": 2,
+              "name": "causal_delay_p1_5ms",
+              "status": "unsat"
+            }
+          ],
+          "universe": "Two parallel producers take 5, 10, 15 or 20 ms. A consumer takes 1\u201320 ms and waits for both. Only total self-time and makespan are observed initially."
+        }
+      },
+      "solver": {
+        "memory_max_size": 512,
+        "timeout": 2000
+      }
+    },
+    "REJECT": {
+      "broken_tail_mask": {
+        "counterexample": {
+          "component": "3",
+          "extent": "3",
+          "group": "0",
+          "input_base": "2",
+          "output_base": "10",
+          "read_index": "3",
+          "scalar_index": "3",
+          "write_index": "3"
+        },
+        "status": "sat"
+      },
+      "digest_tamper": {
+        "actual_sha256": "300ea3564a77c88149e633a89a8b01bdf517e210f9db9078c6971255ea479516",
+        "claimed_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "reason": "baseline PTX digest mismatch",
+        "recomputed_capsule_root_sha256": "727b05c062ae709bf88ae96225c71e1e06f1c740bcf9c26cb2a447022215d918"
+      },
+      "mutant": {
+        "lane_order": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "max_extent": 4096,
+        "tail_mask": "index <= extent",
+        "width": 4
+      },
+      "wrong_ownership": {
+        "counterexample": {
+          "component": "0",
+          "extent": "4",
+          "group": "0",
+          "input_base": "8",
+          "output_base": "16",
+          "read_index": "1",
+          "scalar_index": "0",
+          "write_index": "0"
+        },
+        "status": "sat"
+      }
+    },
+    "UNKNOWN": {
+      "comparison": null,
+      "decision": "refuse_promotion",
+      "missing_ranks": [
+        1
+      ],
+      "raw": {
+        "clock_receipt": "synthetic-common-clock",
+        "events": [
+          {
+            "end": 7,
+            "id": "rank0_producer",
+            "rank": 0,
+            "ready_at": 0,
+            "ready_gap": 3,
+            "start": 3,
+            "stream": 0
+          }
+        ],
+        "expected_ranks": [
+          0,
+          1
+        ],
+        "units": "ms"
+      },
+      "replay": {
+        "reason": "rank coverage incomplete",
+        "tag": "unknown",
+        "value": null
+      }
+    }
+  },
+  "schema": "reject-the-fast-patch-v1"
+}

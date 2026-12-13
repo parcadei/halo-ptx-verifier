@@ -1,0 +1,2460 @@
+{
+  "level_shifts": [],
+  "predictions": {
+    "coverage_gaps": [
+      {
+        "reason": "no PTX dump",
+        "tag": "unknown",
+        "track": "Mistral"
+      }
+    ],
+    "rows": [
+      {
+        "arithmetic": {
+          "reason": "no concrete dynamic issue and address groups",
+          "tag": "unknown",
+          "value": null
+        },
+        "duration": {
+          "reason": "no matched dynamic scoreboard and calibration",
+          "tag": "unknown",
+          "value": null
+        },
+        "file": "track01__masked_softmax_backward.ptx",
+        "floor": {
+          "reason": "no matched resource demand and capacity",
+          "tag": "unknown",
+          "value": null
+        },
+        "identity": null,
+        "inventory": {
+          "counts": {
+            "scope": "lexed source sites",
+            "tag": "exact_under",
+            "value": {
+              "div_full_f32": 0,
+              "div_rn_f32": 0,
+              "global_loads": 14,
+              "global_stores": 8,
+              "opaque_sites": 0,
+              "scalar_b16_loads": 0,
+              "scalar_b16_stores": 8,
+              "shared_atomics": 0,
+              "tensor_sites": 0,
+              "vector_global_loads": 0,
+              "vector_global_stores": 0
+            }
+          },
+          "launch": {
+            "entry_limits": {
+              "masked_softmax_backward": {
+                "reqntid": [
+                  128
+                ]
+              }
+            },
+            "note": ".maxntid bounds legal launches; .reqntid requires dimensions but is not a runtime receipt.",
+            "reqntid": [
+              128
+            ],
+            "runtime": {
+              "reason": "no digest-matched runtime launch receipt",
+              "tag": "unknown",
+              "value": null
+            }
+          },
+          "static_sites": {
+            "scope": "lexed source sites; not an issue count",
+            "tag": "exact_under",
+            "value": 138
+          },
+          "track_name": "Gemma"
+        },
+        "occupancy": {
+          "reason": "no matched assembled resources and launch",
+          "tag": "unknown",
+          "value": null
+        },
+        "ptx_sha256": "88948d9231699a322872650e96fc6f6ec33222f53717e2c4e04162b89ae6587d"
+      },
+      {
+        "arithmetic": {
+          "reason": "no concrete dynamic issue and address groups",
+          "tag": "unknown",
+          "value": null
+        },
+        "duration": {
+          "reason": "no matched dynamic scoreboard and calibration",
+          "tag": "unknown",
+          "value": null
+        },
+        "file": "track02__softcap_cross_entropy.ptx",
+        "floor": {
+          "reason": "no matched resource demand and capacity",
+          "tag": "unknown",
+          "value": null
+        },
+        "identity": null,
+        "inventory": {
+          "counts": {
+            "scope": "lexed source sites",
+            "tag": "exact_under",
+            "value": {
+              "div_full_f32": 0,
+              "div_rn_f32": 0,
+              "global_loads": 18,
+              "global_stores": 22,
+              "opaque_sites": 24,
+              "scalar_b16_loads": 17,
+              "scalar_b16_stores": 16,
+              "shared_atomics": 0,
+              "tensor_sites": 0,
+              "vector_global_loads": 0,
+              "vector_global_stores": 0
+            }
+          },
+          "launch": {
+            "entry_limits": {
+              "softcap_cross_entropy": {
+                "reqntid": [
+                  256
+                ]
+              }
+            },
+            "note": ".maxntid bounds legal launches; .reqntid requires dimensions but is not a runtime receipt.",
+            "reqntid": [
+              256
+            ],
+            "runtime": {
+              "reason": "no digest-matched runtime launch receipt",
+              "tag": "unknown",
+              "value": null
+            }
+          },
+          "static_sites": {
+            "scope": "lexed source sites; not an issue count",
+            "tag": "exact_under",
+            "value": 1104
+          },
+          "track_name": "Meta"
+        },
+        "occupancy": {
+          "reason": "no matched assembled resources and launch",
+          "tag": "unknown",
+          "value": null
+        },
+        "ptx_sha256": "f23f55236fdb32b731aecb50b0025a2ffe30d354458bcd21662bd6a6bbeee7fe"
+      },
+      {
+        "arithmetic": {
+          "reason": "no concrete dynamic issue and address groups",
+          "tag": "unknown",
+          "value": null
+        },
+        "duration": {
+          "reason": "no matched dynamic scoreboard and calibration",
+          "tag": "unknown",
+          "value": null
+        },
+        "file": "track03__moe_gather_reduce.ptx",
+        "floor": {
+          "reason": "no matched resource demand and capacity",
+          "tag": "unknown",
+          "value": null
+        },
+        "identity": null,
+        "inventory": {
+          "counts": {
+            "scope": "lexed source sites",
+            "tag": "exact_under",
+            "value": {
+              "div_full_f32": 0,
+              "div_rn_f32": 0,
+              "global_loads": 40,
+              "global_stores": 8,
+              "opaque_sites": 0,
+              "scalar_b16_loads": 32,
+              "scalar_b16_stores": 8,
+              "shared_atomics": 0,
+              "tensor_sites": 0,
+              "vector_global_loads": 0,
+              "vector_global_stores": 0
+            }
+          },
+          "launch": {
+            "entry_limits": {
+              "moe_gather_reduce": {
+                "reqntid": [
+                  128
+                ]
+              }
+            },
+            "note": ".maxntid bounds legal launches; .reqntid requires dimensions but is not a runtime receipt.",
+            "reqntid": [
+              128
+            ],
+            "runtime": {
+              "reason": "no digest-matched runtime launch receipt",
+              "tag": "unknown",
+              "value": null
+            }
+          },
+          "static_sites": {
+            "scope": "lexed source sites; not an issue count",
+            "tag": "exact_under",
+            "value": 298
+          },
+          "track_name": "Inkling"
+        },
+        "occupancy": {
+          "reason": "no matched assembled resources and launch",
+          "tag": "unknown",
+          "value": null
+        },
+        "ptx_sha256": "c8f04004204861e4038d85c38ffa3913e33c3d34ede468d4d7d1155b5ee318b6"
+      },
+      {
+        "arithmetic": {
+          "reason": "no concrete dynamic issue and address groups",
+          "tag": "unknown",
+          "value": null
+        },
+        "duration": {
+          "reason": "no matched dynamic scoreboard and calibration",
+          "tag": "unknown",
+          "value": null
+        },
+        "file": "track04__fused_add_rmsnorm.ptx",
+        "floor": {
+          "reason": "no matched resource demand and capacity",
+          "tag": "unknown",
+          "value": null
+        },
+        "identity": null,
+        "inventory": {
+          "counts": {
+            "scope": "lexed source sites",
+            "tag": "exact_under",
+            "value": {
+              "div_full_f32": 2,
+              "div_rn_f32": 0,
+              "global_loads": 40,
+              "global_stores": 33,
+              "opaque_sites": 13,
+              "scalar_b16_loads": 40,
+              "scalar_b16_stores": 32,
+              "shared_atomics": 0,
+              "tensor_sites": 0,
+              "vector_global_loads": 0,
+              "vector_global_stores": 0
+            }
+          },
+          "launch": {
+            "entry_limits": {
+              "fused_add_rmsnorm": {
+                "reqntid": [
+                  128
+                ]
+              }
+            },
+            "note": ".maxntid bounds legal launches; .reqntid requires dimensions but is not a runtime receipt.",
+            "reqntid": [
+              128
+            ],
+            "runtime": {
+              "reason": "no digest-matched runtime launch receipt",
+              "tag": "unknown",
+              "value": null
+            }
+          },
+          "static_sites": {
+            "scope": "lexed source sites; not an issue count",
+            "tag": "exact_under",
+            "value": 515
+          },
+          "track_name": "GPT-OSS"
+        },
+        "occupancy": {
+          "reason": "no matched assembled resources and launch",
+          "tag": "unknown",
+          "value": null
+        },
+        "ptx_sha256": "378a158cc0f036bff46660c65bbff1db5e2c65f29b375f1138cc6e550e65f06d"
+      },
+      {
+        "arithmetic": {
+          "reason": "no concrete dynamic issue and address groups",
+          "tag": "unknown",
+          "value": null
+        },
+        "duration": {
+          "reason": "no matched dynamic scoreboard and calibration",
+          "tag": "unknown",
+          "value": null
+        },
+        "file": "track04__half_rope_qk.ptx",
+        "floor": {
+          "reason": "no matched resource demand and capacity",
+          "tag": "unknown",
+          "value": null
+        },
+        "identity": null,
+        "inventory": {
+          "counts": {
+            "scope": "lexed source sites",
+            "tag": "exact_under",
+            "value": {
+              "div_full_f32": 0,
+              "div_rn_f32": 0,
+              "global_loads": 48,
+              "global_stores": 32,
+              "opaque_sites": 0,
+              "scalar_b16_loads": 32,
+              "scalar_b16_stores": 32,
+              "shared_atomics": 0,
+              "tensor_sites": 0,
+              "vector_global_loads": 0,
+              "vector_global_stores": 0
+            }
+          },
+          "launch": {
+            "entry_limits": {
+              "half_rope_qk": {
+                "reqntid": [
+                  128
+                ]
+              }
+            },
+            "note": ".maxntid bounds legal launches; .reqntid requires dimensions but is not a runtime receipt.",
+            "reqntid": [
+              128
+            ],
+            "runtime": {
+              "reason": "no digest-matched runtime launch receipt",
+              "tag": "unknown",
+              "value": null
+            }
+          },
+          "static_sites": {
+            "scope": "lexed source sites; not an issue count",
+            "tag": "exact_under",
+            "value": 590
+          },
+          "track_name": "GPT-OSS"
+        },
+        "occupancy": {
+          "reason": "no matched assembled resources and launch",
+          "tag": "unknown",
+          "value": null
+        },
+        "ptx_sha256": "0a3732852c13b3e7bd2e46709957a8f7f1a5bf4b58d73bb8395c607b8293ae06"
+      },
+      {
+        "arithmetic": {
+          "reason": "no concrete dynamic issue and address groups",
+          "tag": "unknown",
+          "value": null
+        },
+        "duration": {
+          "reason": "no matched dynamic scoreboard and calibration",
+          "tag": "unknown",
+          "value": null
+        },
+        "file": "track05__zero_centered_rmsnorm.ptx",
+        "floor": {
+          "reason": "no matched resource demand and capacity",
+          "tag": "unknown",
+          "value": null
+        },
+        "identity": null,
+        "inventory": {
+          "counts": {
+            "scope": "lexed source sites",
+            "tag": "exact_under",
+            "value": {
+              "div_full_f32": 2,
+              "div_rn_f32": 0,
+              "global_loads": 24,
+              "global_stores": 17,
+              "opaque_sites": 13,
+              "scalar_b16_loads": 24,
+              "scalar_b16_stores": 16,
+              "shared_atomics": 0,
+              "tensor_sites": 0,
+              "vector_global_loads": 0,
+              "vector_global_stores": 0
+            }
+          },
+          "launch": {
+            "entry_limits": {
+              "zero_centered_rmsnorm": {
+                "reqntid": [
+                  128
+                ]
+              }
+            },
+            "note": ".maxntid bounds legal launches; .reqntid requires dimensions but is not a runtime receipt.",
+            "reqntid": [
+              128
+            ],
+            "runtime": {
+              "reason": "no digest-matched runtime launch receipt",
+              "tag": "unknown",
+              "value": null
+            }
+          },
+          "static_sites": {
+            "scope": "lexed source sites; not an issue count",
+            "tag": "exact_under",
+            "value": 296
+          },
+          "track_name": "HF"
+        },
+        "occupancy": {
+          "reason": "no matched assembled resources and launch",
+          "tag": "unknown",
+          "value": null
+        },
+        "ptx_sha256": "b04251d651cebab17e47d43a64f7983bea80a3b56f7ff24cb30e5dec51c22a16"
+      },
+      {
+        "arithmetic": {
+          "reason": "no concrete dynamic issue and address groups",
+          "tag": "unknown",
+          "value": null
+        },
+        "duration": {
+          "reason": "no matched dynamic scoreboard and calibration",
+          "tag": "unknown",
+          "value": null
+        },
+        "file": "track06__fused_relu2.ptx",
+        "floor": {
+          "reason": "no matched resource demand and capacity",
+          "tag": "unknown",
+          "value": null
+        },
+        "identity": null,
+        "inventory": {
+          "counts": {
+            "scope": "lexed source sites",
+            "tag": "exact_under",
+            "value": {
+              "div_full_f32": 0,
+              "div_rn_f32": 0,
+              "global_loads": 16,
+              "global_stores": 16,
+              "opaque_sites": 0,
+              "scalar_b16_loads": 16,
+              "scalar_b16_stores": 16,
+              "shared_atomics": 0,
+              "tensor_sites": 0,
+              "vector_global_loads": 0,
+              "vector_global_stores": 0
+            }
+          },
+          "launch": {
+            "entry_limits": {
+              "fused_relu2": {
+                "reqntid": [
+                  128
+                ]
+              }
+            },
+            "note": ".maxntid bounds legal launches; .reqntid requires dimensions but is not a runtime receipt.",
+            "reqntid": [
+              128
+            ],
+            "runtime": {
+              "reason": "no digest-matched runtime launch receipt",
+              "tag": "unknown",
+              "value": null
+            }
+          },
+          "static_sites": {
+            "scope": "lexed source sites; not an issue count",
+            "tag": "exact_under",
+            "value": 219
+          },
+          "track_name": "Nemotron"
+        },
+        "occupancy": {
+          "reason": "no matched assembled resources and launch",
+          "tag": "unknown",
+          "value": null
+        },
+        "ptx_sha256": "300ea3564a77c88149e633a89a8b01bdf517e210f9db9078c6971255ea479516"
+      },
+      {
+        "arithmetic": {
+          "reason": "no concrete dynamic issue and address groups",
+          "tag": "unknown",
+          "value": null
+        },
+        "duration": {
+          "reason": "no matched dynamic scoreboard and calibration",
+          "tag": "unknown",
+          "value": null
+        },
+        "file": "track06__moe_route_histogram.ptx",
+        "floor": {
+          "reason": "no matched resource demand and capacity",
+          "tag": "unknown",
+          "value": null
+        },
+        "identity": null,
+        "inventory": {
+          "counts": {
+            "scope": "lexed source sites",
+            "tag": "exact_under",
+            "value": {
+              "div_full_f32": 0,
+              "div_rn_f32": 0,
+              "global_loads": 8,
+              "global_stores": 1,
+              "opaque_sites": 0,
+              "scalar_b16_loads": 0,
+              "scalar_b16_stores": 0,
+              "shared_atomics": 2,
+              "tensor_sites": 0,
+              "vector_global_loads": 0,
+              "vector_global_stores": 0
+            }
+          },
+          "launch": {
+            "entry_limits": {
+              "moe_route_histogram": {
+                "reqntid": [
+                  128
+                ]
+              }
+            },
+            "note": ".maxntid bounds legal launches; .reqntid requires dimensions but is not a runtime receipt.",
+            "reqntid": [
+              128
+            ],
+            "runtime": {
+              "reason": "no digest-matched runtime launch receipt",
+              "tag": "unknown",
+              "value": null
+            }
+          },
+          "static_sites": {
+            "scope": "lexed source sites; not an issue count",
+            "tag": "exact_under",
+            "value": 592
+          },
+          "track_name": "Nemotron"
+        },
+        "occupancy": {
+          "reason": "no matched assembled resources and launch",
+          "tag": "unknown",
+          "value": null
+        },
+        "ptx_sha256": "b6686db4f587ee5f4adbad221a74278744621ac2272a041372ac88cef2953999"
+      }
+    ],
+    "schema": "ptx-prediction-v1"
+  },
+  "residuals": [],
+  "schema": "ptx-comparison-v1",
+  "search": {
+    "capsules": [
+      {
+        "artifacts": {
+          "baseline_cubin_sha256": null,
+          "baseline_ptx_sha256": "378a158cc0f036bff46660c65bbff1db5e2c65f29b375f1138cc6e550e65f06d",
+          "candidate_cubin_sha256": null,
+          "candidate_ptx_sha256": null,
+          "recipe_sha256": "fc8cefc67fc04dc69772df3a17adfdd88dc8bfcd8bf69319e9d58fddd410ddc2"
+        },
+        "calibration": {
+          "reason": "no hardware calibration attached",
+          "tag": "unknown",
+          "value": null
+        },
+        "fallback": "unchanged baseline outside the slice premises",
+        "finding": {
+          "divisor": "1024.0",
+          "entry": "fused_add_rmsnorm",
+          "file": "track04__fused_add_rmsnorm.ptx",
+          "kind": "divide",
+          "opcode": "div.full.f32",
+          "ptx_sha256": "378a158cc0f036bff46660c65bbff1db5e2c65f29b375f1138cc6e550e65f06d",
+          "site": 373
+        },
+        "kind": "ptx-perf-rewrite",
+        "lean": {
+          "reason": "solver and algebraic slice receipts only",
+          "tag": "unknown",
+          "value": null
+        },
+        "paired_performance": {
+          "reason": "no paired baseline and candidate runs",
+          "tag": "unknown",
+          "value": null
+        },
+        "policy": {
+          "budget": 32,
+          "rules": [
+            "conversion",
+            "divide",
+            "vectorize"
+          ],
+          "top_k": 4
+        },
+        "promotion": {
+          "reason": "no assembled candidate, whole-kernel replay or paired timing",
+          "tag": "unknown",
+          "value": null
+        },
+        "result": {
+          "baseline": {
+            "cost": {
+              "model": "relative slice weights; vector cost assumes a full aligned group",
+              "tag": "estimated",
+              "value": {
+                "critical_path": 8,
+                "error": "0",
+                "launch_edges": 0,
+                "peak_liveness": 1,
+                "spill_risk": 0,
+                "traffic": 0
+              }
+            },
+            "expression": {
+              "data": null,
+              "dtype": "f32",
+              "inputs": [
+                "{\"data\":\"numerator\",\"dtype\":\"f32\",\"inputs\":[],\"op\":\"input\"}",
+                "{\"data\":\"1024\",\"dtype\":\"f32\",\"inputs\":[],\"op\":\"constant\"}"
+              ],
+              "op": "div.full.f32"
+            },
+            "sha256": "b26a90b6f31850f88b444b7979b0670c220ae2658ba01bd4108c7ca214bd6ea1"
+          },
+          "bounded_refinements": [],
+          "budget": {
+            "attempted": 1,
+            "budget": 32,
+            "exhausted": false
+          },
+          "exact_candidates": [
+            {
+              "cost": {
+                "model": "relative slice weights; vector cost assumes a full aligned group",
+                "tag": "estimated",
+                "value": {
+                  "critical_path": 8,
+                  "error": "0",
+                  "launch_edges": 0,
+                  "peak_liveness": 1,
+                  "spill_risk": 0,
+                  "traffic": 0
+                }
+              },
+              "expression": {
+                "data": null,
+                "dtype": "f32",
+                "inputs": [
+                  "{\"data\":\"numerator\",\"dtype\":\"f32\",\"inputs\":[],\"op\":\"input\"}",
+                  "{\"data\":\"1024\",\"dtype\":\"f32\",\"inputs\":[],\"op\":\"constant\"}"
+                ],
+                "op": "div.full.f32"
+              },
+              "sha256": "b26a90b6f31850f88b444b7979b0670c220ae2658ba01bd4108c7ca214bd6ea1"
+            }
+          ],
+          "exact_explanations": [],
+          "rejections": [
+            {
+              "node": 2,
+              "proof": {
+                "reason": "missing finite numerator range or constant denominator",
+                "tag": "unknown",
+                "value": null
+              },
+              "rule": "divide"
+            }
+          ]
+        },
+        "root_sha256": "0281ea56193b93f31e8eeda7687d0962900dd69d12388174e5a889843f798807",
+        "schema_version": 1,
+        "site_binding": {
+          "assumptions": "straight-line literal PTX definition",
+          "site": 373,
+          "tag": "exact_under"
+        },
+        "solver": {
+          "memory_mb": 512,
+          "timeout_ms": 2000
+        }
+      },
+      {
+        "artifacts": {
+          "baseline_cubin_sha256": null,
+          "baseline_ptx_sha256": "378a158cc0f036bff46660c65bbff1db5e2c65f29b375f1138cc6e550e65f06d",
+          "candidate_cubin_sha256": null,
+          "candidate_ptx_sha256": null,
+          "recipe_sha256": "fc8cefc67fc04dc69772df3a17adfdd88dc8bfcd8bf69319e9d58fddd410ddc2"
+        },
+        "calibration": {
+          "reason": "no hardware calibration attached",
+          "tag": "unknown",
+          "value": null
+        },
+        "fallback": "unchanged baseline outside the slice premises",
+        "finding": {
+          "divisor": "1024.0",
+          "entry": "fused_add_rmsnorm",
+          "file": "track04__fused_add_rmsnorm.ptx",
+          "kind": "divide",
+          "opcode": "div.full.f32",
+          "ptx_sha256": "378a158cc0f036bff46660c65bbff1db5e2c65f29b375f1138cc6e550e65f06d",
+          "site": 374
+        },
+        "kind": "ptx-perf-rewrite",
+        "lean": {
+          "reason": "solver and algebraic slice receipts only",
+          "tag": "unknown",
+          "value": null
+        },
+        "paired_performance": {
+          "reason": "no paired baseline and candidate runs",
+          "tag": "unknown",
+          "value": null
+        },
+        "policy": {
+          "budget": 32,
+          "rules": [
+            "conversion",
+            "divide",
+            "vectorize"
+          ],
+          "top_k": 4
+        },
+        "promotion": {
+          "reason": "no assembled candidate, whole-kernel replay or paired timing",
+          "tag": "unknown",
+          "value": null
+        },
+        "result": {
+          "baseline": {
+            "cost": {
+              "model": "relative slice weights; vector cost assumes a full aligned group",
+              "tag": "estimated",
+              "value": {
+                "critical_path": 8,
+                "error": "0",
+                "launch_edges": 0,
+                "peak_liveness": 1,
+                "spill_risk": 0,
+                "traffic": 0
+              }
+            },
+            "expression": {
+              "data": null,
+              "dtype": "f32",
+              "inputs": [
+                "{\"data\":\"numerator\",\"dtype\":\"f32\",\"inputs\":[],\"op\":\"input\"}",
+                "{\"data\":\"1024\",\"dtype\":\"f32\",\"inputs\":[],\"op\":\"constant\"}"
+              ],
+              "op": "div.full.f32"
+            },
+            "sha256": "b26a90b6f31850f88b444b7979b0670c220ae2658ba01bd4108c7ca214bd6ea1"
+          },
+          "bounded_refinements": [],
+          "budget": {
+            "attempted": 1,
+            "budget": 32,
+            "exhausted": false
+          },
+          "exact_candidates": [
+            {
+              "cost": {
+                "model": "relative slice weights; vector cost assumes a full aligned group",
+                "tag": "estimated",
+                "value": {
+                  "critical_path": 8,
+                  "error": "0",
+                  "launch_edges": 0,
+                  "peak_liveness": 1,
+                  "spill_risk": 0,
+                  "traffic": 0
+                }
+              },
+              "expression": {
+                "data": null,
+                "dtype": "f32",
+                "inputs": [
+                  "{\"data\":\"numerator\",\"dtype\":\"f32\",\"inputs\":[],\"op\":\"input\"}",
+                  "{\"data\":\"1024\",\"dtype\":\"f32\",\"inputs\":[],\"op\":\"constant\"}"
+                ],
+                "op": "div.full.f32"
+              },
+              "sha256": "b26a90b6f31850f88b444b7979b0670c220ae2658ba01bd4108c7ca214bd6ea1"
+            }
+          ],
+          "exact_explanations": [],
+          "rejections": [
+            {
+              "node": 2,
+              "proof": {
+                "reason": "missing finite numerator range or constant denominator",
+                "tag": "unknown",
+                "value": null
+              },
+              "rule": "divide"
+            }
+          ]
+        },
+        "root_sha256": "d51d05a2f2430cca459e1c003daf4326015d808685443ab874c9b788d0e5b4a2",
+        "schema_version": 1,
+        "site_binding": {
+          "assumptions": "straight-line literal PTX definition",
+          "site": 374,
+          "tag": "exact_under"
+        },
+        "solver": {
+          "memory_mb": 512,
+          "timeout_ms": 2000
+        }
+      },
+      {
+        "artifacts": {
+          "baseline_cubin_sha256": null,
+          "baseline_ptx_sha256": "b04251d651cebab17e47d43a64f7983bea80a3b56f7ff24cb30e5dec51c22a16",
+          "candidate_cubin_sha256": null,
+          "candidate_ptx_sha256": null,
+          "recipe_sha256": "fc8cefc67fc04dc69772df3a17adfdd88dc8bfcd8bf69319e9d58fddd410ddc2"
+        },
+        "calibration": {
+          "reason": "no hardware calibration attached",
+          "tag": "unknown",
+          "value": null
+        },
+        "fallback": "unchanged baseline outside the slice premises",
+        "finding": {
+          "divisor": "1024.0",
+          "entry": "zero_centered_rmsnorm",
+          "file": "track05__zero_centered_rmsnorm.ptx",
+          "kind": "divide",
+          "opcode": "div.full.f32",
+          "ptx_sha256": "b04251d651cebab17e47d43a64f7983bea80a3b56f7ff24cb30e5dec51c22a16",
+          "site": 175
+        },
+        "kind": "ptx-perf-rewrite",
+        "lean": {
+          "reason": "solver and algebraic slice receipts only",
+          "tag": "unknown",
+          "value": null
+        },
+        "paired_performance": {
+          "reason": "no paired baseline and candidate runs",
+          "tag": "unknown",
+          "value": null
+        },
+        "policy": {
+          "budget": 32,
+          "rules": [
+            "conversion",
+            "divide",
+            "vectorize"
+          ],
+          "top_k": 4
+        },
+        "promotion": {
+          "reason": "no assembled candidate, whole-kernel replay or paired timing",
+          "tag": "unknown",
+          "value": null
+        },
+        "result": {
+          "baseline": {
+            "cost": {
+              "model": "relative slice weights; vector cost assumes a full aligned group",
+              "tag": "estimated",
+              "value": {
+                "critical_path": 8,
+                "error": "0",
+                "launch_edges": 0,
+                "peak_liveness": 1,
+                "spill_risk": 0,
+                "traffic": 0
+              }
+            },
+            "expression": {
+              "data": null,
+              "dtype": "f32",
+              "inputs": [
+                "{\"data\":\"numerator\",\"dtype\":\"f32\",\"inputs\":[],\"op\":\"input\"}",
+                "{\"data\":\"1024\",\"dtype\":\"f32\",\"inputs\":[],\"op\":\"constant\"}"
+              ],
+              "op": "div.full.f32"
+            },
+            "sha256": "b26a90b6f31850f88b444b7979b0670c220ae2658ba01bd4108c7ca214bd6ea1"
+          },
+          "bounded_refinements": [],
+          "budget": {
+            "attempted": 1,
+            "budget": 32,
+            "exhausted": false
+          },
+          "exact_candidates": [
+            {
+              "cost": {
+                "model": "relative slice weights; vector cost assumes a full aligned group",
+                "tag": "estimated",
+                "value": {
+                  "critical_path": 8,
+                  "error": "0",
+                  "launch_edges": 0,
+                  "peak_liveness": 1,
+                  "spill_risk": 0,
+                  "traffic": 0
+                }
+              },
+              "expression": {
+                "data": null,
+                "dtype": "f32",
+                "inputs": [
+                  "{\"data\":\"numerator\",\"dtype\":\"f32\",\"inputs\":[],\"op\":\"input\"}",
+                  "{\"data\":\"1024\",\"dtype\":\"f32\",\"inputs\":[],\"op\":\"constant\"}"
+                ],
+                "op": "div.full.f32"
+              },
+              "sha256": "b26a90b6f31850f88b444b7979b0670c220ae2658ba01bd4108c7ca214bd6ea1"
+            }
+          ],
+          "exact_explanations": [],
+          "rejections": [
+            {
+              "node": 2,
+              "proof": {
+                "reason": "missing finite numerator range or constant denominator",
+                "tag": "unknown",
+                "value": null
+              },
+              "rule": "divide"
+            }
+          ]
+        },
+        "root_sha256": "da1ebedc9f6d6247b63d8794dd5c9e568d1b6852d2b5b80f6923125feea576c4",
+        "schema_version": 1,
+        "site_binding": {
+          "assumptions": "straight-line literal PTX definition",
+          "site": 175,
+          "tag": "exact_under"
+        },
+        "solver": {
+          "memory_mb": 512,
+          "timeout_ms": 2000
+        }
+      },
+      {
+        "artifacts": {
+          "baseline_cubin_sha256": null,
+          "baseline_ptx_sha256": "b04251d651cebab17e47d43a64f7983bea80a3b56f7ff24cb30e5dec51c22a16",
+          "candidate_cubin_sha256": null,
+          "candidate_ptx_sha256": null,
+          "recipe_sha256": "fc8cefc67fc04dc69772df3a17adfdd88dc8bfcd8bf69319e9d58fddd410ddc2"
+        },
+        "calibration": {
+          "reason": "no hardware calibration attached",
+          "tag": "unknown",
+          "value": null
+        },
+        "fallback": "unchanged baseline outside the slice premises",
+        "finding": {
+          "divisor": "1024.0",
+          "entry": "zero_centered_rmsnorm",
+          "file": "track05__zero_centered_rmsnorm.ptx",
+          "kind": "divide",
+          "opcode": "div.full.f32",
+          "ptx_sha256": "b04251d651cebab17e47d43a64f7983bea80a3b56f7ff24cb30e5dec51c22a16",
+          "site": 176
+        },
+        "kind": "ptx-perf-rewrite",
+        "lean": {
+          "reason": "solver and algebraic slice receipts only",
+          "tag": "unknown",
+          "value": null
+        },
+        "paired_performance": {
+          "reason": "no paired baseline and candidate runs",
+          "tag": "unknown",
+          "value": null
+        },
+        "policy": {
+          "budget": 32,
+          "rules": [
+            "conversion",
+            "divide",
+            "vectorize"
+          ],
+          "top_k": 4
+        },
+        "promotion": {
+          "reason": "no assembled candidate, whole-kernel replay or paired timing",
+          "tag": "unknown",
+          "value": null
+        },
+        "result": {
+          "baseline": {
+            "cost": {
+              "model": "relative slice weights; vector cost assumes a full aligned group",
+              "tag": "estimated",
+              "value": {
+                "critical_path": 8,
+                "error": "0",
+                "launch_edges": 0,
+                "peak_liveness": 1,
+                "spill_risk": 0,
+                "traffic": 0
+              }
+            },
+            "expression": {
+              "data": null,
+              "dtype": "f32",
+              "inputs": [
+                "{\"data\":\"numerator\",\"dtype\":\"f32\",\"inputs\":[],\"op\":\"input\"}",
+                "{\"data\":\"1024\",\"dtype\":\"f32\",\"inputs\":[],\"op\":\"constant\"}"
+              ],
+              "op": "div.full.f32"
+            },
+            "sha256": "b26a90b6f31850f88b444b7979b0670c220ae2658ba01bd4108c7ca214bd6ea1"
+          },
+          "bounded_refinements": [],
+          "budget": {
+            "attempted": 1,
+            "budget": 32,
+            "exhausted": false
+          },
+          "exact_candidates": [
+            {
+              "cost": {
+                "model": "relative slice weights; vector cost assumes a full aligned group",
+                "tag": "estimated",
+                "value": {
+                  "critical_path": 8,
+                  "error": "0",
+                  "launch_edges": 0,
+                  "peak_liveness": 1,
+                  "spill_risk": 0,
+                  "traffic": 0
+                }
+              },
+              "expression": {
+                "data": null,
+                "dtype": "f32",
+                "inputs": [
+                  "{\"data\":\"numerator\",\"dtype\":\"f32\",\"inputs\":[],\"op\":\"input\"}",
+                  "{\"data\":\"1024\",\"dtype\":\"f32\",\"inputs\":[],\"op\":\"constant\"}"
+                ],
+                "op": "div.full.f32"
+              },
+              "sha256": "b26a90b6f31850f88b444b7979b0670c220ae2658ba01bd4108c7ca214bd6ea1"
+            }
+          ],
+          "exact_explanations": [],
+          "rejections": [
+            {
+              "node": 2,
+              "proof": {
+                "reason": "missing finite numerator range or constant denominator",
+                "tag": "unknown",
+                "value": null
+              },
+              "rule": "divide"
+            }
+          ]
+        },
+        "root_sha256": "1fad68e18bd711667d579c0418f479800872af987fae03a70a01c6a7a594e852",
+        "schema_version": 1,
+        "site_binding": {
+          "assumptions": "straight-line literal PTX definition",
+          "site": 176,
+          "tag": "exact_under"
+        },
+        "solver": {
+          "memory_mb": 512,
+          "timeout_ms": 2000
+        }
+      },
+      {
+        "artifacts": {
+          "baseline_cubin_sha256": null,
+          "baseline_ptx_sha256": "300ea3564a77c88149e633a89a8b01bdf517e210f9db9078c6971255ea479516",
+          "candidate_cubin_sha256": null,
+          "candidate_ptx_sha256": null,
+          "recipe_sha256": "7dab970f012cff7509a84588195348e681d5b9becf936557fedfccdf6b4e18bb"
+        },
+        "calibration": {
+          "reason": "no hardware calibration attached",
+          "tag": "unknown",
+          "value": null
+        },
+        "fallback": "unchanged baseline outside the slice premises",
+        "finding": {
+          "effect": "disjoint_pointwise_bf16_map",
+          "entry": "fused_relu2",
+          "file": "track06__fused_relu2.ptx",
+          "kind": "vectorize",
+          "ptx_sha256": "300ea3564a77c88149e633a89a8b01bdf517e210f9db9078c6971255ea479516"
+        },
+        "kind": "ptx-perf-rewrite",
+        "lean": {
+          "reason": "solver and algebraic slice receipts only",
+          "tag": "unknown",
+          "value": null
+        },
+        "paired_performance": {
+          "reason": "no paired baseline and candidate runs",
+          "tag": "unknown",
+          "value": null
+        },
+        "policy": {
+          "budget": 32,
+          "rules": [
+            "conversion",
+            "divide",
+            "vectorize"
+          ],
+          "top_k": 4
+        },
+        "promotion": {
+          "reason": "no assembled candidate, whole-kernel replay or paired timing",
+          "tag": "unknown",
+          "value": null
+        },
+        "result": {
+          "baseline": {
+            "cost": {
+              "model": "relative slice weights; vector cost assumes a full aligned group",
+              "tag": "estimated",
+              "value": {
+                "critical_path": 4,
+                "error": "0",
+                "launch_edges": 0,
+                "peak_liveness": 1,
+                "spill_risk": 0,
+                "traffic": 1
+              }
+            },
+            "expression": {
+              "data": null,
+              "dtype": "bf16[]",
+              "inputs": [],
+              "op": "scalar_map"
+            },
+            "sha256": "a9859af19224a6a282fb9084492df70558ca4e4cf71375416d6ebc8d6bacb28f"
+          },
+          "bounded_refinements": [],
+          "budget": {
+            "attempted": 2,
+            "budget": 32,
+            "exhausted": false
+          },
+          "exact_candidates": [
+            {
+              "cost": {
+                "model": "relative slice weights; vector cost assumes a full aligned group",
+                "tag": "estimated",
+                "value": {
+                  "critical_path": 1,
+                  "error": "0",
+                  "launch_edges": 0,
+                  "peak_liveness": 3,
+                  "spill_risk": 1,
+                  "traffic": 1
+                }
+              },
+              "expression": {
+                "data": {
+                  "alignment": null,
+                  "element_bytes": 2,
+                  "lane_order": [],
+                  "mask": "lt",
+                  "stride": null,
+                  "width": 4
+                },
+                "dtype": "bf16[]",
+                "inputs": [],
+                "op": "vector_map"
+              },
+              "lowering": {
+                "guard": "index + 4 <= extent and input_base % 8 == 0 and output_base % 8 == 0",
+                "inactive": "no read or write",
+                "index": "group * 4",
+                "interior": [
+                  "ld.global.v4.b16",
+                  "apply unchanged element map componentwise",
+                  "st.global.v4.b16"
+                ],
+                "residue": [
+                  "ld.global.b16",
+                  "apply unchanged element map",
+                  "st.global.b16"
+                ],
+                "residue_mask": "index + component < extent"
+              },
+              "sha256": "636562f892125b5793410805424f05f0792c883fc40403c7badc62ca7ebc3a94"
+            },
+            {
+              "cost": {
+                "model": "relative slice weights; vector cost assumes a full aligned group",
+                "tag": "estimated",
+                "value": {
+                  "critical_path": 2,
+                  "error": "0",
+                  "launch_edges": 0,
+                  "peak_liveness": 2,
+                  "spill_risk": 0,
+                  "traffic": 1
+                }
+              },
+              "expression": {
+                "data": {
+                  "alignment": null,
+                  "element_bytes": 2,
+                  "lane_order": [],
+                  "mask": "lt",
+                  "stride": null,
+                  "width": 2
+                },
+                "dtype": "bf16[]",
+                "inputs": [],
+                "op": "vector_map"
+              },
+              "lowering": {
+                "guard": "index + 2 <= extent and input_base % 4 == 0 and output_base % 4 == 0",
+                "inactive": "no read or write",
+                "index": "group * 2",
+                "interior": [
+                  "ld.global.v2.b16",
+                  "apply unchanged element map componentwise",
+                  "st.global.v2.b16"
+                ],
+                "residue": [
+                  "ld.global.b16",
+                  "apply unchanged element map",
+                  "st.global.b16"
+                ],
+                "residue_mask": "index + component < extent"
+              },
+              "sha256": "f30442f717c4ceeedbfe31ce70eb01928a12e912781c2b3b4fd8fb8fc62d7f99"
+            },
+            {
+              "cost": {
+                "model": "relative slice weights; vector cost assumes a full aligned group",
+                "tag": "estimated",
+                "value": {
+                  "critical_path": 4,
+                  "error": "0",
+                  "launch_edges": 0,
+                  "peak_liveness": 1,
+                  "spill_risk": 0,
+                  "traffic": 1
+                }
+              },
+              "expression": {
+                "data": null,
+                "dtype": "bf16[]",
+                "inputs": [],
+                "op": "scalar_map"
+              },
+              "sha256": "a9859af19224a6a282fb9084492df70558ca4e4cf71375416d6ebc8d6bacb28f"
+            }
+          ],
+          "exact_explanations": [
+            {
+              "left": 0,
+              "proof": {
+                "arms": {
+                  "aligned_interior": {
+                    "status": "sat"
+                  },
+                  "misaligned_fallback": {
+                    "status": "sat"
+                  },
+                  "odd_tail": {
+                    "status": "sat"
+                  }
+                },
+                "assumptions": [
+                  "extent 1..4096; both allocations contain extent times element width bytes",
+                  "disjoint allocations; natural scalar alignment; independent groups",
+                  "whole-array group ownership by quotient and remainder",
+                  "ordinary input reads/output writes; no volatile, atomic, alias or cross-element effects",
+                  "identical per-element bit computation and inactive output unchanged"
+                ],
+                "checks": {
+                  "alignment": {
+                    "status": "unsat"
+                  },
+                  "bounds_and_no_wrap": {
+                    "status": "unsat"
+                  },
+                  "byte_lane_and_writer_correspondence": {
+                    "status": "unsat"
+                  },
+                  "coverage": {
+                    "status": "unsat"
+                  },
+                  "mask_and_default": {
+                    "status": "unsat"
+                  },
+                  "one_writer": {
+                    "status": "unsat"
+                  }
+                },
+                "tag": "exact_under",
+                "value": "unsat"
+              },
+              "right": 1,
+              "rule": "vectorize"
+            },
+            {
+              "left": 0,
+              "proof": {
+                "arms": {
+                  "aligned_interior": {
+                    "status": "sat"
+                  },
+                  "misaligned_fallback": {
+                    "status": "sat"
+                  },
+                  "odd_tail": {
+                    "status": "sat"
+                  }
+                },
+                "assumptions": [
+                  "extent 1..4096; both allocations contain extent times element width bytes",
+                  "disjoint allocations; natural scalar alignment; independent groups",
+                  "whole-array group ownership by quotient and remainder",
+                  "ordinary input reads/output writes; no volatile, atomic, alias or cross-element effects",
+                  "identical per-element bit computation and inactive output unchanged"
+                ],
+                "checks": {
+                  "alignment": {
+                    "status": "unsat"
+                  },
+                  "bounds_and_no_wrap": {
+                    "status": "unsat"
+                  },
+                  "byte_lane_and_writer_correspondence": {
+                    "status": "unsat"
+                  },
+                  "coverage": {
+                    "status": "unsat"
+                  },
+                  "mask_and_default": {
+                    "status": "unsat"
+                  },
+                  "one_writer": {
+                    "status": "unsat"
+                  }
+                },
+                "tag": "exact_under",
+                "value": "unsat"
+              },
+              "right": 2,
+              "rule": "vectorize"
+            }
+          ],
+          "rejections": []
+        },
+        "root_sha256": "5850c396efda1ea2d2f452061b10d79c54979ce3ca4e01c11ab49f8c152bf138",
+        "schema_version": 1,
+        "site_binding": {
+          "reason": "PTX digest anchors the pilot; pointwise slice contract has not been re-lifted",
+          "tag": "unknown"
+        },
+        "solver": {
+          "memory_mb": 512,
+          "timeout_ms": 2000
+        }
+      }
+    ],
+    "schema": "ptx-perf-search-v1"
+  },
+  "self_test": {
+    "cases": [
+      {
+        "case": "misaligned_tail",
+        "detected": [
+          "extra_sector"
+        ],
+        "expected": [
+          "extra_sector"
+        ],
+        "metrics": {
+          "traffic": {
+            "assumptions": "32-byte sectors; separate simultaneous issue groups and directions",
+            "tag": "exact_under",
+            "value": {
+              "distinct_bytes": 98,
+              "efficiency": 0.6125,
+              "lane_bytes": 98,
+              "request_bytes": 160,
+              "reuse_bytes": 0,
+              "sectors": 5
+            },
+            "zero_denominator": false
+          }
+        },
+        "pass": true,
+        "seal": "dc19e3fd4c48d4fb3f65f5464e2ac79240d714525fbbb98d45347bf3f6b6e7c1"
+      },
+      {
+        "case": "register_cliff",
+        "detected": [
+          "register_cliff"
+        ],
+        "expected": [
+          "register_cliff"
+        ],
+        "metrics": {
+          "occupancy": {
+            "assumptions": "aggregate CTA ceiling; subpartition placement not modeled",
+            "hi": 7,
+            "lo": 0,
+            "missing": [
+              "barrier",
+              "cluster"
+            ],
+            "tag": "bounded",
+            "value": {
+              "ctas": 7,
+              "fraction": 0.4375,
+              "limiting": [
+                "register"
+              ],
+              "limits": {
+                "cta": 32,
+                "register": 7,
+                "thread": 16,
+                "warp": 16
+              },
+              "registers_per_cta": 9216,
+              "warps": 28,
+              "warps_per_cta": 4
+            }
+          }
+        },
+        "pass": true,
+        "seal": "67749b0f7ad357370d32d2321866d117c2509eaaf081cb4d8adc6beeb3e907e7"
+      },
+      {
+        "case": "atomic_skew",
+        "detected": [
+          "atomic_contention"
+        ],
+        "expected": [
+          "atomic_contention"
+        ],
+        "metrics": {
+          "atomic": {
+            "assumptions": "one service per bank per round; only reads broadcast; not a cycle estimate",
+            "tag": "exact_under",
+            "value": {
+              "distinct_words": 1,
+              "excess_rounds": 7,
+              "max_atomic_contention": 8,
+              "rounds": 8
+            }
+          }
+        },
+        "pass": true,
+        "seal": "6f93c54c01794a043b6a81fcacf63dde527221d62df233b8bc6abf77fdbbb8c0"
+      },
+      {
+        "case": "inserted_rank_gap",
+        "detected": [
+          "exposed_rank_gap"
+        ],
+        "expected": [
+          "exposed_rank_gap"
+        ],
+        "metrics": {
+          "timeline": {
+            "assumptions": "supplied complete DAG, FIFO streams, common clocks and fixed external releases",
+            "clock_uncertainty": 0,
+            "tag": "exact_under",
+            "value": {
+              "gaps": [
+                {
+                  "counterfactual": 4,
+                  "event": "consumer",
+                  "exposed": 3,
+                  "interval": [
+                    3,
+                    3
+                  ],
+                  "rank": 1
+                }
+              ],
+              "makespan": 7,
+              "rank_spans": {
+                "0": {
+                  "busy_union": 2,
+                  "elapsed": 2,
+                  "self_time": 2
+                },
+                "1": {
+                  "busy_union": 2,
+                  "elapsed": 2,
+                  "self_time": 2
+                }
+              }
+            }
+          }
+        },
+        "pass": true,
+        "seal": "02a9eac0cfd00d008f45a23924d8600ccc24af49d91c05ebcf6a8fe31f59016c"
+      },
+      {
+        "case": "harmless_register_rename",
+        "detected": [],
+        "expected": [],
+        "metrics": {},
+        "pass": true,
+        "seal": "8f0a037a4a22938014fc6f237fe76662434012f582d99794f9e2db2886567fc5"
+      },
+      {
+        "case": "padding",
+        "detected": [],
+        "expected": [],
+        "metrics": {
+          "traffic": {
+            "assumptions": "32-byte sectors; separate simultaneous issue groups and directions",
+            "tag": "exact_under",
+            "value": {
+              "distinct_bytes": 98,
+              "efficiency": 0.765625,
+              "lane_bytes": 98,
+              "request_bytes": 128,
+              "reuse_bytes": 0,
+              "sectors": 4
+            },
+            "zero_denominator": false
+          }
+        },
+        "pass": true,
+        "seal": "fb74c661576beb99f196dd766ac7d1f9045407b68748b2b2f22a4b0ef6ed555e"
+      }
+    ],
+    "false_alert_rate": {
+      "assumptions": "sealed synthetic controls only",
+      "tag": "exact_under",
+      "value": 0.0
+    },
+    "recall": {
+      "assumptions": "sealed synthetic cases only",
+      "tag": "exact_under",
+      "value": 1.0
+    }
+  },
+  "timelines": [],
+  "unknown_buckets": [
+    {
+      "axis": "raw_opcode",
+      "entry": "softcap_cross_entropy",
+      "ptx_sha256": "f23f55236fdb32b731aecb50b0025a2ffe30d354458bcd21662bd6a6bbeee7fe",
+      "rival": "toolchain or opcode vocabulary changed",
+      "sites": [
+        {
+          "id": 162,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 58,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 181
+          },
+          "span": [
+            291,
+            2,
+            291,
+            46
+          ]
+        },
+        {
+          "id": 163,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 58,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 181
+          },
+          "span": [
+            292,
+            2,
+            292,
+            46
+          ]
+        },
+        {
+          "id": 171,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 58,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 181
+          },
+          "span": [
+            310,
+            2,
+            310,
+            45
+          ]
+        },
+        {
+          "id": 172,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 58,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 181
+          },
+          "span": [
+            311,
+            2,
+            311,
+            45
+          ]
+        },
+        {
+          "id": 180,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 58,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 181
+          },
+          "span": [
+            329,
+            2,
+            329,
+            45
+          ]
+        },
+        {
+          "id": 181,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 58,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 181
+          },
+          "span": [
+            330,
+            2,
+            330,
+            45
+          ]
+        },
+        {
+          "id": 189,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 58,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 181
+          },
+          "span": [
+            348,
+            2,
+            348,
+            45
+          ]
+        },
+        {
+          "id": 190,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 58,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 181
+          },
+          "span": [
+            349,
+            2,
+            349,
+            45
+          ]
+        },
+        {
+          "id": 198,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 58,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 181
+          },
+          "span": [
+            367,
+            2,
+            367,
+            45
+          ]
+        },
+        {
+          "id": 199,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 58,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 181
+          },
+          "span": [
+            368,
+            2,
+            368,
+            45
+          ]
+        },
+        {
+          "id": 212,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 58,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 181
+          },
+          "span": [
+            399,
+            2,
+            399,
+            45
+          ]
+        },
+        {
+          "id": 213,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 58,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 181
+          },
+          "span": [
+            400,
+            2,
+            400,
+            45
+          ]
+        },
+        {
+          "id": 221,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 58,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 181
+          },
+          "span": [
+            418,
+            2,
+            418,
+            45
+          ]
+        },
+        {
+          "id": 222,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 58,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 181
+          },
+          "span": [
+            419,
+            2,
+            419,
+            45
+          ]
+        },
+        {
+          "id": 230,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 58,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 181
+          },
+          "span": [
+            437,
+            2,
+            437,
+            45
+          ]
+        },
+        {
+          "id": 231,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 58,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 181
+          },
+          "span": [
+            438,
+            2,
+            438,
+            45
+          ]
+        },
+        {
+          "id": 313,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            559,
+            2,
+            559,
+            46
+          ]
+        },
+        {
+          "id": 315,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            565,
+            2,
+            565,
+            45
+          ]
+        },
+        {
+          "id": 317,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            571,
+            2,
+            571,
+            45
+          ]
+        },
+        {
+          "id": 319,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            577,
+            2,
+            577,
+            45
+          ]
+        },
+        {
+          "id": 321,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            583,
+            2,
+            583,
+            45
+          ]
+        },
+        {
+          "id": 326,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            596,
+            2,
+            596,
+            45
+          ]
+        },
+        {
+          "id": 328,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            602,
+            2,
+            602,
+            45
+          ]
+        },
+        {
+          "id": 330,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            608,
+            2,
+            608,
+            45
+          ]
+        }
+      ],
+      "tag": "unknown",
+      "vocabulary": "ptx-site-v1"
+    },
+    {
+      "axis": "raw_opcode",
+      "entry": "fused_add_rmsnorm",
+      "ptx_sha256": "378a158cc0f036bff46660c65bbff1db5e2c65f29b375f1138cc6e550e65f06d",
+      "rival": "toolchain or opcode vocabulary changed",
+      "sites": [
+        {
+          "id": 328,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            597,
+            2,
+            597,
+            44
+          ]
+        },
+        {
+          "id": 330,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            603,
+            2,
+            603,
+            43
+          ]
+        },
+        {
+          "id": 332,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            609,
+            2,
+            609,
+            43
+          ]
+        },
+        {
+          "id": 334,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            615,
+            2,
+            615,
+            43
+          ]
+        },
+        {
+          "id": 336,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            621,
+            2,
+            621,
+            43
+          ]
+        },
+        {
+          "id": 338,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            627,
+            2,
+            627,
+            44
+          ]
+        },
+        {
+          "id": 340,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            633,
+            2,
+            633,
+            43
+          ]
+        },
+        {
+          "id": 342,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            639,
+            2,
+            639,
+            43
+          ]
+        },
+        {
+          "id": 344,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            645,
+            2,
+            645,
+            43
+          ]
+        },
+        {
+          "id": 346,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            651,
+            2,
+            651,
+            43
+          ]
+        },
+        {
+          "id": 361,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            676,
+            2,
+            676,
+            42
+          ]
+        },
+        {
+          "id": 363,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            682,
+            2,
+            682,
+            43
+          ]
+        },
+        {
+          "id": 506,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 30,
+            "file": "fused_add_rmsnorm.py",
+            "file_id": 1,
+            "line": 25
+          },
+          "span": [
+            910,
+            2,
+            910,
+            45
+          ]
+        }
+      ],
+      "tag": "unknown",
+      "vocabulary": "ptx-site-v1"
+    },
+    {
+      "axis": "raw_vs_lift",
+      "entry": "fused_add_rmsnorm",
+      "lexed_sites": 515,
+      "lexical_gap": {
+        "assumptions": "one opcode per source line, excluding scoped opcode qualifiers",
+        "tag": "exact_under",
+        "value": {
+          "createpolicy.fractional.L2::evict_first.b64": 64,
+          "ld.global.L1::evict_first.L2::cache_hint.b16": 32,
+          "st.global.L1::evict_first.L2::cache_hint.b16": 32
+        }
+      },
+      "provenance": null,
+      "ptx_sha256": "378a158cc0f036bff46660c65bbff1db5e2c65f29b375f1138cc6e550e65f06d",
+      "reported_frontend_sites": 515,
+      "reported_original_sites": 387,
+      "rival": "lexical coverage, lowering or copied frontend sites; require per-site mapping",
+      "tag": "unknown"
+    },
+    {
+      "axis": "raw_opcode",
+      "entry": "zero_centered_rmsnorm",
+      "ptx_sha256": "b04251d651cebab17e47d43a64f7983bea80a3b56f7ff24cb30e5dec51c22a16",
+      "rival": "toolchain or opcode vocabulary changed",
+      "sites": [
+        {
+          "id": 130,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            233,
+            2,
+            233,
+            44
+          ]
+        },
+        {
+          "id": 132,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            239,
+            2,
+            239,
+            43
+          ]
+        },
+        {
+          "id": 134,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            245,
+            2,
+            245,
+            43
+          ]
+        },
+        {
+          "id": 136,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            251,
+            2,
+            251,
+            43
+          ]
+        },
+        {
+          "id": 138,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            257,
+            2,
+            257,
+            43
+          ]
+        },
+        {
+          "id": 140,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            263,
+            2,
+            263,
+            44
+          ]
+        },
+        {
+          "id": 142,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            269,
+            2,
+            269,
+            43
+          ]
+        },
+        {
+          "id": 144,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            275,
+            2,
+            275,
+            43
+          ]
+        },
+        {
+          "id": 146,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            281,
+            2,
+            281,
+            43
+          ]
+        },
+        {
+          "id": 148,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            287,
+            2,
+            287,
+            43
+          ]
+        },
+        {
+          "id": 163,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            312,
+            2,
+            312,
+            42
+          ]
+        },
+        {
+          "id": 165,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 36,
+            "file": "standard.py",
+            "file_id": 2,
+            "line": 293
+          },
+          "span": [
+            318,
+            2,
+            318,
+            43
+          ]
+        },
+        {
+          "id": 287,
+          "opcode": "shfl.sync.bfly.b32",
+          "reason": "unmodeled opcode family",
+          "source": {
+            "column": 30,
+            "file": "zero_centered_rmsnorm.py",
+            "file_id": 1,
+            "line": 21
+          },
+          "span": [
+            495,
+            2,
+            495,
+            45
+          ]
+        }
+      ],
+      "tag": "unknown",
+      "vocabulary": "ptx-site-v1"
+    }
+  ]
+}

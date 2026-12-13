@@ -1,0 +1,31 @@
+{
+  "original_lean_receipt_verified": true,
+  "proof_witness_rows": 3,
+  "receipts": {
+    "lean_certificates": {
+      "sha256": "021e1167564aed32f87754621e18b8776f578fc0dc6b6fa45db5220a2233a47c",
+      "source_sha256": "446fd7e7ecaf1fd84c438d36bbcd5857a451f8d259ad44bbe403035a919d4cec"
+    },
+    "lift_inventory": {
+      "sha256": "a11fb5e1eb33e6632174f3f0f1b34a69110d363b083d51ca172260682856bdd5"
+    },
+    "proof_witness": {
+      "sha256": "04af5a4dff75d71f7cec535e9e0768333a4408770e1c9eaaa0f85b5d93d768fe"
+    },
+    "z3_audit": {
+      "sha256": "c600bae895fe062f5b6712bb3a29d6f9eeeecb4ec7c12e726d4003d204868032"
+    }
+  },
+  "root_sha256": "51ceb2ac194d5d95892846aa99dcafb1f82ba83a83e0dd11d70a2eba63094017",
+  "rows": 24,
+  "rows_per_architecture": {
+    "sm_100a": 8,
+    "sm_103a": 8,
+    "sm_90a": 8
+  },
+  "verification_elapsed_ms": 5.022,
+  "z3_audit_statuses": {
+    "FINDINGS": 3,
+    "PASS": 21
+  }
+}

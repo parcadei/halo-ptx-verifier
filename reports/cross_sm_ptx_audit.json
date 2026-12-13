@@ -1,0 +1,1268 @@
+{
+  "scope": "Common TensorLean CTA model, not GPU execution or target legality",
+  "originals": 24,
+  "direct": 16,
+  "composed": 8,
+  "relations": [
+    {
+      "entry": "masked_softmax_backward",
+      "from": {
+        "file": "reports/ptx_dumps/sm90/track01__masked_softmax_backward.ptx",
+        "sha256": "88948d9231699a322872650e96fc6f6ec33222f53717e2c4e04162b89ae6587d",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm100/track01__masked_softmax_backward.ptx",
+        "sha256": "c69766daf2ab0a1aa3d1904e2a30e5b5369e5eb1f187f9c83ba90186bc98bd76",
+        "target": "sm_100a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "deb34557631a1424128e9746e628c53ed14255e5cd507a4b87f43d2c67c3e777",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track01",
+          "kernel": "masked_softmax_backward",
+          "signature": {
+            "scores_ptr": "*fp32",
+            "allowed_ptr": "*u8",
+            "lse_ptr": "*fp32",
+            "upstream_ptr": "*fp32",
+            "delta_ptr": "*fp32",
+            "probs_ptr": "*bf16",
+            "d_scores_ptr": "*bf16",
+            "n_queries": "i32",
+            "n_keys": "i32",
+            "stride_allowed": "i32",
+            "scale": "fp32"
+          },
+          "constants": {
+            "BLOCK_KEYS": 512
+          },
+          "num_warps": 4,
+          "source_sha256": "99139013a71c51f6a176a915b72618984285385e943f1b23b11e5633da078ec7"
+        },
+        "threads_per_cta": 128,
+        "address_size": 64
+      },
+      "profile_sha256": "f5c330060d043a2f2f961786e3b3b05704fd7e4b1fd5dd6ad6da96bf935d80bf",
+      "basis": "direct",
+      "via": null,
+      "normalized_bytes_equal": true,
+      "constructor_equality": "direct"
+    },
+    {
+      "entry": "masked_softmax_backward",
+      "from": {
+        "file": "reports/ptx_dumps/sm90/track01__masked_softmax_backward.ptx",
+        "sha256": "88948d9231699a322872650e96fc6f6ec33222f53717e2c4e04162b89ae6587d",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm103/track01__masked_softmax_backward.ptx",
+        "sha256": "666944aef59ae95f828c0fb7576ca7096ad67b1e3572ec8857adc37187d2e1fd",
+        "target": "sm_103a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "deb34557631a1424128e9746e628c53ed14255e5cd507a4b87f43d2c67c3e777",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track01",
+          "kernel": "masked_softmax_backward",
+          "signature": {
+            "scores_ptr": "*fp32",
+            "allowed_ptr": "*u8",
+            "lse_ptr": "*fp32",
+            "upstream_ptr": "*fp32",
+            "delta_ptr": "*fp32",
+            "probs_ptr": "*bf16",
+            "d_scores_ptr": "*bf16",
+            "n_queries": "i32",
+            "n_keys": "i32",
+            "stride_allowed": "i32",
+            "scale": "fp32"
+          },
+          "constants": {
+            "BLOCK_KEYS": 512
+          },
+          "num_warps": 4,
+          "source_sha256": "99139013a71c51f6a176a915b72618984285385e943f1b23b11e5633da078ec7"
+        },
+        "threads_per_cta": 128,
+        "address_size": 64
+      },
+      "profile_sha256": "f5c330060d043a2f2f961786e3b3b05704fd7e4b1fd5dd6ad6da96bf935d80bf",
+      "basis": "direct",
+      "via": null,
+      "normalized_bytes_equal": true,
+      "constructor_equality": "direct"
+    },
+    {
+      "entry": "masked_softmax_backward",
+      "from": {
+        "file": "reports/ptx_dumps/sm100/track01__masked_softmax_backward.ptx",
+        "sha256": "c69766daf2ab0a1aa3d1904e2a30e5b5369e5eb1f187f9c83ba90186bc98bd76",
+        "target": "sm_100a",
+        "version": "8.8"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm103/track01__masked_softmax_backward.ptx",
+        "sha256": "666944aef59ae95f828c0fb7576ca7096ad67b1e3572ec8857adc37187d2e1fd",
+        "target": "sm_103a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "deb34557631a1424128e9746e628c53ed14255e5cd507a4b87f43d2c67c3e777",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track01",
+          "kernel": "masked_softmax_backward",
+          "signature": {
+            "scores_ptr": "*fp32",
+            "allowed_ptr": "*u8",
+            "lse_ptr": "*fp32",
+            "upstream_ptr": "*fp32",
+            "delta_ptr": "*fp32",
+            "probs_ptr": "*bf16",
+            "d_scores_ptr": "*bf16",
+            "n_queries": "i32",
+            "n_keys": "i32",
+            "stride_allowed": "i32",
+            "scale": "fp32"
+          },
+          "constants": {
+            "BLOCK_KEYS": 512
+          },
+          "num_warps": 4,
+          "source_sha256": "99139013a71c51f6a176a915b72618984285385e943f1b23b11e5633da078ec7"
+        },
+        "threads_per_cta": 128,
+        "address_size": 64
+      },
+      "profile_sha256": "f5c330060d043a2f2f961786e3b3b05704fd7e4b1fd5dd6ad6da96bf935d80bf",
+      "basis": "composed",
+      "via": {
+        "file": "reports/ptx_dumps/sm90/track01__masked_softmax_backward.ptx",
+        "sha256": "88948d9231699a322872650e96fc6f6ec33222f53717e2c4e04162b89ae6587d",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "normalized_bytes_equal": true,
+      "constructor_equality": "composed"
+    },
+    {
+      "entry": "softcap_cross_entropy",
+      "from": {
+        "file": "reports/ptx_dumps/sm90/track02__softcap_cross_entropy.ptx",
+        "sha256": "f23f55236fdb32b731aecb50b0025a2ffe30d354458bcd21662bd6a6bbeee7fe",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm100/track02__softcap_cross_entropy.ptx",
+        "sha256": "38fe9be3c4c19d14739ec53844ea27dcbed15d0ad03f29cade8f3083f181d67a",
+        "target": "sm_100a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "6efe08760ff28714d330c64407dd154f8e6b0932bd92f23c74bbdb42cee8f50a",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track02",
+          "kernel": "softcap_cross_entropy",
+          "signature": {
+            "logits_ptr": "*bf16",
+            "targets_ptr": "*i64",
+            "row_losses_ptr": "*fp32",
+            "row_correct_ptr": "*i32",
+            "row_valid_ptr": "*i32",
+            "n_rows": "i32",
+            "vocab_size": "i32",
+            "stride_logits": "i32",
+            "mult": "fp32",
+            "softcap": "fp32",
+            "mult_over_cap": "fp32",
+            "ignore_index": "i32"
+          },
+          "constants": {
+            "HAS_SCALE": true,
+            "HAS_SOFTCAP": true,
+            "WRITE_GRAD": true,
+            "BLOCK_V": 2048
+          },
+          "num_warps": 8,
+          "source_sha256": "b968279176d617b0ffeecad045a7792830896f3fbeca66385fd7877457b89347"
+        },
+        "threads_per_cta": 256,
+        "address_size": 64
+      },
+      "profile_sha256": "1b29d7c31f857eb691d9bbe1eee177c85ee1a4c34f51c8544a357464aaf130fa",
+      "basis": "direct",
+      "via": null,
+      "normalized_bytes_equal": true,
+      "constructor_equality": "direct"
+    },
+    {
+      "entry": "softcap_cross_entropy",
+      "from": {
+        "file": "reports/ptx_dumps/sm90/track02__softcap_cross_entropy.ptx",
+        "sha256": "f23f55236fdb32b731aecb50b0025a2ffe30d354458bcd21662bd6a6bbeee7fe",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm103/track02__softcap_cross_entropy.ptx",
+        "sha256": "e6f367a6236d55e9e068a603439e9409f73720441f1ed8a986b984236154fc9d",
+        "target": "sm_103a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "6efe08760ff28714d330c64407dd154f8e6b0932bd92f23c74bbdb42cee8f50a",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track02",
+          "kernel": "softcap_cross_entropy",
+          "signature": {
+            "logits_ptr": "*bf16",
+            "targets_ptr": "*i64",
+            "row_losses_ptr": "*fp32",
+            "row_correct_ptr": "*i32",
+            "row_valid_ptr": "*i32",
+            "n_rows": "i32",
+            "vocab_size": "i32",
+            "stride_logits": "i32",
+            "mult": "fp32",
+            "softcap": "fp32",
+            "mult_over_cap": "fp32",
+            "ignore_index": "i32"
+          },
+          "constants": {
+            "HAS_SCALE": true,
+            "HAS_SOFTCAP": true,
+            "WRITE_GRAD": true,
+            "BLOCK_V": 2048
+          },
+          "num_warps": 8,
+          "source_sha256": "b968279176d617b0ffeecad045a7792830896f3fbeca66385fd7877457b89347"
+        },
+        "threads_per_cta": 256,
+        "address_size": 64
+      },
+      "profile_sha256": "1b29d7c31f857eb691d9bbe1eee177c85ee1a4c34f51c8544a357464aaf130fa",
+      "basis": "direct",
+      "via": null,
+      "normalized_bytes_equal": true,
+      "constructor_equality": "direct"
+    },
+    {
+      "entry": "softcap_cross_entropy",
+      "from": {
+        "file": "reports/ptx_dumps/sm100/track02__softcap_cross_entropy.ptx",
+        "sha256": "38fe9be3c4c19d14739ec53844ea27dcbed15d0ad03f29cade8f3083f181d67a",
+        "target": "sm_100a",
+        "version": "8.8"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm103/track02__softcap_cross_entropy.ptx",
+        "sha256": "e6f367a6236d55e9e068a603439e9409f73720441f1ed8a986b984236154fc9d",
+        "target": "sm_103a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "6efe08760ff28714d330c64407dd154f8e6b0932bd92f23c74bbdb42cee8f50a",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track02",
+          "kernel": "softcap_cross_entropy",
+          "signature": {
+            "logits_ptr": "*bf16",
+            "targets_ptr": "*i64",
+            "row_losses_ptr": "*fp32",
+            "row_correct_ptr": "*i32",
+            "row_valid_ptr": "*i32",
+            "n_rows": "i32",
+            "vocab_size": "i32",
+            "stride_logits": "i32",
+            "mult": "fp32",
+            "softcap": "fp32",
+            "mult_over_cap": "fp32",
+            "ignore_index": "i32"
+          },
+          "constants": {
+            "HAS_SCALE": true,
+            "HAS_SOFTCAP": true,
+            "WRITE_GRAD": true,
+            "BLOCK_V": 2048
+          },
+          "num_warps": 8,
+          "source_sha256": "b968279176d617b0ffeecad045a7792830896f3fbeca66385fd7877457b89347"
+        },
+        "threads_per_cta": 256,
+        "address_size": 64
+      },
+      "profile_sha256": "1b29d7c31f857eb691d9bbe1eee177c85ee1a4c34f51c8544a357464aaf130fa",
+      "basis": "composed",
+      "via": {
+        "file": "reports/ptx_dumps/sm90/track02__softcap_cross_entropy.ptx",
+        "sha256": "f23f55236fdb32b731aecb50b0025a2ffe30d354458bcd21662bd6a6bbeee7fe",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "normalized_bytes_equal": true,
+      "constructor_equality": "composed"
+    },
+    {
+      "entry": "moe_gather_reduce",
+      "from": {
+        "file": "reports/ptx_dumps/sm90/track03__moe_gather_reduce.ptx",
+        "sha256": "c8f04004204861e4038d85c38ffa3913e33c3d34ede468d4d7d1155b5ee318b6",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm100/track03__moe_gather_reduce.ptx",
+        "sha256": "dd130221b014194b72b4785001e5f40a5f5207dfa53cbb257bd978e239b33039",
+        "target": "sm_100a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "0c7c85fe475a079383751d97fc0cd616c21342386f9f8bb6eb4cc8d872ee656e",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track03",
+          "kernel": "moe_gather_reduce",
+          "signature": {
+            "src_ptr": "*bf16",
+            "weight_ptr": "*fp32",
+            "inv_map_ptr": "*i64",
+            "out_ptr": "*bf16",
+            "n_src": "i32",
+            "hidden": "i32"
+          },
+          "constants": {
+            "TOP_K": 4,
+            "HAS_WEIGHT": true,
+            "BLOCK_H": 1024
+          },
+          "num_warps": 4,
+          "source_sha256": "6b05286a0faec924cce530e098b1dfab4c72d5bad17ff82b832aee17d50950ee"
+        },
+        "threads_per_cta": 128,
+        "address_size": 64
+      },
+      "profile_sha256": "e00c26a0e0f666183924f99be079eb3fb297d208ff18ca92e99c1bdf7b857249",
+      "basis": "direct",
+      "via": null,
+      "normalized_bytes_equal": true,
+      "constructor_equality": "direct"
+    },
+    {
+      "entry": "moe_gather_reduce",
+      "from": {
+        "file": "reports/ptx_dumps/sm90/track03__moe_gather_reduce.ptx",
+        "sha256": "c8f04004204861e4038d85c38ffa3913e33c3d34ede468d4d7d1155b5ee318b6",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm103/track03__moe_gather_reduce.ptx",
+        "sha256": "8cfa663f13558fc23832906cf2a3d520ae1bf205b4c1b18bc25cffcac9d9661f",
+        "target": "sm_103a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "0c7c85fe475a079383751d97fc0cd616c21342386f9f8bb6eb4cc8d872ee656e",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track03",
+          "kernel": "moe_gather_reduce",
+          "signature": {
+            "src_ptr": "*bf16",
+            "weight_ptr": "*fp32",
+            "inv_map_ptr": "*i64",
+            "out_ptr": "*bf16",
+            "n_src": "i32",
+            "hidden": "i32"
+          },
+          "constants": {
+            "TOP_K": 4,
+            "HAS_WEIGHT": true,
+            "BLOCK_H": 1024
+          },
+          "num_warps": 4,
+          "source_sha256": "6b05286a0faec924cce530e098b1dfab4c72d5bad17ff82b832aee17d50950ee"
+        },
+        "threads_per_cta": 128,
+        "address_size": 64
+      },
+      "profile_sha256": "e00c26a0e0f666183924f99be079eb3fb297d208ff18ca92e99c1bdf7b857249",
+      "basis": "direct",
+      "via": null,
+      "normalized_bytes_equal": true,
+      "constructor_equality": "direct"
+    },
+    {
+      "entry": "moe_gather_reduce",
+      "from": {
+        "file": "reports/ptx_dumps/sm100/track03__moe_gather_reduce.ptx",
+        "sha256": "dd130221b014194b72b4785001e5f40a5f5207dfa53cbb257bd978e239b33039",
+        "target": "sm_100a",
+        "version": "8.8"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm103/track03__moe_gather_reduce.ptx",
+        "sha256": "8cfa663f13558fc23832906cf2a3d520ae1bf205b4c1b18bc25cffcac9d9661f",
+        "target": "sm_103a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "0c7c85fe475a079383751d97fc0cd616c21342386f9f8bb6eb4cc8d872ee656e",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track03",
+          "kernel": "moe_gather_reduce",
+          "signature": {
+            "src_ptr": "*bf16",
+            "weight_ptr": "*fp32",
+            "inv_map_ptr": "*i64",
+            "out_ptr": "*bf16",
+            "n_src": "i32",
+            "hidden": "i32"
+          },
+          "constants": {
+            "TOP_K": 4,
+            "HAS_WEIGHT": true,
+            "BLOCK_H": 1024
+          },
+          "num_warps": 4,
+          "source_sha256": "6b05286a0faec924cce530e098b1dfab4c72d5bad17ff82b832aee17d50950ee"
+        },
+        "threads_per_cta": 128,
+        "address_size": 64
+      },
+      "profile_sha256": "e00c26a0e0f666183924f99be079eb3fb297d208ff18ca92e99c1bdf7b857249",
+      "basis": "composed",
+      "via": {
+        "file": "reports/ptx_dumps/sm90/track03__moe_gather_reduce.ptx",
+        "sha256": "c8f04004204861e4038d85c38ffa3913e33c3d34ede468d4d7d1155b5ee318b6",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "normalized_bytes_equal": true,
+      "constructor_equality": "composed"
+    },
+    {
+      "entry": "fused_add_rmsnorm",
+      "from": {
+        "file": "reports/ptx_dumps/sm90/track04__fused_add_rmsnorm.ptx",
+        "sha256": "378a158cc0f036bff46660c65bbff1db5e2c65f29b375f1138cc6e550e65f06d",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm100/track04__fused_add_rmsnorm.ptx",
+        "sha256": "4a6fbc2595575dc06d5539179b2800217f923aa97b00d5cc7e9b5fa667d38ace",
+        "target": "sm_100a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "53c3605526341496d09bb8b31e32cb4c9fc7d96cfda17aba1e630d4c0b600151",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track04",
+          "kernel": "fused_add_rmsnorm",
+          "signature": {
+            "res_ptr": "*bf16",
+            "delta_ptr": "*bf16",
+            "w_ptr": "*bf16",
+            "h_out_ptr": "*bf16",
+            "y_ptr": "*bf16",
+            "rstd_ptr": "*fp32",
+            "n_rows": "i32",
+            "eps": "fp32"
+          },
+          "constants": {
+            "D": 1024,
+            "BLOCK_N": 1024,
+            "ROWS": 2
+          },
+          "num_warps": 4,
+          "source_sha256": "ffe90e0d91f3a60ccef33cf4ee306fa0b0b041086c7b1e29f67e1035c3d6c860"
+        },
+        "threads_per_cta": 128,
+        "address_size": 64
+      },
+      "profile_sha256": "94d4f0902fccb3af78e95240c16bb15a78ece4bff3c8a85e5468ad6043fa3ea1",
+      "basis": "direct",
+      "via": null,
+      "normalized_bytes_equal": true,
+      "constructor_equality": "direct"
+    },
+    {
+      "entry": "fused_add_rmsnorm",
+      "from": {
+        "file": "reports/ptx_dumps/sm90/track04__fused_add_rmsnorm.ptx",
+        "sha256": "378a158cc0f036bff46660c65bbff1db5e2c65f29b375f1138cc6e550e65f06d",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm103/track04__fused_add_rmsnorm.ptx",
+        "sha256": "3ea8f57ab7f249a98220a868deaacd0ee641e9eb243ae14d19084b8745bc0728",
+        "target": "sm_103a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "53c3605526341496d09bb8b31e32cb4c9fc7d96cfda17aba1e630d4c0b600151",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track04",
+          "kernel": "fused_add_rmsnorm",
+          "signature": {
+            "res_ptr": "*bf16",
+            "delta_ptr": "*bf16",
+            "w_ptr": "*bf16",
+            "h_out_ptr": "*bf16",
+            "y_ptr": "*bf16",
+            "rstd_ptr": "*fp32",
+            "n_rows": "i32",
+            "eps": "fp32"
+          },
+          "constants": {
+            "D": 1024,
+            "BLOCK_N": 1024,
+            "ROWS": 2
+          },
+          "num_warps": 4,
+          "source_sha256": "ffe90e0d91f3a60ccef33cf4ee306fa0b0b041086c7b1e29f67e1035c3d6c860"
+        },
+        "threads_per_cta": 128,
+        "address_size": 64
+      },
+      "profile_sha256": "94d4f0902fccb3af78e95240c16bb15a78ece4bff3c8a85e5468ad6043fa3ea1",
+      "basis": "direct",
+      "via": null,
+      "normalized_bytes_equal": true,
+      "constructor_equality": "direct"
+    },
+    {
+      "entry": "fused_add_rmsnorm",
+      "from": {
+        "file": "reports/ptx_dumps/sm100/track04__fused_add_rmsnorm.ptx",
+        "sha256": "4a6fbc2595575dc06d5539179b2800217f923aa97b00d5cc7e9b5fa667d38ace",
+        "target": "sm_100a",
+        "version": "8.8"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm103/track04__fused_add_rmsnorm.ptx",
+        "sha256": "3ea8f57ab7f249a98220a868deaacd0ee641e9eb243ae14d19084b8745bc0728",
+        "target": "sm_103a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "53c3605526341496d09bb8b31e32cb4c9fc7d96cfda17aba1e630d4c0b600151",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track04",
+          "kernel": "fused_add_rmsnorm",
+          "signature": {
+            "res_ptr": "*bf16",
+            "delta_ptr": "*bf16",
+            "w_ptr": "*bf16",
+            "h_out_ptr": "*bf16",
+            "y_ptr": "*bf16",
+            "rstd_ptr": "*fp32",
+            "n_rows": "i32",
+            "eps": "fp32"
+          },
+          "constants": {
+            "D": 1024,
+            "BLOCK_N": 1024,
+            "ROWS": 2
+          },
+          "num_warps": 4,
+          "source_sha256": "ffe90e0d91f3a60ccef33cf4ee306fa0b0b041086c7b1e29f67e1035c3d6c860"
+        },
+        "threads_per_cta": 128,
+        "address_size": 64
+      },
+      "profile_sha256": "94d4f0902fccb3af78e95240c16bb15a78ece4bff3c8a85e5468ad6043fa3ea1",
+      "basis": "composed",
+      "via": {
+        "file": "reports/ptx_dumps/sm90/track04__fused_add_rmsnorm.ptx",
+        "sha256": "378a158cc0f036bff46660c65bbff1db5e2c65f29b375f1138cc6e550e65f06d",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "normalized_bytes_equal": true,
+      "constructor_equality": "composed"
+    },
+    {
+      "entry": "half_rope_qk",
+      "from": {
+        "file": "reports/ptx_dumps/sm90/track04__half_rope_qk.ptx",
+        "sha256": "0a3732852c13b3e7bd2e46709957a8f7f1a5bf4b58d73bb8395c607b8293ae06",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm100/track04__half_rope_qk.ptx",
+        "sha256": "124eb652a6bae9882b7ef15dd6a3b230cd73b525ad726d3aecf9a35c6352188a",
+        "target": "sm_100a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "3b494ac57ee874fc15f9599397f624ac793c873c505b6e0ab38c785d417226b4",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track04",
+          "kernel": "half_rope_qk",
+          "signature": {
+            "q_ptr": "*bf16",
+            "k_ptr": "*bf16",
+            "cos_ptr": "*fp32",
+            "sin_ptr": "*fp32",
+            "out_q_ptr": "*bf16",
+            "out_k_ptr": "*bf16",
+            "total_rows": "i32",
+            "n_q_heads": "i32",
+            "half_dim": "i32",
+            "stride_q_row": "i32",
+            "stride_q_head": "i32",
+            "stride_k_row": "i32",
+            "stride_k_head": "i32",
+            "stride_cs_row": "i32",
+            "stride_oq_row": "i32",
+            "stride_oq_head": "i32",
+            "stride_ok_row": "i32",
+            "stride_ok_head": "i32"
+          },
+          "constants": {
+            "BACKWARD": false,
+            "BLOCK_HALF_D": 64,
+            "ROWS": 16
+          },
+          "num_warps": 4,
+          "source_sha256": "a6328d1578c8c057895175a218562b4c19c7b3c6e51c9cdf08e871152b251315"
+        },
+        "threads_per_cta": 128,
+        "address_size": 64
+      },
+      "profile_sha256": "1dd4c76a9abe90b8c5e5d3d9884935ebeb89b8b79f4d89848d5d30fed46487ce",
+      "basis": "direct",
+      "via": null,
+      "normalized_bytes_equal": true,
+      "constructor_equality": "direct"
+    },
+    {
+      "entry": "half_rope_qk",
+      "from": {
+        "file": "reports/ptx_dumps/sm90/track04__half_rope_qk.ptx",
+        "sha256": "0a3732852c13b3e7bd2e46709957a8f7f1a5bf4b58d73bb8395c607b8293ae06",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm103/track04__half_rope_qk.ptx",
+        "sha256": "b43c0c8f36f58ba0222d11d8e597870089c63cb1162932ee3a38761ae383fe85",
+        "target": "sm_103a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "3b494ac57ee874fc15f9599397f624ac793c873c505b6e0ab38c785d417226b4",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track04",
+          "kernel": "half_rope_qk",
+          "signature": {
+            "q_ptr": "*bf16",
+            "k_ptr": "*bf16",
+            "cos_ptr": "*fp32",
+            "sin_ptr": "*fp32",
+            "out_q_ptr": "*bf16",
+            "out_k_ptr": "*bf16",
+            "total_rows": "i32",
+            "n_q_heads": "i32",
+            "half_dim": "i32",
+            "stride_q_row": "i32",
+            "stride_q_head": "i32",
+            "stride_k_row": "i32",
+            "stride_k_head": "i32",
+            "stride_cs_row": "i32",
+            "stride_oq_row": "i32",
+            "stride_oq_head": "i32",
+            "stride_ok_row": "i32",
+            "stride_ok_head": "i32"
+          },
+          "constants": {
+            "BACKWARD": false,
+            "BLOCK_HALF_D": 64,
+            "ROWS": 16
+          },
+          "num_warps": 4,
+          "source_sha256": "a6328d1578c8c057895175a218562b4c19c7b3c6e51c9cdf08e871152b251315"
+        },
+        "threads_per_cta": 128,
+        "address_size": 64
+      },
+      "profile_sha256": "1dd4c76a9abe90b8c5e5d3d9884935ebeb89b8b79f4d89848d5d30fed46487ce",
+      "basis": "direct",
+      "via": null,
+      "normalized_bytes_equal": true,
+      "constructor_equality": "direct"
+    },
+    {
+      "entry": "half_rope_qk",
+      "from": {
+        "file": "reports/ptx_dumps/sm100/track04__half_rope_qk.ptx",
+        "sha256": "124eb652a6bae9882b7ef15dd6a3b230cd73b525ad726d3aecf9a35c6352188a",
+        "target": "sm_100a",
+        "version": "8.8"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm103/track04__half_rope_qk.ptx",
+        "sha256": "b43c0c8f36f58ba0222d11d8e597870089c63cb1162932ee3a38761ae383fe85",
+        "target": "sm_103a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "3b494ac57ee874fc15f9599397f624ac793c873c505b6e0ab38c785d417226b4",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track04",
+          "kernel": "half_rope_qk",
+          "signature": {
+            "q_ptr": "*bf16",
+            "k_ptr": "*bf16",
+            "cos_ptr": "*fp32",
+            "sin_ptr": "*fp32",
+            "out_q_ptr": "*bf16",
+            "out_k_ptr": "*bf16",
+            "total_rows": "i32",
+            "n_q_heads": "i32",
+            "half_dim": "i32",
+            "stride_q_row": "i32",
+            "stride_q_head": "i32",
+            "stride_k_row": "i32",
+            "stride_k_head": "i32",
+            "stride_cs_row": "i32",
+            "stride_oq_row": "i32",
+            "stride_oq_head": "i32",
+            "stride_ok_row": "i32",
+            "stride_ok_head": "i32"
+          },
+          "constants": {
+            "BACKWARD": false,
+            "BLOCK_HALF_D": 64,
+            "ROWS": 16
+          },
+          "num_warps": 4,
+          "source_sha256": "a6328d1578c8c057895175a218562b4c19c7b3c6e51c9cdf08e871152b251315"
+        },
+        "threads_per_cta": 128,
+        "address_size": 64
+      },
+      "profile_sha256": "1dd4c76a9abe90b8c5e5d3d9884935ebeb89b8b79f4d89848d5d30fed46487ce",
+      "basis": "composed",
+      "via": {
+        "file": "reports/ptx_dumps/sm90/track04__half_rope_qk.ptx",
+        "sha256": "0a3732852c13b3e7bd2e46709957a8f7f1a5bf4b58d73bb8395c607b8293ae06",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "normalized_bytes_equal": true,
+      "constructor_equality": "composed"
+    },
+    {
+      "entry": "zero_centered_rmsnorm",
+      "from": {
+        "file": "reports/ptx_dumps/sm90/track05__zero_centered_rmsnorm.ptx",
+        "sha256": "b04251d651cebab17e47d43a64f7983bea80a3b56f7ff24cb30e5dec51c22a16",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm100/track05__zero_centered_rmsnorm.ptx",
+        "sha256": "0cfaa6aeb44d3078e5ebe6ea29f804e454faaf2f1da55dbd82ccaaa467b88772",
+        "target": "sm_100a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "17bdf8d158259c0f5b911389d4abfcd58ade59520daa3784ebb3fa9df52f771d",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track05",
+          "kernel": "zero_centered_rmsnorm",
+          "signature": {
+            "x_ptr": "*bf16",
+            "w_ptr": "*bf16",
+            "y_ptr": "*bf16",
+            "rstd_ptr": "*fp32",
+            "n_rows": "i32",
+            "stride_x_step": "i32",
+            "eps": "fp32"
+          },
+          "constants": {
+            "D": 1024,
+            "STRIDE_X_SCALE": 1,
+            "BLOCK_N": 1024,
+            "ROWS": 2
+          },
+          "num_warps": 4,
+          "source_sha256": "9d66cd2d3a222fe979f9e2bc04778d9cc97843bd3dfe3652f70b3d96a8cc11a7"
+        },
+        "threads_per_cta": 128,
+        "address_size": 64
+      },
+      "profile_sha256": "deeb269485c1070e42b8b74142fd4e870360a832a9fae11c793ab3f983bc7cd7",
+      "basis": "direct",
+      "via": null,
+      "normalized_bytes_equal": true,
+      "constructor_equality": "direct"
+    },
+    {
+      "entry": "zero_centered_rmsnorm",
+      "from": {
+        "file": "reports/ptx_dumps/sm90/track05__zero_centered_rmsnorm.ptx",
+        "sha256": "b04251d651cebab17e47d43a64f7983bea80a3b56f7ff24cb30e5dec51c22a16",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm103/track05__zero_centered_rmsnorm.ptx",
+        "sha256": "692fb49f7862498344a0b777d14bc64731cd248f24ea7a650491125a7c492c51",
+        "target": "sm_103a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "17bdf8d158259c0f5b911389d4abfcd58ade59520daa3784ebb3fa9df52f771d",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track05",
+          "kernel": "zero_centered_rmsnorm",
+          "signature": {
+            "x_ptr": "*bf16",
+            "w_ptr": "*bf16",
+            "y_ptr": "*bf16",
+            "rstd_ptr": "*fp32",
+            "n_rows": "i32",
+            "stride_x_step": "i32",
+            "eps": "fp32"
+          },
+          "constants": {
+            "D": 1024,
+            "STRIDE_X_SCALE": 1,
+            "BLOCK_N": 1024,
+            "ROWS": 2
+          },
+          "num_warps": 4,
+          "source_sha256": "9d66cd2d3a222fe979f9e2bc04778d9cc97843bd3dfe3652f70b3d96a8cc11a7"
+        },
+        "threads_per_cta": 128,
+        "address_size": 64
+      },
+      "profile_sha256": "deeb269485c1070e42b8b74142fd4e870360a832a9fae11c793ab3f983bc7cd7",
+      "basis": "direct",
+      "via": null,
+      "normalized_bytes_equal": true,
+      "constructor_equality": "direct"
+    },
+    {
+      "entry": "zero_centered_rmsnorm",
+      "from": {
+        "file": "reports/ptx_dumps/sm100/track05__zero_centered_rmsnorm.ptx",
+        "sha256": "0cfaa6aeb44d3078e5ebe6ea29f804e454faaf2f1da55dbd82ccaaa467b88772",
+        "target": "sm_100a",
+        "version": "8.8"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm103/track05__zero_centered_rmsnorm.ptx",
+        "sha256": "692fb49f7862498344a0b777d14bc64731cd248f24ea7a650491125a7c492c51",
+        "target": "sm_103a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "17bdf8d158259c0f5b911389d4abfcd58ade59520daa3784ebb3fa9df52f771d",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track05",
+          "kernel": "zero_centered_rmsnorm",
+          "signature": {
+            "x_ptr": "*bf16",
+            "w_ptr": "*bf16",
+            "y_ptr": "*bf16",
+            "rstd_ptr": "*fp32",
+            "n_rows": "i32",
+            "stride_x_step": "i32",
+            "eps": "fp32"
+          },
+          "constants": {
+            "D": 1024,
+            "STRIDE_X_SCALE": 1,
+            "BLOCK_N": 1024,
+            "ROWS": 2
+          },
+          "num_warps": 4,
+          "source_sha256": "9d66cd2d3a222fe979f9e2bc04778d9cc97843bd3dfe3652f70b3d96a8cc11a7"
+        },
+        "threads_per_cta": 128,
+        "address_size": 64
+      },
+      "profile_sha256": "deeb269485c1070e42b8b74142fd4e870360a832a9fae11c793ab3f983bc7cd7",
+      "basis": "composed",
+      "via": {
+        "file": "reports/ptx_dumps/sm90/track05__zero_centered_rmsnorm.ptx",
+        "sha256": "b04251d651cebab17e47d43a64f7983bea80a3b56f7ff24cb30e5dec51c22a16",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "normalized_bytes_equal": true,
+      "constructor_equality": "composed"
+    },
+    {
+      "entry": "fused_relu2",
+      "from": {
+        "file": "reports/ptx_dumps/sm90/track06__fused_relu2.ptx",
+        "sha256": "300ea3564a77c88149e633a89a8b01bdf517e210f9db9078c6971255ea479516",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm100/track06__fused_relu2.ptx",
+        "sha256": "71306553b36b7a61f2d4196e2c0bac91f7da9391507f6cb4df2b56be9320dd4a",
+        "target": "sm_100a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "082205a2737f6e544b3baa1104ae0fe58975cb103672653d5b7b296eec373a66",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track06",
+          "kernel": "fused_relu2",
+          "signature": {
+            "x_ptr": "*bf16",
+            "y_ptr": "*bf16",
+            "n_elements": "i32"
+          },
+          "constants": {
+            "BLOCK_SIZE": 1024
+          },
+          "num_warps": 4,
+          "source_sha256": "5c312327b9b9bf2e367461a9f15234170db3a8829bb5b667ce66fc71d1e2b7d9"
+        },
+        "threads_per_cta": 128,
+        "address_size": 64
+      },
+      "profile_sha256": "99ae954fe02825987fe97ad286a3f7ffb829ac1cc34f14f5f3f98cdb8b87ed5f",
+      "basis": "direct",
+      "via": null,
+      "normalized_bytes_equal": true,
+      "constructor_equality": "direct",
+      "body_theorem": "CrossSmEquiv.relu_sm90_eq_sm100"
+    },
+    {
+      "entry": "fused_relu2",
+      "from": {
+        "file": "reports/ptx_dumps/sm90/track06__fused_relu2.ptx",
+        "sha256": "300ea3564a77c88149e633a89a8b01bdf517e210f9db9078c6971255ea479516",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm103/track06__fused_relu2.ptx",
+        "sha256": "0768427f5596d2666161e0997b070f5179716f6adfdf474cb3f3aaae1d04a871",
+        "target": "sm_103a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "082205a2737f6e544b3baa1104ae0fe58975cb103672653d5b7b296eec373a66",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track06",
+          "kernel": "fused_relu2",
+          "signature": {
+            "x_ptr": "*bf16",
+            "y_ptr": "*bf16",
+            "n_elements": "i32"
+          },
+          "constants": {
+            "BLOCK_SIZE": 1024
+          },
+          "num_warps": 4,
+          "source_sha256": "5c312327b9b9bf2e367461a9f15234170db3a8829bb5b667ce66fc71d1e2b7d9"
+        },
+        "threads_per_cta": 128,
+        "address_size": 64
+      },
+      "profile_sha256": "99ae954fe02825987fe97ad286a3f7ffb829ac1cc34f14f5f3f98cdb8b87ed5f",
+      "basis": "direct",
+      "via": null,
+      "normalized_bytes_equal": true,
+      "constructor_equality": "direct",
+      "body_theorem": "CrossSmEquiv.relu_sm90_eq_sm103"
+    },
+    {
+      "entry": "fused_relu2",
+      "from": {
+        "file": "reports/ptx_dumps/sm100/track06__fused_relu2.ptx",
+        "sha256": "71306553b36b7a61f2d4196e2c0bac91f7da9391507f6cb4df2b56be9320dd4a",
+        "target": "sm_100a",
+        "version": "8.8"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm103/track06__fused_relu2.ptx",
+        "sha256": "0768427f5596d2666161e0997b070f5179716f6adfdf474cb3f3aaae1d04a871",
+        "target": "sm_103a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "082205a2737f6e544b3baa1104ae0fe58975cb103672653d5b7b296eec373a66",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track06",
+          "kernel": "fused_relu2",
+          "signature": {
+            "x_ptr": "*bf16",
+            "y_ptr": "*bf16",
+            "n_elements": "i32"
+          },
+          "constants": {
+            "BLOCK_SIZE": 1024
+          },
+          "num_warps": 4,
+          "source_sha256": "5c312327b9b9bf2e367461a9f15234170db3a8829bb5b667ce66fc71d1e2b7d9"
+        },
+        "threads_per_cta": 128,
+        "address_size": 64
+      },
+      "profile_sha256": "99ae954fe02825987fe97ad286a3f7ffb829ac1cc34f14f5f3f98cdb8b87ed5f",
+      "basis": "composed",
+      "via": {
+        "file": "reports/ptx_dumps/sm90/track06__fused_relu2.ptx",
+        "sha256": "300ea3564a77c88149e633a89a8b01bdf517e210f9db9078c6971255ea479516",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "normalized_bytes_equal": true,
+      "constructor_equality": "composed",
+      "body_theorem": "CrossSmEquiv.relu_sm100_eq_sm103"
+    },
+    {
+      "entry": "moe_route_histogram",
+      "from": {
+        "file": "reports/ptx_dumps/sm90/track06__moe_route_histogram.ptx",
+        "sha256": "b6686db4f587ee5f4adbad221a74278744621ac2272a041372ac88cef2953999",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm100/track06__moe_route_histogram.ptx",
+        "sha256": "15743f1f746f4352e3142837c965fcc182d662e84d22a02e8cfd2c7b55dbfc14",
+        "target": "sm_100a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "62e99b6b10be141ff51f96765eee84d85930e70abab6eb25e005f6560634420a",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track06",
+          "kernel": "moe_route_histogram",
+          "signature": {
+            "experts_ptr": "*i64",
+            "hist_ptr": "*i32",
+            "n_rows": "i32",
+            "n_local": "i32"
+          },
+          "constants": {
+            "TOP_K": 4,
+            "K_PAD": 4,
+            "ROWS": 256,
+            "E_PAD": 64
+          },
+          "num_warps": 4,
+          "source_sha256": "fa50530177c01e282f9327e58ce269867c14d8efcdb9662fffa57fb6bf486e2c"
+        },
+        "threads_per_cta": 128,
+        "address_size": 64
+      },
+      "profile_sha256": "c65efccc39d927c2ea862bb45568eb8429e5aeb5d86b1aa08bbd4f2194e89984",
+      "basis": "direct",
+      "via": null,
+      "normalized_bytes_equal": true,
+      "constructor_equality": "direct"
+    },
+    {
+      "entry": "moe_route_histogram",
+      "from": {
+        "file": "reports/ptx_dumps/sm90/track06__moe_route_histogram.ptx",
+        "sha256": "b6686db4f587ee5f4adbad221a74278744621ac2272a041372ac88cef2953999",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm103/track06__moe_route_histogram.ptx",
+        "sha256": "10a42add4678f5b7ff69bae8fc1d3166c5faebfb7b6fce2a80d9a7e9d928096c",
+        "target": "sm_103a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "62e99b6b10be141ff51f96765eee84d85930e70abab6eb25e005f6560634420a",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track06",
+          "kernel": "moe_route_histogram",
+          "signature": {
+            "experts_ptr": "*i64",
+            "hist_ptr": "*i32",
+            "n_rows": "i32",
+            "n_local": "i32"
+          },
+          "constants": {
+            "TOP_K": 4,
+            "K_PAD": 4,
+            "ROWS": 256,
+            "E_PAD": 64
+          },
+          "num_warps": 4,
+          "source_sha256": "fa50530177c01e282f9327e58ce269867c14d8efcdb9662fffa57fb6bf486e2c"
+        },
+        "threads_per_cta": 128,
+        "address_size": 64
+      },
+      "profile_sha256": "c65efccc39d927c2ea862bb45568eb8429e5aeb5d86b1aa08bbd4f2194e89984",
+      "basis": "direct",
+      "via": null,
+      "normalized_bytes_equal": true,
+      "constructor_equality": "direct"
+    },
+    {
+      "entry": "moe_route_histogram",
+      "from": {
+        "file": "reports/ptx_dumps/sm100/track06__moe_route_histogram.ptx",
+        "sha256": "15743f1f746f4352e3142837c965fcc182d662e84d22a02e8cfd2c7b55dbfc14",
+        "target": "sm_100a",
+        "version": "8.8"
+      },
+      "to": {
+        "file": "reports/ptx_dumps/sm103/track06__moe_route_histogram.ptx",
+        "sha256": "10a42add4678f5b7ff69bae8fc1d3166c5faebfb7b6fce2a80d9a7e9d928096c",
+        "target": "sm_103a",
+        "version": "8.8"
+      },
+      "normalized_sha256": "62e99b6b10be141ff51f96765eee84d85930e70abab6eb25e005f6560634420a",
+      "profile": {
+        "model": "TensorLean SCTAStep with common Launch, registers and memory",
+        "triton_version": "3.6.0",
+        "specialization": {
+          "track": "track06",
+          "kernel": "moe_route_histogram",
+          "signature": {
+            "experts_ptr": "*i64",
+            "hist_ptr": "*i32",
+            "n_rows": "i32",
+            "n_local": "i32"
+          },
+          "constants": {
+            "TOP_K": 4,
+            "K_PAD": 4,
+            "ROWS": 256,
+            "E_PAD": 64
+          },
+          "num_warps": 4,
+          "source_sha256": "fa50530177c01e282f9327e58ce269867c14d8efcdb9662fffa57fb6bf486e2c"
+        },
+        "threads_per_cta": 128,
+        "address_size": 64
+      },
+      "profile_sha256": "c65efccc39d927c2ea862bb45568eb8429e5aeb5d86b1aa08bbd4f2194e89984",
+      "basis": "composed",
+      "via": {
+        "file": "reports/ptx_dumps/sm90/track06__moe_route_histogram.ptx",
+        "sha256": "b6686db4f587ee5f4adbad221a74278744621ac2272a041372ac88cef2953999",
+        "target": "sm_90a",
+        "version": "8.7"
+      },
+      "normalized_bytes_equal": true,
+      "constructor_equality": "composed"
+    }
+  ],
+  "axioms": {
+    "CrossSmEquiv.relu_sm100_eq_sm103": [],
+    "CrossSmEquiv.relu_sm90_eq_sm100": [],
+    "CrossSmEquiv.relu_sm90_eq_sm103": [],
+    "CrossSmEquiv.scta_step_bisim_of_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CrossSmEquiv.scta_terminal_trace_iff_of_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CrossSmEquiv.selp_neg_equiv": []
+  },
+  "store_control": {
+    "original": {
+      "file": "reports/ptx_dumps/sm90/track06__fused_relu2.ptx",
+      "sha256": "300ea3564a77c88149e633a89a8b01bdf517e210f9db9078c6971255ea479516",
+      "target": "sm_90a",
+      "version": "8.7"
+    },
+    "pid": 0,
+    "lane": 0,
+    "grid_x": 2,
+    "n_elements": 1031,
+    "x_base": 65536,
+    "y_base": 131072,
+    "precondition": "BF16 signed zero or normal with unbiased exponent -63 through 63",
+    "results": {
+      "swap_selp_negate_predicate": {
+        "status": "UNSAT",
+        "witness": null,
+        "candidate_sha256": "1d07eaebdbe4339c6166207ffd9c8a8331d327d45014a1e8b80f31dfcae47237"
+      },
+      "missing_zero_clamp": {
+        "status": "SAT",
+        "witness": {
+          "input_bf16": 45109,
+          "original_enabled": 1,
+          "candidate_enabled": 1,
+          "original_defined": 1,
+          "candidate_defined": 1,
+          "original_address": 131072,
+          "candidate_address": 131072,
+          "original_bf16": 0,
+          "candidate_bf16": 8448
+        },
+        "candidate_sha256": "c129ca4d013001814b8573ca0e22d1c7b4c6da9e0b2284f2d0f6ab25a75374af"
+      }
+    }
+  }
+}

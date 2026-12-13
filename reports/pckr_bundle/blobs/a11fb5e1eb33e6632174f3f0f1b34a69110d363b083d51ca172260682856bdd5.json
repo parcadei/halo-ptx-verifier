@@ -1,0 +1,1850 @@
+[
+  {
+    "entry": "masked_softmax_backward",
+    "file": "reports/ptx_dumps/sm90/track01__masked_softmax_backward.ptx",
+    "frontend_instructions": 138,
+    "frontend_shared": 0,
+    "lift": true,
+    "parse": true,
+    "strong": 0,
+    "threads": 128,
+    "sha256": "88948d9231699a322872650e96fc6f6ec33222f53717e2c4e04162b89ae6587d",
+    "target": "sm_90a",
+    "counts": {
+      "instructions": 138,
+      "ld": 25,
+      "st": 8,
+      "global_ld": 14,
+      "global_st": 8,
+      "sync": 0,
+      "atomic": 0,
+      "shared": 0
+    },
+    "launch": {
+      "threads_per_cta": 128,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "unknown",
+      "no_shared_declarations": "unknown",
+      "no_strong_memory_ops": "unknown",
+      "typed_global_access_sites": "unknown",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {}
+  },
+  {
+    "entry": "softcap_cross_entropy",
+    "file": "reports/ptx_dumps/sm90/track02__softcap_cross_entropy.ptx",
+    "frontend_instructions": 1104,
+    "frontend_shared": 1,
+    "lift": true,
+    "parse": true,
+    "strong": 0,
+    "threads": 256,
+    "sha256": "f23f55236fdb32b731aecb50b0025a2ffe30d354458bcd21662bd6a6bbeee7fe",
+    "target": "sm_90a",
+    "counts": {
+      "instructions": 1104,
+      "ld": 36,
+      "st": 28,
+      "global_ld": 18,
+      "global_st": 22,
+      "sync": 30,
+      "atomic": 0,
+      "shared": 1
+    },
+    "launch": {
+      "threads_per_cta": 256,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "unknown",
+      "no_shared_declarations": "unknown",
+      "no_strong_memory_ops": "unknown",
+      "typed_global_access_sites": "unknown",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {}
+  },
+  {
+    "entry": "moe_gather_reduce",
+    "file": "reports/ptx_dumps/sm90/track03__moe_gather_reduce.ptx",
+    "frontend_instructions": 298,
+    "frontend_shared": 0,
+    "lift": true,
+    "parse": true,
+    "strong": 0,
+    "threads": 128,
+    "sha256": "c8f04004204861e4038d85c38ffa3913e33c3d34ede468d4d7d1155b5ee318b6",
+    "target": "sm_90a",
+    "counts": {
+      "instructions": 298,
+      "ld": 46,
+      "st": 8,
+      "global_ld": 40,
+      "global_st": 8,
+      "sync": 0,
+      "atomic": 0,
+      "shared": 0
+    },
+    "launch": {
+      "threads_per_cta": 128,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "unknown",
+      "no_shared_declarations": "unknown",
+      "no_strong_memory_ops": "unknown",
+      "typed_global_access_sites": "unknown",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {}
+  },
+  {
+    "entry": "fused_add_rmsnorm",
+    "file": "reports/ptx_dumps/sm90/track04__fused_add_rmsnorm.ptx",
+    "frontend_instructions": 515,
+    "frontend_shared": 1,
+    "lift": true,
+    "parse": true,
+    "strong": 0,
+    "threads": 128,
+    "sha256": "378a158cc0f036bff46660c65bbff1db5e2c65f29b375f1138cc6e550e65f06d",
+    "target": "sm_90a",
+    "counts": {
+      "instructions": 387,
+      "ld": 19,
+      "st": 4,
+      "global_ld": 8,
+      "global_st": 1,
+      "sync": 15,
+      "atomic": 0,
+      "shared": 1
+    },
+    "launch": {
+      "threads_per_cta": 128,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "unknown",
+      "no_shared_declarations": "unknown",
+      "no_strong_memory_ops": "unknown",
+      "typed_global_access_sites": "unknown",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {}
+  },
+  {
+    "entry": "half_rope_qk",
+    "file": "reports/ptx_dumps/sm90/track04__half_rope_qk.ptx",
+    "frontend_instructions": 590,
+    "frontend_shared": 0,
+    "lift": true,
+    "parse": true,
+    "strong": 0,
+    "threads": 128,
+    "sha256": "0a3732852c13b3e7bd2e46709957a8f7f1a5bf4b58d73bb8395c607b8293ae06",
+    "target": "sm_90a",
+    "counts": {
+      "instructions": 590,
+      "ld": 66,
+      "st": 32,
+      "global_ld": 48,
+      "global_st": 32,
+      "sync": 0,
+      "atomic": 0,
+      "shared": 0
+    },
+    "launch": {
+      "threads_per_cta": 128,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "unknown",
+      "no_shared_declarations": "unknown",
+      "no_strong_memory_ops": "unknown",
+      "typed_global_access_sites": "unknown",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {}
+  },
+  {
+    "entry": "zero_centered_rmsnorm",
+    "file": "reports/ptx_dumps/sm90/track05__zero_centered_rmsnorm.ptx",
+    "frontend_instructions": 296,
+    "frontend_shared": 1,
+    "lift": true,
+    "parse": true,
+    "strong": 0,
+    "threads": 128,
+    "sha256": "b04251d651cebab17e47d43a64f7983bea80a3b56f7ff24cb30e5dec51c22a16",
+    "target": "sm_90a",
+    "counts": {
+      "instructions": 296,
+      "ld": 34,
+      "st": 20,
+      "global_ld": 24,
+      "global_st": 17,
+      "sync": 15,
+      "atomic": 0,
+      "shared": 1
+    },
+    "launch": {
+      "threads_per_cta": 128,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "unknown",
+      "no_shared_declarations": "unknown",
+      "no_strong_memory_ops": "unknown",
+      "typed_global_access_sites": "unknown",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {}
+  },
+  {
+    "entry": "fused_relu2",
+    "file": "reports/ptx_dumps/sm90/track06__fused_relu2.ptx",
+    "frontend_instructions": 219,
+    "frontend_shared": 0,
+    "global_load_sites": [
+      {
+        "addressReg": 44,
+        "immediate": 0,
+        "pred": [
+          10,
+          false
+        ],
+        "site": 57,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 45,
+        "immediate": 0,
+        "pred": [
+          11,
+          false
+        ],
+        "site": 59,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 46,
+        "immediate": 0,
+        "pred": [
+          12,
+          false
+        ],
+        "site": 61,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 47,
+        "immediate": 0,
+        "pred": [
+          13,
+          false
+        ],
+        "site": 63,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 48,
+        "immediate": 0,
+        "pred": [
+          14,
+          false
+        ],
+        "site": 65,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 49,
+        "immediate": 0,
+        "pred": [
+          15,
+          false
+        ],
+        "site": 67,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 50,
+        "immediate": 0,
+        "pred": [
+          16,
+          false
+        ],
+        "site": 69,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 51,
+        "immediate": 0,
+        "pred": [
+          17,
+          false
+        ],
+        "site": 71,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 22,
+        "immediate": 0,
+        "pred": null,
+        "site": 145,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 23,
+        "immediate": 0,
+        "pred": null,
+        "site": 147,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 24,
+        "immediate": 0,
+        "pred": null,
+        "site": 149,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 25,
+        "immediate": 0,
+        "pred": null,
+        "site": 151,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 26,
+        "immediate": 0,
+        "pred": null,
+        "site": 153,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 27,
+        "immediate": 0,
+        "pred": null,
+        "site": 155,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 28,
+        "immediate": 0,
+        "pred": null,
+        "site": 157,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 29,
+        "immediate": 0,
+        "pred": null,
+        "site": 159,
+        "widthBytes": 2
+      }
+    ],
+    "global_store_sites": [
+      {
+        "addressReg": 52,
+        "immediate": 0,
+        "pred": [
+          10,
+          false
+        ],
+        "site": 122,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 53,
+        "immediate": 0,
+        "pred": [
+          11,
+          false
+        ],
+        "site": 123,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 54,
+        "immediate": 0,
+        "pred": [
+          12,
+          false
+        ],
+        "site": 124,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 55,
+        "immediate": 0,
+        "pred": [
+          13,
+          false
+        ],
+        "site": 125,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 56,
+        "immediate": 0,
+        "pred": [
+          14,
+          false
+        ],
+        "site": 126,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 57,
+        "immediate": 0,
+        "pred": [
+          15,
+          false
+        ],
+        "site": 127,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 58,
+        "immediate": 0,
+        "pred": [
+          16,
+          false
+        ],
+        "site": 128,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 59,
+        "immediate": 0,
+        "pred": [
+          17,
+          false
+        ],
+        "site": 129,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 30,
+        "immediate": 0,
+        "pred": null,
+        "site": 210,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 31,
+        "immediate": 0,
+        "pred": null,
+        "site": 211,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 32,
+        "immediate": 0,
+        "pred": null,
+        "site": 212,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 33,
+        "immediate": 0,
+        "pred": null,
+        "site": 213,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 34,
+        "immediate": 0,
+        "pred": null,
+        "site": 214,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 35,
+        "immediate": 0,
+        "pred": null,
+        "site": 215,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 36,
+        "immediate": 0,
+        "pred": null,
+        "site": 216,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 37,
+        "immediate": 0,
+        "pred": null,
+        "site": 217,
+        "widthBytes": 2
+      }
+    ],
+    "lift": true,
+    "parse": true,
+    "strong": 0,
+    "threads": 128,
+    "sha256": "300ea3564a77c88149e633a89a8b01bdf517e210f9db9078c6971255ea479516",
+    "target": "sm_90a",
+    "counts": {
+      "instructions": 219,
+      "ld": 19,
+      "st": 16,
+      "global_ld": 16,
+      "global_st": 16,
+      "sync": 0,
+      "atomic": 0,
+      "shared": 0
+    },
+    "launch": {
+      "threads_per_cta": 128,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "proved",
+      "no_shared_declarations": "proved",
+      "no_strong_memory_ops": "proved",
+      "typed_global_access_sites": "proved",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {
+      "HaloProofCore.relu_sm90_structural": [
+        "propext"
+      ]
+    }
+  },
+  {
+    "entry": "moe_route_histogram",
+    "file": "reports/ptx_dumps/sm90/track06__moe_route_histogram.ptx",
+    "frontend_instructions": 592,
+    "frontend_shared": 1,
+    "lift": true,
+    "parse": true,
+    "strong": 2,
+    "threads": 128,
+    "sha256": "b6686db4f587ee5f4adbad221a74278744621ac2272a041372ac88cef2953999",
+    "target": "sm_90a",
+    "counts": {
+      "instructions": 592,
+      "ld": 13,
+      "st": 2,
+      "global_ld": 8,
+      "global_st": 1,
+      "sync": 58,
+      "atomic": 2,
+      "shared": 1
+    },
+    "launch": {
+      "threads_per_cta": 128,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "unknown",
+      "no_shared_declarations": "unknown",
+      "no_strong_memory_ops": "unknown",
+      "typed_global_access_sites": "unknown",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {}
+  },
+  {
+    "entry": "masked_softmax_backward",
+    "file": "reports/ptx_dumps/sm100/track01__masked_softmax_backward.ptx",
+    "frontend_instructions": 138,
+    "frontend_shared": 0,
+    "lift": true,
+    "parse": true,
+    "strong": 0,
+    "threads": 128,
+    "sha256": "c69766daf2ab0a1aa3d1904e2a30e5b5369e5eb1f187f9c83ba90186bc98bd76",
+    "target": "sm_100a",
+    "counts": {
+      "instructions": 138,
+      "ld": 25,
+      "st": 8,
+      "global_ld": 14,
+      "global_st": 8,
+      "sync": 0,
+      "atomic": 0,
+      "shared": 0
+    },
+    "launch": {
+      "threads_per_cta": 128,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "unknown",
+      "no_shared_declarations": "unknown",
+      "no_strong_memory_ops": "unknown",
+      "typed_global_access_sites": "unknown",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {}
+  },
+  {
+    "entry": "softcap_cross_entropy",
+    "file": "reports/ptx_dumps/sm100/track02__softcap_cross_entropy.ptx",
+    "frontend_instructions": 1104,
+    "frontend_shared": 1,
+    "lift": true,
+    "parse": true,
+    "strong": 0,
+    "threads": 256,
+    "sha256": "38fe9be3c4c19d14739ec53844ea27dcbed15d0ad03f29cade8f3083f181d67a",
+    "target": "sm_100a",
+    "counts": {
+      "instructions": 1104,
+      "ld": 36,
+      "st": 28,
+      "global_ld": 18,
+      "global_st": 22,
+      "sync": 30,
+      "atomic": 0,
+      "shared": 1
+    },
+    "launch": {
+      "threads_per_cta": 256,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "unknown",
+      "no_shared_declarations": "unknown",
+      "no_strong_memory_ops": "unknown",
+      "typed_global_access_sites": "unknown",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {}
+  },
+  {
+    "entry": "moe_gather_reduce",
+    "file": "reports/ptx_dumps/sm100/track03__moe_gather_reduce.ptx",
+    "frontend_instructions": 298,
+    "frontend_shared": 0,
+    "lift": true,
+    "parse": true,
+    "strong": 0,
+    "threads": 128,
+    "sha256": "dd130221b014194b72b4785001e5f40a5f5207dfa53cbb257bd978e239b33039",
+    "target": "sm_100a",
+    "counts": {
+      "instructions": 298,
+      "ld": 46,
+      "st": 8,
+      "global_ld": 40,
+      "global_st": 8,
+      "sync": 0,
+      "atomic": 0,
+      "shared": 0
+    },
+    "launch": {
+      "threads_per_cta": 128,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "unknown",
+      "no_shared_declarations": "unknown",
+      "no_strong_memory_ops": "unknown",
+      "typed_global_access_sites": "unknown",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {}
+  },
+  {
+    "entry": "fused_add_rmsnorm",
+    "file": "reports/ptx_dumps/sm100/track04__fused_add_rmsnorm.ptx",
+    "frontend_instructions": 515,
+    "frontend_shared": 1,
+    "lift": true,
+    "parse": true,
+    "strong": 0,
+    "threads": 128,
+    "sha256": "4a6fbc2595575dc06d5539179b2800217f923aa97b00d5cc7e9b5fa667d38ace",
+    "target": "sm_100a",
+    "counts": {
+      "instructions": 387,
+      "ld": 19,
+      "st": 4,
+      "global_ld": 8,
+      "global_st": 1,
+      "sync": 15,
+      "atomic": 0,
+      "shared": 1
+    },
+    "launch": {
+      "threads_per_cta": 128,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "unknown",
+      "no_shared_declarations": "unknown",
+      "no_strong_memory_ops": "unknown",
+      "typed_global_access_sites": "unknown",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {}
+  },
+  {
+    "entry": "half_rope_qk",
+    "file": "reports/ptx_dumps/sm100/track04__half_rope_qk.ptx",
+    "frontend_instructions": 590,
+    "frontend_shared": 0,
+    "lift": true,
+    "parse": true,
+    "strong": 0,
+    "threads": 128,
+    "sha256": "124eb652a6bae9882b7ef15dd6a3b230cd73b525ad726d3aecf9a35c6352188a",
+    "target": "sm_100a",
+    "counts": {
+      "instructions": 590,
+      "ld": 66,
+      "st": 32,
+      "global_ld": 48,
+      "global_st": 32,
+      "sync": 0,
+      "atomic": 0,
+      "shared": 0
+    },
+    "launch": {
+      "threads_per_cta": 128,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "unknown",
+      "no_shared_declarations": "unknown",
+      "no_strong_memory_ops": "unknown",
+      "typed_global_access_sites": "unknown",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {}
+  },
+  {
+    "entry": "zero_centered_rmsnorm",
+    "file": "reports/ptx_dumps/sm100/track05__zero_centered_rmsnorm.ptx",
+    "frontend_instructions": 296,
+    "frontend_shared": 1,
+    "lift": true,
+    "parse": true,
+    "strong": 0,
+    "threads": 128,
+    "sha256": "0cfaa6aeb44d3078e5ebe6ea29f804e454faaf2f1da55dbd82ccaaa467b88772",
+    "target": "sm_100a",
+    "counts": {
+      "instructions": 296,
+      "ld": 34,
+      "st": 20,
+      "global_ld": 24,
+      "global_st": 17,
+      "sync": 15,
+      "atomic": 0,
+      "shared": 1
+    },
+    "launch": {
+      "threads_per_cta": 128,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "unknown",
+      "no_shared_declarations": "unknown",
+      "no_strong_memory_ops": "unknown",
+      "typed_global_access_sites": "unknown",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {}
+  },
+  {
+    "entry": "fused_relu2",
+    "file": "reports/ptx_dumps/sm100/track06__fused_relu2.ptx",
+    "frontend_instructions": 219,
+    "frontend_shared": 0,
+    "global_load_sites": [
+      {
+        "addressReg": 44,
+        "immediate": 0,
+        "pred": [
+          10,
+          false
+        ],
+        "site": 57,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 45,
+        "immediate": 0,
+        "pred": [
+          11,
+          false
+        ],
+        "site": 59,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 46,
+        "immediate": 0,
+        "pred": [
+          12,
+          false
+        ],
+        "site": 61,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 47,
+        "immediate": 0,
+        "pred": [
+          13,
+          false
+        ],
+        "site": 63,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 48,
+        "immediate": 0,
+        "pred": [
+          14,
+          false
+        ],
+        "site": 65,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 49,
+        "immediate": 0,
+        "pred": [
+          15,
+          false
+        ],
+        "site": 67,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 50,
+        "immediate": 0,
+        "pred": [
+          16,
+          false
+        ],
+        "site": 69,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 51,
+        "immediate": 0,
+        "pred": [
+          17,
+          false
+        ],
+        "site": 71,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 22,
+        "immediate": 0,
+        "pred": null,
+        "site": 145,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 23,
+        "immediate": 0,
+        "pred": null,
+        "site": 147,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 24,
+        "immediate": 0,
+        "pred": null,
+        "site": 149,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 25,
+        "immediate": 0,
+        "pred": null,
+        "site": 151,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 26,
+        "immediate": 0,
+        "pred": null,
+        "site": 153,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 27,
+        "immediate": 0,
+        "pred": null,
+        "site": 155,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 28,
+        "immediate": 0,
+        "pred": null,
+        "site": 157,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 29,
+        "immediate": 0,
+        "pred": null,
+        "site": 159,
+        "widthBytes": 2
+      }
+    ],
+    "global_store_sites": [
+      {
+        "addressReg": 52,
+        "immediate": 0,
+        "pred": [
+          10,
+          false
+        ],
+        "site": 122,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 53,
+        "immediate": 0,
+        "pred": [
+          11,
+          false
+        ],
+        "site": 123,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 54,
+        "immediate": 0,
+        "pred": [
+          12,
+          false
+        ],
+        "site": 124,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 55,
+        "immediate": 0,
+        "pred": [
+          13,
+          false
+        ],
+        "site": 125,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 56,
+        "immediate": 0,
+        "pred": [
+          14,
+          false
+        ],
+        "site": 126,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 57,
+        "immediate": 0,
+        "pred": [
+          15,
+          false
+        ],
+        "site": 127,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 58,
+        "immediate": 0,
+        "pred": [
+          16,
+          false
+        ],
+        "site": 128,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 59,
+        "immediate": 0,
+        "pred": [
+          17,
+          false
+        ],
+        "site": 129,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 30,
+        "immediate": 0,
+        "pred": null,
+        "site": 210,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 31,
+        "immediate": 0,
+        "pred": null,
+        "site": 211,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 32,
+        "immediate": 0,
+        "pred": null,
+        "site": 212,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 33,
+        "immediate": 0,
+        "pred": null,
+        "site": 213,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 34,
+        "immediate": 0,
+        "pred": null,
+        "site": 214,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 35,
+        "immediate": 0,
+        "pred": null,
+        "site": 215,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 36,
+        "immediate": 0,
+        "pred": null,
+        "site": 216,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 37,
+        "immediate": 0,
+        "pred": null,
+        "site": 217,
+        "widthBytes": 2
+      }
+    ],
+    "lift": true,
+    "parse": true,
+    "strong": 0,
+    "threads": 128,
+    "sha256": "71306553b36b7a61f2d4196e2c0bac91f7da9391507f6cb4df2b56be9320dd4a",
+    "target": "sm_100a",
+    "counts": {
+      "instructions": 219,
+      "ld": 19,
+      "st": 16,
+      "global_ld": 16,
+      "global_st": 16,
+      "sync": 0,
+      "atomic": 0,
+      "shared": 0
+    },
+    "launch": {
+      "threads_per_cta": 128,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "proved",
+      "no_shared_declarations": "proved",
+      "no_strong_memory_ops": "proved",
+      "typed_global_access_sites": "proved",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {
+      "HaloProofCore.relu_sm100_structural": [
+        "propext"
+      ]
+    }
+  },
+  {
+    "entry": "moe_route_histogram",
+    "file": "reports/ptx_dumps/sm100/track06__moe_route_histogram.ptx",
+    "frontend_instructions": 592,
+    "frontend_shared": 1,
+    "lift": true,
+    "parse": true,
+    "strong": 2,
+    "threads": 128,
+    "sha256": "15743f1f746f4352e3142837c965fcc182d662e84d22a02e8cfd2c7b55dbfc14",
+    "target": "sm_100a",
+    "counts": {
+      "instructions": 592,
+      "ld": 13,
+      "st": 2,
+      "global_ld": 8,
+      "global_st": 1,
+      "sync": 58,
+      "atomic": 2,
+      "shared": 1
+    },
+    "launch": {
+      "threads_per_cta": 128,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "unknown",
+      "no_shared_declarations": "unknown",
+      "no_strong_memory_ops": "unknown",
+      "typed_global_access_sites": "unknown",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {}
+  },
+  {
+    "entry": "masked_softmax_backward",
+    "file": "reports/ptx_dumps/sm103/track01__masked_softmax_backward.ptx",
+    "frontend_instructions": 138,
+    "frontend_shared": 0,
+    "lift": true,
+    "parse": true,
+    "strong": 0,
+    "threads": 128,
+    "sha256": "666944aef59ae95f828c0fb7576ca7096ad67b1e3572ec8857adc37187d2e1fd",
+    "target": "sm_103a",
+    "counts": {
+      "instructions": 138,
+      "ld": 25,
+      "st": 8,
+      "global_ld": 14,
+      "global_st": 8,
+      "sync": 0,
+      "atomic": 0,
+      "shared": 0
+    },
+    "launch": {
+      "threads_per_cta": 128,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "unknown",
+      "no_shared_declarations": "unknown",
+      "no_strong_memory_ops": "unknown",
+      "typed_global_access_sites": "unknown",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {}
+  },
+  {
+    "entry": "softcap_cross_entropy",
+    "file": "reports/ptx_dumps/sm103/track02__softcap_cross_entropy.ptx",
+    "frontend_instructions": 1104,
+    "frontend_shared": 1,
+    "lift": true,
+    "parse": true,
+    "strong": 0,
+    "threads": 256,
+    "sha256": "e6f367a6236d55e9e068a603439e9409f73720441f1ed8a986b984236154fc9d",
+    "target": "sm_103a",
+    "counts": {
+      "instructions": 1104,
+      "ld": 36,
+      "st": 28,
+      "global_ld": 18,
+      "global_st": 22,
+      "sync": 30,
+      "atomic": 0,
+      "shared": 1
+    },
+    "launch": {
+      "threads_per_cta": 256,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "unknown",
+      "no_shared_declarations": "unknown",
+      "no_strong_memory_ops": "unknown",
+      "typed_global_access_sites": "unknown",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {}
+  },
+  {
+    "entry": "moe_gather_reduce",
+    "file": "reports/ptx_dumps/sm103/track03__moe_gather_reduce.ptx",
+    "frontend_instructions": 298,
+    "frontend_shared": 0,
+    "lift": true,
+    "parse": true,
+    "strong": 0,
+    "threads": 128,
+    "sha256": "8cfa663f13558fc23832906cf2a3d520ae1bf205b4c1b18bc25cffcac9d9661f",
+    "target": "sm_103a",
+    "counts": {
+      "instructions": 298,
+      "ld": 46,
+      "st": 8,
+      "global_ld": 40,
+      "global_st": 8,
+      "sync": 0,
+      "atomic": 0,
+      "shared": 0
+    },
+    "launch": {
+      "threads_per_cta": 128,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "unknown",
+      "no_shared_declarations": "unknown",
+      "no_strong_memory_ops": "unknown",
+      "typed_global_access_sites": "unknown",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {}
+  },
+  {
+    "entry": "fused_add_rmsnorm",
+    "file": "reports/ptx_dumps/sm103/track04__fused_add_rmsnorm.ptx",
+    "frontend_instructions": 515,
+    "frontend_shared": 1,
+    "lift": true,
+    "parse": true,
+    "strong": 0,
+    "threads": 128,
+    "sha256": "3ea8f57ab7f249a98220a868deaacd0ee641e9eb243ae14d19084b8745bc0728",
+    "target": "sm_103a",
+    "counts": {
+      "instructions": 387,
+      "ld": 19,
+      "st": 4,
+      "global_ld": 8,
+      "global_st": 1,
+      "sync": 15,
+      "atomic": 0,
+      "shared": 1
+    },
+    "launch": {
+      "threads_per_cta": 128,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "unknown",
+      "no_shared_declarations": "unknown",
+      "no_strong_memory_ops": "unknown",
+      "typed_global_access_sites": "unknown",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {}
+  },
+  {
+    "entry": "half_rope_qk",
+    "file": "reports/ptx_dumps/sm103/track04__half_rope_qk.ptx",
+    "frontend_instructions": 590,
+    "frontend_shared": 0,
+    "lift": true,
+    "parse": true,
+    "strong": 0,
+    "threads": 128,
+    "sha256": "b43c0c8f36f58ba0222d11d8e597870089c63cb1162932ee3a38761ae383fe85",
+    "target": "sm_103a",
+    "counts": {
+      "instructions": 590,
+      "ld": 66,
+      "st": 32,
+      "global_ld": 48,
+      "global_st": 32,
+      "sync": 0,
+      "atomic": 0,
+      "shared": 0
+    },
+    "launch": {
+      "threads_per_cta": 128,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "unknown",
+      "no_shared_declarations": "unknown",
+      "no_strong_memory_ops": "unknown",
+      "typed_global_access_sites": "unknown",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {}
+  },
+  {
+    "entry": "zero_centered_rmsnorm",
+    "file": "reports/ptx_dumps/sm103/track05__zero_centered_rmsnorm.ptx",
+    "frontend_instructions": 296,
+    "frontend_shared": 1,
+    "lift": true,
+    "parse": true,
+    "strong": 0,
+    "threads": 128,
+    "sha256": "692fb49f7862498344a0b777d14bc64731cd248f24ea7a650491125a7c492c51",
+    "target": "sm_103a",
+    "counts": {
+      "instructions": 296,
+      "ld": 34,
+      "st": 20,
+      "global_ld": 24,
+      "global_st": 17,
+      "sync": 15,
+      "atomic": 0,
+      "shared": 1
+    },
+    "launch": {
+      "threads_per_cta": 128,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "unknown",
+      "no_shared_declarations": "unknown",
+      "no_strong_memory_ops": "unknown",
+      "typed_global_access_sites": "unknown",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {}
+  },
+  {
+    "entry": "fused_relu2",
+    "file": "reports/ptx_dumps/sm103/track06__fused_relu2.ptx",
+    "frontend_instructions": 219,
+    "frontend_shared": 0,
+    "global_load_sites": [
+      {
+        "addressReg": 44,
+        "immediate": 0,
+        "pred": [
+          10,
+          false
+        ],
+        "site": 57,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 45,
+        "immediate": 0,
+        "pred": [
+          11,
+          false
+        ],
+        "site": 59,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 46,
+        "immediate": 0,
+        "pred": [
+          12,
+          false
+        ],
+        "site": 61,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 47,
+        "immediate": 0,
+        "pred": [
+          13,
+          false
+        ],
+        "site": 63,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 48,
+        "immediate": 0,
+        "pred": [
+          14,
+          false
+        ],
+        "site": 65,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 49,
+        "immediate": 0,
+        "pred": [
+          15,
+          false
+        ],
+        "site": 67,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 50,
+        "immediate": 0,
+        "pred": [
+          16,
+          false
+        ],
+        "site": 69,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 51,
+        "immediate": 0,
+        "pred": [
+          17,
+          false
+        ],
+        "site": 71,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 22,
+        "immediate": 0,
+        "pred": null,
+        "site": 145,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 23,
+        "immediate": 0,
+        "pred": null,
+        "site": 147,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 24,
+        "immediate": 0,
+        "pred": null,
+        "site": 149,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 25,
+        "immediate": 0,
+        "pred": null,
+        "site": 151,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 26,
+        "immediate": 0,
+        "pred": null,
+        "site": 153,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 27,
+        "immediate": 0,
+        "pred": null,
+        "site": 155,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 28,
+        "immediate": 0,
+        "pred": null,
+        "site": 157,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 29,
+        "immediate": 0,
+        "pred": null,
+        "site": 159,
+        "widthBytes": 2
+      }
+    ],
+    "global_store_sites": [
+      {
+        "addressReg": 52,
+        "immediate": 0,
+        "pred": [
+          10,
+          false
+        ],
+        "site": 122,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 53,
+        "immediate": 0,
+        "pred": [
+          11,
+          false
+        ],
+        "site": 123,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 54,
+        "immediate": 0,
+        "pred": [
+          12,
+          false
+        ],
+        "site": 124,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 55,
+        "immediate": 0,
+        "pred": [
+          13,
+          false
+        ],
+        "site": 125,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 56,
+        "immediate": 0,
+        "pred": [
+          14,
+          false
+        ],
+        "site": 126,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 57,
+        "immediate": 0,
+        "pred": [
+          15,
+          false
+        ],
+        "site": 127,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 58,
+        "immediate": 0,
+        "pred": [
+          16,
+          false
+        ],
+        "site": 128,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 59,
+        "immediate": 0,
+        "pred": [
+          17,
+          false
+        ],
+        "site": 129,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 30,
+        "immediate": 0,
+        "pred": null,
+        "site": 210,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 31,
+        "immediate": 0,
+        "pred": null,
+        "site": 211,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 32,
+        "immediate": 0,
+        "pred": null,
+        "site": 212,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 33,
+        "immediate": 0,
+        "pred": null,
+        "site": 213,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 34,
+        "immediate": 0,
+        "pred": null,
+        "site": 214,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 35,
+        "immediate": 0,
+        "pred": null,
+        "site": 215,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 36,
+        "immediate": 0,
+        "pred": null,
+        "site": 216,
+        "widthBytes": 2
+      },
+      {
+        "addressReg": 37,
+        "immediate": 0,
+        "pred": null,
+        "site": 217,
+        "widthBytes": 2
+      }
+    ],
+    "lift": true,
+    "parse": true,
+    "strong": 0,
+    "threads": 128,
+    "sha256": "0768427f5596d2666161e0997b070f5179716f6adfdf474cb3f3aaae1d04a871",
+    "target": "sm_103a",
+    "counts": {
+      "instructions": 219,
+      "ld": 19,
+      "st": 16,
+      "global_ld": 16,
+      "global_st": 16,
+      "sync": 0,
+      "atomic": 0,
+      "shared": 0
+    },
+    "launch": {
+      "threads_per_cta": 128,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "proved",
+      "no_shared_declarations": "proved",
+      "no_strong_memory_ops": "proved",
+      "typed_global_access_sites": "proved",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {
+      "HaloProofCore.relu_sm103_structural": [
+        "propext"
+      ]
+    }
+  },
+  {
+    "entry": "moe_route_histogram",
+    "file": "reports/ptx_dumps/sm103/track06__moe_route_histogram.ptx",
+    "frontend_instructions": 592,
+    "frontend_shared": 1,
+    "lift": true,
+    "parse": true,
+    "strong": 2,
+    "threads": 128,
+    "sha256": "10a42add4678f5b7ff69bae8fc1d3166c5faebfb7b6fce2a80d9a7e9d928096c",
+    "target": "sm_103a",
+    "counts": {
+      "instructions": 592,
+      "ld": 13,
+      "st": 2,
+      "global_ld": 8,
+      "global_st": 1,
+      "sync": 58,
+      "atomic": 2,
+      "shared": 1
+    },
+    "launch": {
+      "threads_per_cta": 128,
+      "scope": "structural only; no runtime memory assumptions"
+    },
+    "obligations": {
+      "parse": "proved",
+      "cfg_lift": "proved",
+      "no_sync_instructions": "unknown",
+      "no_shared_declarations": "unknown",
+      "no_strong_memory_ops": "unknown",
+      "typed_global_access_sites": "unknown",
+      "executed_footprint": "unknown",
+      "one_writer_byte_coverage": "unknown",
+      "cta_deadlock_freedom": "unknown",
+      "grid_termination": "unknown",
+      "shared_drf": "unknown",
+      "global_drf": "unknown",
+      "output_tolerance": "unknown"
+    },
+    "theorems": {}
+  }
+]

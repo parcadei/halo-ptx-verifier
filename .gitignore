@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+**/.lake/
+*.olean
+*.ilean
+.env
+.env.*
+.venv/
+*.egg-info/
+build/
+dist/

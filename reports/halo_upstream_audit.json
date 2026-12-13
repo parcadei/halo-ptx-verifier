@@ -1,0 +1,120 @@
+{
+  "findings": [
+    {
+      "code": "TRITON_MASKED_LOAD_MISSING_OTHER",
+      "severity": "P1_HIGH",
+      "message": "Masked-off load values can reach tl.exp without an explicit fill value.",
+      "line": 37,
+      "kernel": "_softmax_backward_kernel",
+      "path": "halo/kernels/masked_softmax.py",
+      "counterexample": {},
+      "tracks": [
+        "upstream"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 81,
+      "kernel": "_tiles_kernel",
+      "path": "halo/kernels/lowp/deepgemm_cast_triton.py",
+      "counterexample": {},
+      "tracks": [
+        "upstream"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 41,
+      "kernel": "_nvfp4_bank_kernel",
+      "path": "halo/kernels/lowp/dequant_triton.py",
+      "counterexample": {},
+      "tracks": [
+        "upstream"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 43,
+      "kernel": "_nvfp4_bank_kernel",
+      "path": "halo/kernels/lowp/dequant_triton.py",
+      "counterexample": {},
+      "tracks": [
+        "upstream"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 46,
+      "kernel": "_nvfp4_bank_kernel",
+      "path": "halo/kernels/lowp/dequant_triton.py",
+      "counterexample": {},
+      "tracks": [
+        "upstream"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 55,
+      "kernel": "_mxfp8_bank_kernel",
+      "path": "halo/kernels/lowp/dequant_triton.py",
+      "counterexample": {},
+      "tracks": [
+        "upstream"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 56,
+      "kernel": "_mxfp8_bank_kernel",
+      "path": "halo/kernels/lowp/dequant_triton.py",
+      "counterexample": {},
+      "tracks": [
+        "upstream"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 59,
+      "kernel": "_mxfp8_bank_kernel",
+      "path": "halo/kernels/lowp/dequant_triton.py",
+      "counterexample": {},
+      "tracks": [
+        "upstream"
+      ]
+    },
+    {
+      "code": "TRITON_UNMASKED_TILE_IO",
+      "severity": "P2_INFO",
+      "message": "Unmasked vector I/O has no proved full-tile extent.",
+      "line": 54,
+      "kernel": "_histogram_kernel",
+      "path": "halo/kernels/moe_route_sort.py",
+      "counterexample": {},
+      "tracks": [
+        "upstream"
+      ]
+    }
+  ],
+  "files_scanned": {
+    "upstream": 42
+  },
+  "errors": [],
+  "base": "db5cca3f2f529557a50dc9c76d116469dfbbdb32",
+  "files_unsupported": {
+    "upstream": 0
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "M": 4096,
+  "N": 1024,
+  "base_vram_gib": 64,
+  "alpha_fraction": 0.5,
+  "local_speedup_x": 2
+}

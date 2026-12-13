@@ -1,0 +1,2928 @@
+{
+  "status": "passed",
+  "build": {
+    "status": "passed",
+    "output": "Build completed successfully (24 jobs)."
+  },
+  "spec_freeze": {
+    "status": "passed",
+    "file": "FrozenSpecs.lean"
+  },
+  "axiom_audit": {
+    "status": "passed",
+    "theorems": {
+      "HaloCerts.APrioriGates.Projection.mk.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.Projection.mk.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.Projection.mk.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.TensorLayout2D.mk.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.TensorLayout2D.mk.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.TensorLayout2D.mk.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.TensorLayout2D.transpose.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.VramBudget.dualFp8.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.VramBudget.mk.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.VramBudget.mk.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.VramBudget.mk.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.VramBudget.singleCopy128x128.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.VramBudget.totalBytes.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.amdahl_strict_dominance": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.blockwiseScaleA.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.blockwise_bwd_transpose_crossover": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.contiguousRows.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.dual_fp8_exceeds_single_copy": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.gemma_n704_cta_wave_certificate": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.gemma_n704_unclamped_packed_tail_overwrites": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.gpt_oss_asymmetric_split_optimal": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.gpt_oss_kkt_split_witness": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.h200_dual_fp8_oom_single_copy_fits": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.hasPackedColMajorStrides.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.inkling_moe_fp8_amdahl_lift": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.is16BAligned.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.isColMajor.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.isSm90CublasLtTNValid.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.kkt_partition_optimal": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.kkt_threshold_selection_optimal": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.packed_col_major_stride_valid": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.projectionTotal.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.projectionTotal.eq_2": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.projectionTotal.eq_def": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.reusable_transpose_scratch_preserves_tn": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.rowMajor_matB_rejected": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.selectionTotal.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.sm90_tn_validator_sound": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.transpose_rowMajor_is_colMajor": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.verifyKktPartition.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.verifyThresholdSelection.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.APrioriGates.wave_quantization_lower_bound": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.BF16Archive.pack.eq_1": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.BF16Archive.pack_unpack_exact": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.BF16Archive.unpack.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.BF16Archive.unpack_pack_exact": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.CostM.mk.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.CostM.mk.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.CostM.mk.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.CostM.seq_pure_left_val": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.CostM.seq_pure_right_val": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.CostVec.mk.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.CostVec.mk.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.CostVec.mk.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.CostVec.par.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.CostVec.par_assoc": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.CostVec.par_comm": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.CostVec.par_idem": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.CostVec.par_zero_left": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.CostVec.scale.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.CostVec.scale_zero": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.CostVec.seq.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.CostVec.seq_assoc": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.CostVec.seq_par_distrib_left": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.CostVec.seq_zero_left": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.CostVec.seq_zero_right": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.CostVec.zero.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.HwProfile.mk.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.HwProfile.mk.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.HwProfile.mk.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.LayerSpec.mk.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.LayerSpec.mk.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.LayerSpec.mk.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.LayerTier.keep.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.LayerTier.ofNat_ctorIdx": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.LayerTier.offload.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.LayerTier.recompute.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.amdahlTime.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.amdahl_zero_reachability": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.amdahl_zero_reachability_costVec": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.costRefines_refl": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.costRefines_trans": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.countTier.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.countTier.eq_2": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.countTier.eq_def": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.evalTime.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.evalTime_mono": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.evalTime_par_le_seq": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.fp8HwProfile_slow_eq": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.fp8_unfused_cast_no_free_lunch": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.fp8_unfused_cast_seq_dominated": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.homogeneous_laminar_dp_eq_greedy": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.homogeneous_planCost_eq_counts": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.inner_dominates_outer": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqCostM.decEq._proof_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqCostM.decEq._proof_3": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqCostVec.decEq._proof_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqCostVec.decEq._proof_3": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqCostVec.decEq._proof_4": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqCostVec.decEq._proof_5": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqCostVec.decEq._proof_6": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqCostVec.decEq._proof_7": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqCostVec.decEq._proof_8": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqCostVec.decEq._proof_9": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqHwProfile.decEq._proof_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqHwProfile.decEq._proof_3": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqHwProfile.decEq._proof_4": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqHwProfile.decEq._proof_5": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqHwProfile.decEq._proof_6": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqHwProfile.decEq._proof_7": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqHwProfile.decEq._proof_8": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqLayerSpec.decEq._proof_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqLayerSpec.decEq._proof_3": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqLayerSpec.decEq._proof_4": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqLayerSpec.decEq._proof_5": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqLayerTier._proof_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.instDecidableEqLayerTier._proof_2": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.no_free_hbm_lunch": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.no_free_hbm_lunch_exists": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.pareto_dominates_refines": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.pipeTime.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.pipeTime_mono": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.planCost.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.planCost.eq_2": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.planCost.eq_def": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.sm90_wgmma_eligible": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.strict_pareto_dominates_refines": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.tierCost.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.tierCost.eq_2": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.tierCost.eq_3": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.CostRefinement.wave_occupancy_underfill_penalty": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.EPConsensus.maxRanks.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.EPConsensus.max_neg_consensus_iff_all_equal": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.EPConsensus.max_of_equal_ranks": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.EPConsensus.rank_le_max": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.EPConsensus.reducePair.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.EPConsensus.reducePair.eq_2": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.IntBox.mk.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.IntBox.mk.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.IntBox.mk.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.QuadPoly.mk.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.QuadPoly.mk.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.QuadPoly.mk.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.boxLeft_lt": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.boxLt_wf": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.boxRight_lt": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.fixFuelAux_eq": {
+        "axioms": [
+          "Quot.sound"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.fix_eq_fixFuel": {
+        "axioms": [
+          "Quot.sound"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.intervalPosF._proof_1": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.intervalPosF._proof_2": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.lenLt_wf": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.shiftedQuad_interval_certified": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.shiftedQuad_pos_on_0_16": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.splitAlt.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.splitAlt.eq_2": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.splitAlt.eq_3": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.splitAlt.eq_def": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.splitAlt_fst_lt": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.splitAlt_snd_lt": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.wfIntervalAllPos_eq_fuel": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.wfIntervalAllPos_sound": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.wfMergeSort_benchmark32_certified": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.wfMergeSort_benchmark32_sorted": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.FuelKernelize.wfMergeSort_eq_fuel": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.GroupedGemmBounds.clamped_3d_tile_in_bounds": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.GroupedGemmBounds.unclamped_2d_tma_overwrites_next_expert": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.DyadicInterval.mk.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.DyadicInterval.mk.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.DyadicInterval.mk.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.Eval.brecOn": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.Form.add.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.Form.bound.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.Form.brecOn.eq": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.Form.cons.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.Form.cons.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.Form.cons.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.Form.nil.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.LinearEval.brecOn": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.add_unfold": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.checkForm_sound": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.lyapStep4.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.lyapStep4.eq_2": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.lyapStep4.eq_3": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.lyapStep4.eq_4": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.lyapStep4.eq_5": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.lyapunov4_certified": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.lyapunov4_contraction": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.psd3Quad.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.psd3_certified": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.psd3_coercive": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.residual.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.sumSq3.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.KernelDyadicBound.sumSq4.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.Delta.finite.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.Delta.finite.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.Delta.finite.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.Delta.nan.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.Delta.negInf.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.Delta.posInf.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.guardedDelta.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.guarded_delta_ne_nan": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.guarded_run_invariant": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.instDecidableEqDelta.decEq._proof_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.instDecidableEqDelta.decEq._proof_10": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.instDecidableEqDelta.decEq._proof_11": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.instDecidableEqDelta.decEq._proof_12": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.instDecidableEqDelta.decEq._proof_13": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.instDecidableEqDelta.decEq._proof_14": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.instDecidableEqDelta.decEq._proof_15": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.instDecidableEqDelta.decEq._proof_3": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.instDecidableEqDelta.decEq._proof_4": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.instDecidableEqDelta.decEq._proof_5": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.instDecidableEqDelta.decEq._proof_6": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.instDecidableEqDelta.decEq._proof_7": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.instDecidableEqDelta.decEq._proof_8": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.instDecidableEqDelta.decEq._proof_9": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.run.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.run.eq_2": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.run.eq_def": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.subtract.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.subtract.eq_2": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.subtract.eq_3": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.subtract.eq_4": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.OnlineSoftmaxGuard.unguarded_masked_subtraction_is_nan": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.Command.kernel.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.Command.kernel.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.Command.kernel.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.Command.recordEvent.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.Command.recordEvent.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.Command.recordEvent.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.Command.waitEvent.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.Command.waitEvent.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.Command.waitEvent.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.FramedSteps.brecOn": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.Schedule.duration": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.Schedule.event": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.Schedule.fifo": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.Schedule.mk.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.Schedule.mk.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.Schedule.mk.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.Span.mk.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.Span.mk.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.Span.mk.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.StreamEventOrdered.brecOn": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.composed_pipeline_sound": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.cross_stream_needs_event": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.frame_preserved_across_kernel": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.framed_steps_preserve": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.launch_dag_forward": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.lipschitz_error_compose": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PipelineCompose.schedule_respects_order": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.Reachable.brecOn": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.Stage.flipped.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.Stage.loaded.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.Stage.ofNat_ctorIdx": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.Stage.waiting.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.State.mk.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.State.mk.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.State.mk.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.allPassed.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.barPhase.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.consumerTile.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.elected._proof_1": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.flipped_phase_mismatch": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.instDecidableEqStage._proof_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.instDecidableEqStage._proof_2": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.no_sync_reachable_deadlock": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.passWait.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.phase.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.phase.eq_2": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.phase.eq_def": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.start.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.syncwarp_deadlock_free": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.syncwarp_load_requires_all": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.PtxMbarSync.syncwarp_phase_invariant": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.RelativeAttnBounds.CachedPlan.mk.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.RelativeAttnBounds.CachedPlan.mk.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.RelativeAttnBounds.CachedPlan.mk.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.RelativeAttnBounds.WindowPlan.mk.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.RelativeAttnBounds.WindowPlan.mk.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.RelativeAttnBounds.WindowPlan.mk.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.RelativeAttnBounds.WindowPlan.monotone": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.RelativeAttnBounds.WindowPlan.start_le_query": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.RelativeAttnBounds.accessed_key_in_bounds": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.RelativeAttnBounds.causal_window_exact": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.RelativeAttnBounds.lookup.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.RelativeAttnBounds.stale_version_invalidates": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.RelativeAttnBounds.windowKeys.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.RoutingDescent.exact_product_round_preserves_rope": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.RoutingDescent.fma_contraction_diverges_witness": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.RoutingDescent.kerEq.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.RoutingDescent.routing_descent_iff": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.RoutingDescent.zero_ulp_composition_preserves_routing": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.SoftmaxBwdConservation.dot.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.SoftmaxBwdConservation.dot.eq_2": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.SoftmaxBwdConservation.dot.eq_def": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.SoftmaxBwdConservation.dot_dO_PV_eq_dot_P_dOVt": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.SoftmaxBwdConservation.l1Norm.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.SoftmaxBwdConservation.scoreGradSum.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.SoftmaxBwdConservation.scoreGradSum.eq_2": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.SoftmaxBwdConservation.scoreGradSum.eq_def": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.SoftmaxBwdConservation.score_grad_perturbed_bias": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.SoftmaxBwdConservation.score_grad_zero_sum_exact": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.SoftmaxBwdConservation.softmax_bwd_discrepancy_bound": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.SoftmaxBwdConservation.sumDot.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.SoftmaxBwdConservation.sumDot.eq_2": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.SoftmaxBwdConservation.sumDot.eq_def": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.SwizzleBijection.swizzle.eq_1": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.SwizzleBijection.swizzle_bank_conflict_free": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.SwizzleBijection.xor_swizzle_injective": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.SwizzleBijection.xor_swizzle_involutive": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.SwizzleBijection.xor_swizzle_surjective": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.BalancedBlock.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.Chain.forward.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.Chain.ofNat_ctorIdx": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.Chain.param.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.Chain.rank.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.Chain.rank.eq_2": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.Chain.rank.eq_3": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.Chain.reverse.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.RecomputeThunk.mk.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.RecomputeThunk.mk.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.RecomputeThunk.mk.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.ShardLease.mk.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.ShardLease.mk.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.ShardLease.mk.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.Slot.mk.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.Slot.mk.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.Slot.mk.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.StorageTier.hostOffload.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.StorageTier.ofNat_ctorIdx": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.StorageTier.recompute.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.StorageTier.vram.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.TapedBlock.depth.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.TapedBlock.execBackward.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.TapedBlock.execForward.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.TapedBlock.mk.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.TapedBlock.mk.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.TapedBlock.mk.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.chainLe.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.chainLe_forward_reverse": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.chainLe_param_forward": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.chainLe_refl": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.chainLe_trans": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.drop_recompute_congruent": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.excess_pop_is_unbalanced": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.glue.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.glue_assoc": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.glue_backward_restores_tape": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.glue_balanced": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.glue_depth": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.glue_forward": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.glue_grabs_safe": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.grab_disjoint_from_freed": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.grab_preserved_across_disjoint_free": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.instDecidableEqChain._proof_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.instDecidableEqChain._proof_2": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.instDecidableEqShardLease.decEq._proof_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.instDecidableEqShardLease.decEq._proof_3": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.instDecidableEqShardLease.decEq._proof_4": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.instDecidableEqShardLease.decEq._proof_5": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.instDecidableEqSlot.decEq._proof_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.instDecidableEqSlot.decEq._proof_3": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.instDecidableEqSlot.decEq._proof_4": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.instDecidableEqSlot.decEq._proof_5": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.instDecidableEqStorageTier._proof_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.instDecidableEqStorageTier._proof_2": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.instDecidableEqTapedBlock.decEq._proof_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.instDecidableEqTapedBlock.decEq._proof_3": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.instDecidableEqTapedBlock.decEq._proof_4": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.instDecidableEqTapedBlock.decEq._proof_5": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.leaked_slot_is_unbalanced": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.not_chainLe_reverse_forward": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.recompute_fails_when_dep_evicted": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.tapePop.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.tapePop.eq_2": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.tapePopMany.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.tapePopManyAux.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.tapePopManyAux.eq_2": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.tapePopManyAux.eq_def": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.tapePush.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.tapePushMany.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.tapePushMany.eq_2": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.tapePushMany.eq_def": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.tapePushMany_append": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.tapePushMany_eq_reverse_append": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.tape_pop_many_push_many": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.tape_pop_push": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TapedAutograd.taped_block_balanced": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TokenChunkEquiv.encode_append": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TokenChunkEquiv.encode_chunks_equiv": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TreeRoundoff.Dyadic.mk.inj": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TreeRoundoff.Dyadic.mk.injEq": {
+        "axioms": [
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TreeRoundoff.Dyadic.mk.sizeOf_spec": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TreeRoundoff.Dyadic.mul.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TreeRoundoff.Dyadic.scale.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TreeRoundoff.RoundedSum.brecOn": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TreeRoundoff.bf16RN.eq_1": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TreeRoundoff.bf16_rn_truncation_bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TreeRoundoff.block_scale_product": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TreeRoundoff.denom_pos_of_eps_pos": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TreeRoundoff.fp8_bit_budgets": {
+        "axioms": [],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TreeRoundoff.treeDepth_le_linear": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      },
+      "HaloCerts.TreeRoundoff.tree_gamma_bound": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "disallowed_axioms": [],
+        "compiler_axioms": [],
+        "proof_kind": "kernel"
+      }
+    }
+  },
+  "blueprint": {
+    "status": "passed",
+    "root": "certificate_suite",
+    "dependencies": {
+      "unpack_pack_exact": [],
+      "pack_unpack_exact": [],
+      "rank_le_max": [],
+      "max_of_equal_ranks": [],
+      "max_neg_consensus_iff_all_equal": [
+        "rank_le_max",
+        "max_of_equal_ranks"
+      ],
+      "clamped_3d_tile_in_bounds": [],
+      "unclamped_2d_tma_overwrites_next_expert": [],
+      "unguarded_masked_subtraction_is_nan": [],
+      "guarded_delta_ne_nan": [],
+      "guarded_run_invariant": [
+        "guarded_delta_ne_nan"
+      ],
+      "flipped_phase_mismatch": [],
+      "no_sync_reachable_deadlock": [
+        "flipped_phase_mismatch"
+      ],
+      "syncwarp_load_requires_all": [],
+      "syncwarp_phase_invariant": [
+        "syncwarp_load_requires_all"
+      ],
+      "syncwarp_deadlock_free": [
+        "syncwarp_phase_invariant"
+      ],
+      "causal_window_exact": [],
+      "accessed_key_in_bounds": [
+        "causal_window_exact"
+      ],
+      "stale_version_invalidates": [],
+      "encode_append": [],
+      "encode_chunks_equiv": [
+        "encode_append"
+      ],
+      "certificate_suite": [
+        "unpack_pack_exact",
+        "pack_unpack_exact",
+        "max_neg_consensus_iff_all_equal",
+        "clamped_3d_tile_in_bounds",
+        "unclamped_2d_tma_overwrites_next_expert",
+        "unguarded_masked_subtraction_is_nan",
+        "guarded_run_invariant",
+        "no_sync_reachable_deadlock",
+        "syncwarp_deadlock_free",
+        "accessed_key_in_bounds",
+        "stale_version_invalidates",
+        "encode_chunks_equiv"
+      ]
+    }
+  },
+  "sha256": {
+    "AntiVacuity.lean": "50c29f70bee1472ac9c7d4bc2543e85148012162174c09e0dbda070e34c4f45b",
+    "Audit.lean": "3531a0faaa420908485354edc1df2e5606f1f04dc5da27915ecda2c5cab343d6",
+    "FrozenSpecs.lean": "9c1a2a1f17485bf88793d07ba94d41e6f157b6f2dfecb4c887308462e4293430",
+    "HaloCerts/APrioriGates.lean": "f5076b249b86b9442c84d1228dcd4bc53493bc64c79d63918468fed54c556adf",
+    "HaloCerts/BF16Archive.lean": "cc22c21ec8591411db5704aa80b6f4de11db454a5a43a1ae59434377c2786748",
+    "HaloCerts/CostRefinement.lean": "071509af503314f66e7f73b1d119005f084c94d2b8fc698d7078bf7e55bb85da",
+    "HaloCerts/EPConsensus.lean": "81f6edc63a69340ee4a832d5212ed1b14308fe1cab760d4291c24ef0d98cdc25",
+    "HaloCerts/FuelKernelize.lean": "35d5566418027d20b8551f516c32485560822d306ee81537897acbe72228a556",
+    "HaloCerts/GroupedGemmBounds.lean": "714f823433ad83d78b0201d322e6b63228eeaefd6e5db2e3f8aac16f09d11b98",
+    "HaloCerts/KernelDyadicBound.lean": "a7d40e3c488d368106804e70de31dd1ff9a382daa9b4262b9c4e6cc1485cc41e",
+    "HaloCerts/OnlineSoftmaxGuard.lean": "379780a7cd6e1db9ad2966bda2b55ad17b64c8fc213bbafa2067f183c39812e3",
+    "HaloCerts/PipelineCompose.lean": "e03b0f8202af1adc68e2e8490fe91fcac1c859fd46f9de1b82ee2d6215daa2da",
+    "HaloCerts/PtxMbarSync.lean": "54f399f2564345723385005dfab13e276af2daed5bec6aa6f019a14dc56db92d",
+    "HaloCerts/RelativeAttnBounds.lean": "ea0dc4a30686ca13bbacfec0e4ef12e487838d626f16e3ac72b19ff7627eba03",
+    "HaloCerts/RoutingDescent.lean": "356fec6dc73689f08a013a74c73f974107b8b2c455f9769427fb36b55fb05a98",
+    "HaloCerts/SoftmaxBwdConservation.lean": "4278d3c4b146c7e43fbe3bb7b5e372acd4be03cdac9b6032f64aa61d5f76a0b8",
+    "HaloCerts/SwizzleBijection.lean": "3b7b0501ba9868bdd860dce22e32c15ebc744f8d5f0eef23c6fc6565e85ad616",
+    "HaloCerts/TapedAutograd.lean": "b769180adccf8c8ae5288bbf7e24c443caf516589ba337bce43b75f7e4457ae8",
+    "HaloCerts/TokenChunkEquiv.lean": "d734208a5644b293da161230b2ff235e697f75468487b4561f7b998b8f1b0b5a",
+    "HaloCerts/TreeRoundoff.lean": "ee0f4dbeddb05aeb565824e087f758b31b6f46fad3d3490d5926a5f575355dd3",
+    "HaloCerts.lean": "65761ffb795fea6a6fa0c671a40a637b4ef0f99553174ab18c2a0647979b0f2d",
+    "HaloSpec.lean": "85098b738d474851a25a5a16913a05da683bc145296e901aae685d251592991c",
+    "blueprint.lean": "5fb881383a2c06648256745757f5591b004228cbee4be06a279052c3c16cdb12"
+  },
+  "certificate_theorems": [
+    "HaloCerts.BF16Archive.pack_unpack_exact",
+    "HaloCerts.BF16Archive.unpack_pack_exact",
+    "HaloCerts.EPConsensus.max_neg_consensus_iff_all_equal",
+    "HaloCerts.EPConsensus.max_of_equal_ranks",
+    "HaloCerts.EPConsensus.rank_le_max",
+    "HaloCerts.GroupedGemmBounds.clamped_3d_tile_in_bounds",
+    "HaloCerts.GroupedGemmBounds.unclamped_2d_tma_overwrites_next_expert",
+    "HaloCerts.OnlineSoftmaxGuard.guarded_delta_ne_nan",
+    "HaloCerts.OnlineSoftmaxGuard.guarded_run_invariant",
+    "HaloCerts.OnlineSoftmaxGuard.unguarded_masked_subtraction_is_nan",
+    "HaloCerts.PtxMbarSync.flipped_phase_mismatch",
+    "HaloCerts.PtxMbarSync.no_sync_reachable_deadlock",
+    "HaloCerts.PtxMbarSync.syncwarp_deadlock_free",
+    "HaloCerts.PtxMbarSync.syncwarp_load_requires_all",
+    "HaloCerts.PtxMbarSync.syncwarp_phase_invariant",
+    "HaloCerts.RelativeAttnBounds.accessed_key_in_bounds",
+    "HaloCerts.RelativeAttnBounds.causal_window_exact",
+    "HaloCerts.RelativeAttnBounds.stale_version_invalidates",
+    "HaloCerts.TokenChunkEquiv.encode_append",
+    "HaloCerts.TokenChunkEquiv.encode_chunks_equiv"
+  ],
+  "tracks": {
+    "BF16Archive": [
+      "opt-meta"
+    ],
+    "GroupedGemmBounds": [
+      "opt-gemma",
+      "opt-gpt-oss",
+      "opt-hf",
+      "opt-nemotron"
+    ],
+    "OnlineSoftmaxGuard": [
+      "opt-inkling",
+      "opt-hf",
+      "opt-nemotron",
+      "opt-gemma"
+    ],
+    "EPConsensus": [
+      "opt-gemma",
+      "opt-nemotron"
+    ],
+    "RelativeAttnBounds": [
+      "opt-inkling"
+    ],
+    "TokenChunkEquiv": [
+      "opt-mistral"
+    ],
+    "PtxMbarSync": [
+      "SM90",
+      "SM100"
+    ]
+  },
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "compiler_trust_axioms": [
+    "Lean.ofReduceBool",
+    "Lean.trustCompiler",
+    "ofReduceBool",
+    "trustCompiler"
+  ],
+  "toolchain": "leanprover/lean4:v4.34.0"
+}

@@ -1,0 +1,643 @@
+{
+  "scope": "Offline symbolic models and static resource rules. Does not certify compiled GPU instructions, actual register allocation, or performance.",
+  "solver_limits": {
+    "memory_mb": 512,
+    "timeout_ms_per_query": 2000
+  },
+  "relational": [
+    {
+      "kernel": "fused_relu2",
+      "variant": "correct",
+      "width": null,
+      "unit_roundoff": "1/16777216",
+      "exact": {
+        "status": "unsat"
+      },
+      "fp_bounds": {
+        "reference": {
+          "status": "unsat",
+          "depth": 1,
+          "gamma": "1/16777215",
+          "ratio_interval": [
+            "16777215/16777216",
+            "16777217/16777216"
+          ],
+          "bound": "abs(rounded - exact) <= gamma * abs(exact)"
+        },
+        "fused": {
+          "status": "unsat",
+          "depth": 1,
+          "gamma": "1/16777215",
+          "ratio_interval": [
+            "16777215/16777216",
+            "16777217/16777216"
+          ],
+          "bound": "abs(rounded - exact) <= gamma * abs(exact)"
+        }
+      },
+      "certified": true
+    },
+    {
+      "kernel": "fused_relu2",
+      "variant": "missing_clamp",
+      "width": null,
+      "unit_roundoff": "1/16777216",
+      "exact": {
+        "status": "sat",
+        "counterexample": {
+          "x": "-1"
+        }
+      },
+      "fp_bounds": {},
+      "certified": false
+    },
+    {
+      "kernel": "fused_add_rmsnorm",
+      "variant": "correct",
+      "width": 4,
+      "unit_roundoff": "1/16777216",
+      "exact": {
+        "status": "unsat"
+      },
+      "fp_bounds": {
+        "reference": {
+          "status": "unsat",
+          "depth": 11,
+          "gamma": "11/16777205",
+          "ratio_interval": [
+            "105312279114354090068975656723238646046879438564291254244972953600/105312348162486274379007806571228716142848427382940643402811703297",
+            "105312304222761031615698712066396338877545102973713032101111005184/105312235174655037415007532333665933751577983276104378545787109375"
+          ],
+          "bound": "abs(rounded - exact) <= gamma * abs(exact)",
+          "reduction_depth": 3,
+          "reduction_bound": {
+            "status": "unsat",
+            "depth": 3,
+            "gamma": "3/16777213",
+            "ratio_interval": [
+              "4722365638444765413375/4722366482869645213696",
+              "4722367327294625677313/4722366482869645213696"
+            ],
+            "bound": "abs(rounded - exact) <= gamma * abs(exact)"
+          },
+          "inverse_root_interval": {
+            "status": "unsat"
+          }
+        },
+        "fused": {
+          "status": "unsat",
+          "depth": 10,
+          "gamma": "5/8388603",
+          "ratio_interval": [
+            "6277100987097864751158693833544173601083722028988078489600/6277104728542658438464961535112093748495261602859439882241",
+            "6277102483675541378003282074117442302557534156663002497024/6277098742231951930937735037291107835929740620007812890625"
+          ],
+          "bound": "abs(rounded - exact) <= gamma * abs(exact)",
+          "reduction_depth": 2,
+          "reduction_bound": {
+            "status": "unsat",
+            "depth": 2,
+            "gamma": "1/8388607",
+            "ratio_interval": [
+              "281474943156225/281474976710656",
+              "281475010265089/281474976710656"
+            ],
+            "bound": "abs(rounded - exact) <= gamma * abs(exact)"
+          },
+          "inverse_root_interval": {
+            "status": "unsat"
+          }
+        }
+      },
+      "certified": true
+    },
+    {
+      "kernel": "fused_add_rmsnorm",
+      "variant": "wrong_scale",
+      "width": 4,
+      "unit_roundoff": "1/16777216",
+      "exact": {
+        "status": "sat",
+        "counterexample": {
+          "x_0": "0",
+          "x_1": "0",
+          "x_2": "0",
+          "x_3": "0",
+          "r_0": "0",
+          "r_1": "0",
+          "r_2": "0",
+          "r_3": "1",
+          "eps": "3/4"
+        }
+      },
+      "fp_bounds": {},
+      "certified": false
+    }
+  ],
+  "repair": {
+    "repaired_source": "@triton.jit\ndef offset(src, out, stride):\n    row = tl.program_id(0)\n    offset = row.to(tl.int64) * stride\n    tl.store(out + row, tl.load(src + offset))\n\n@triton.jit\ndef masked_max(src, n):\n    lanes = tl.arange(0, 32)\n    values = tl.load(src + lanes, mask=lanes < n, other=-float(\"inf\"))\n    return tl.max(values, axis=0)\n\n@triton.jit\ndef softmax_scale(block_max):\n    m_i = -float(\"inf\")\n    m_new = tl.maximum(m_i, block_max)\n    return tl.where(m_i == -float(\"inf\"), 0.0, tl.exp(tl.where(m_i != -float(\"inf\"), m_i - m_new, -float(\"inf\"))))\n",
+    "diff": "--- original.py\n+++ repaired.py\n@@ -1,17 +1,17 @@\n @triton.jit\n def offset(src, out, stride):\n     row = tl.program_id(0)\n-    offset = row * stride\n+    offset = row.to(tl.int64) * stride\n     tl.store(out + row, tl.load(src + offset))\n \n @triton.jit\n def masked_max(src, n):\n     lanes = tl.arange(0, 32)\n-    values = tl.load(src + lanes, mask=lanes < n)\n+    values = tl.load(src + lanes, mask=lanes < n, other=-float(\"inf\"))\n     return tl.max(values, axis=0)\n \n @triton.jit\n def softmax_scale(block_max):\n     m_i = -float(\"inf\")\n     m_new = tl.maximum(m_i, block_max)\n-    return tl.exp(m_i - m_new)\n+    return tl.where(m_i == -float(\"inf\"), 0.0, tl.exp(tl.where(m_i != -float(\"inf\"), m_i - m_new, -float(\"inf\"))))\n",
+    "iterations": [
+      {
+        "iteration": 0,
+        "findings": [
+          {
+            "code": "TRITON_INT32_OFFSET_OVERFLOW",
+            "severity": "P1_HIGH",
+            "message": "An index-times-stride product can wrap before pointer addition.",
+            "line": 4,
+            "kernel": "offset",
+            "path": "",
+            "counterexample": {
+              "rows": 2147483648,
+              "row": 1305762399,
+              "stride": 1073741825,
+              "offset": 1402051701318638175
+            },
+            "tracks": []
+          },
+          {
+            "code": "TRITON_MASKED_LOAD_MISSING_OTHER",
+            "severity": "P1_HIGH",
+            "message": "Masked-off load values can reach tl.max without an explicit fill value.",
+            "line": 10,
+            "kernel": "masked_max",
+            "path": "",
+            "counterexample": {
+              "mask": 0,
+              "first": 1,
+              "second": 0
+            },
+            "tracks": []
+          },
+          {
+            "code": "TRITON_ONLINE_SOFTMAX_NAN",
+            "severity": "P1_HIGH",
+            "message": "An all-negative-infinity tile can feed NaN to an exponential.",
+            "line": 17,
+            "kernel": "softmax_scale",
+            "path": "",
+            "counterexample": {
+              "previous_max": "-oo",
+              "block_max": "-oo",
+              "updated_max": "-oo",
+              "difference": "NaN"
+            },
+            "tracks": []
+          }
+        ],
+        "applied": [
+          "TRITON_INT32_OFFSET_OVERFLOW",
+          "TRITON_MASKED_LOAD_MISSING_OTHER",
+          "TRITON_ONLINE_SOFTMAX_NAN"
+        ]
+      },
+      {
+        "iteration": 1,
+        "findings": [],
+        "applied": []
+      }
+    ],
+    "verification": {
+      "status": "unsat",
+      "findings": [],
+      "obligations": {
+        "TRITON_INT32_OFFSET_OVERFLOW": {
+          "status": "unsat"
+        },
+        "TRITON_MASKED_LOAD_MISSING_OTHER": {
+          "status": "unsat",
+          "scope": "An explicit fill makes the masked lane deterministic."
+        },
+        "TRITON_ONLINE_SOFTMAX_NAN": {
+          "status": "unsat"
+        }
+      }
+    }
+  },
+  "autotuning": [
+    {
+      "target": "H200",
+      "architecture": "sm_90a",
+      "smem_limit_bytes": 233472,
+      "problem_bounds": {
+        "M": [
+          1,
+          4096
+        ],
+        "N": 1024,
+        "K": 512
+      },
+      "certified_configs": [
+        {
+          "config": {
+            "BLOCK_M": 64,
+            "BLOCK_N": 64,
+            "BLOCK_K": 32,
+            "num_stages": 3,
+            "num_warps": 4,
+            "dtype_bytes": 2
+          },
+          "status": "unsat",
+          "rules": [
+            "NONPOSITIVE_STAGES_OR_DTYPE",
+            "SMEM_OVERFLOW",
+            "TMA_K_UNALIGNED",
+            "TMA_N_UNALIGNED",
+            "BLOCK_M_NOT_POWER_OF_TWO_OR_BELOW_16",
+            "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+            "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16",
+            "UNSUPPORTED_NUM_WARPS",
+            "REGISTER_PRESSURE"
+          ]
+        }
+      ],
+      "rejected_configs": [
+        {
+          "config": {
+            "BLOCK_M": 64,
+            "BLOCK_N": 64,
+            "BLOCK_K": 128,
+            "num_stages": 8,
+            "num_warps": 4,
+            "dtype_bytes": 2
+          },
+          "status": "sat",
+          "violations": [
+            "SMEM_OVERFLOW"
+          ],
+          "witness": {
+            "M": 4096,
+            "N": 1024,
+            "K": 512,
+            "BLOCK_M": 64,
+            "BLOCK_N": 64,
+            "BLOCK_K": 128,
+            "num_stages": 8,
+            "num_warps": 4,
+            "dtype_bytes": 2,
+            "smem_bytes": 262144,
+            "smem_limit_bytes": 233472,
+            "tma_k_bytes": 256,
+            "tma_n_bytes": 128,
+            "tma_k_remainder": 0,
+            "tma_n_remainder": 0,
+            "register_bytes_per_thread": 128,
+            "register_limit_bytes_per_thread": 1020
+          }
+        },
+        {
+          "config": {
+            "BLOCK_M": 64,
+            "BLOCK_N": 62,
+            "BLOCK_K": 30,
+            "num_stages": 2,
+            "num_warps": 4,
+            "dtype_bytes": 2
+          },
+          "status": "sat",
+          "violations": [
+            "TMA_K_UNALIGNED",
+            "TMA_N_UNALIGNED",
+            "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+            "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16"
+          ],
+          "witness": {
+            "M": 4096,
+            "N": 1024,
+            "K": 512,
+            "BLOCK_M": 64,
+            "BLOCK_N": 62,
+            "BLOCK_K": 30,
+            "num_stages": 2,
+            "num_warps": 4,
+            "dtype_bytes": 2,
+            "smem_bytes": 15120,
+            "smem_limit_bytes": 233472,
+            "tma_k_bytes": 60,
+            "tma_n_bytes": 124,
+            "tma_k_remainder": 12,
+            "tma_n_remainder": 12,
+            "register_bytes_per_thread": 124,
+            "register_limit_bytes_per_thread": 1020
+          }
+        },
+        {
+          "config": {
+            "BLOCK_M": 256,
+            "BLOCK_N": 256,
+            "BLOCK_K": 16,
+            "num_stages": 1,
+            "num_warps": 4,
+            "dtype_bytes": 2
+          },
+          "status": "sat",
+          "violations": [
+            "REGISTER_PRESSURE"
+          ],
+          "witness": {
+            "M": 4096,
+            "N": 1024,
+            "K": 512,
+            "BLOCK_M": 256,
+            "BLOCK_N": 256,
+            "BLOCK_K": 16,
+            "num_stages": 1,
+            "num_warps": 4,
+            "dtype_bytes": 2,
+            "smem_bytes": 16384,
+            "smem_limit_bytes": 233472,
+            "tma_k_bytes": 32,
+            "tma_n_bytes": 512,
+            "tma_k_remainder": 0,
+            "tma_n_remainder": 0,
+            "register_bytes_per_thread": 2048,
+            "register_limit_bytes_per_thread": 1020
+          }
+        }
+      ]
+    },
+    {
+      "target": "B200",
+      "architecture": "sm_100a",
+      "smem_limit_bytes": 233472,
+      "problem_bounds": {
+        "M": [
+          1,
+          4096
+        ],
+        "N": 1024,
+        "K": 512
+      },
+      "certified_configs": [
+        {
+          "config": {
+            "BLOCK_M": 64,
+            "BLOCK_N": 64,
+            "BLOCK_K": 32,
+            "num_stages": 3,
+            "num_warps": 4,
+            "dtype_bytes": 2
+          },
+          "status": "unsat",
+          "rules": [
+            "NONPOSITIVE_STAGES_OR_DTYPE",
+            "SMEM_OVERFLOW",
+            "TMA_K_UNALIGNED",
+            "TMA_N_UNALIGNED",
+            "BLOCK_M_NOT_POWER_OF_TWO_OR_BELOW_16",
+            "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+            "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16",
+            "UNSUPPORTED_NUM_WARPS",
+            "REGISTER_PRESSURE"
+          ]
+        }
+      ],
+      "rejected_configs": [
+        {
+          "config": {
+            "BLOCK_M": 64,
+            "BLOCK_N": 64,
+            "BLOCK_K": 128,
+            "num_stages": 8,
+            "num_warps": 4,
+            "dtype_bytes": 2
+          },
+          "status": "sat",
+          "violations": [
+            "SMEM_OVERFLOW"
+          ],
+          "witness": {
+            "M": 4096,
+            "N": 1024,
+            "K": 512,
+            "BLOCK_M": 64,
+            "BLOCK_N": 64,
+            "BLOCK_K": 128,
+            "num_stages": 8,
+            "num_warps": 4,
+            "dtype_bytes": 2,
+            "smem_bytes": 262144,
+            "smem_limit_bytes": 233472,
+            "tma_k_bytes": 256,
+            "tma_n_bytes": 128,
+            "tma_k_remainder": 0,
+            "tma_n_remainder": 0,
+            "register_bytes_per_thread": 128,
+            "register_limit_bytes_per_thread": 1020
+          }
+        },
+        {
+          "config": {
+            "BLOCK_M": 64,
+            "BLOCK_N": 62,
+            "BLOCK_K": 30,
+            "num_stages": 2,
+            "num_warps": 4,
+            "dtype_bytes": 2
+          },
+          "status": "sat",
+          "violations": [
+            "TMA_K_UNALIGNED",
+            "TMA_N_UNALIGNED",
+            "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+            "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16"
+          ],
+          "witness": {
+            "M": 4096,
+            "N": 1024,
+            "K": 512,
+            "BLOCK_M": 64,
+            "BLOCK_N": 62,
+            "BLOCK_K": 30,
+            "num_stages": 2,
+            "num_warps": 4,
+            "dtype_bytes": 2,
+            "smem_bytes": 15120,
+            "smem_limit_bytes": 233472,
+            "tma_k_bytes": 60,
+            "tma_n_bytes": 124,
+            "tma_k_remainder": 12,
+            "tma_n_remainder": 12,
+            "register_bytes_per_thread": 124,
+            "register_limit_bytes_per_thread": 1020
+          }
+        },
+        {
+          "config": {
+            "BLOCK_M": 256,
+            "BLOCK_N": 256,
+            "BLOCK_K": 16,
+            "num_stages": 1,
+            "num_warps": 4,
+            "dtype_bytes": 2
+          },
+          "status": "sat",
+          "violations": [
+            "REGISTER_PRESSURE"
+          ],
+          "witness": {
+            "M": 4096,
+            "N": 1024,
+            "K": 512,
+            "BLOCK_M": 256,
+            "BLOCK_N": 256,
+            "BLOCK_K": 16,
+            "num_stages": 1,
+            "num_warps": 4,
+            "dtype_bytes": 2,
+            "smem_bytes": 16384,
+            "smem_limit_bytes": 233472,
+            "tma_k_bytes": 32,
+            "tma_n_bytes": 512,
+            "tma_k_remainder": 0,
+            "tma_n_remainder": 0,
+            "register_bytes_per_thread": 2048,
+            "register_limit_bytes_per_thread": 1020
+          }
+        }
+      ]
+    },
+    {
+      "target": "B300",
+      "architecture": "sm_103a",
+      "smem_limit_bytes": 233472,
+      "problem_bounds": {
+        "M": [
+          1,
+          4096
+        ],
+        "N": 1024,
+        "K": 512
+      },
+      "certified_configs": [
+        {
+          "config": {
+            "BLOCK_M": 64,
+            "BLOCK_N": 64,
+            "BLOCK_K": 32,
+            "num_stages": 3,
+            "num_warps": 4,
+            "dtype_bytes": 2
+          },
+          "status": "unsat",
+          "rules": [
+            "NONPOSITIVE_STAGES_OR_DTYPE",
+            "SMEM_OVERFLOW",
+            "TMA_K_UNALIGNED",
+            "TMA_N_UNALIGNED",
+            "BLOCK_M_NOT_POWER_OF_TWO_OR_BELOW_16",
+            "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+            "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16",
+            "UNSUPPORTED_NUM_WARPS",
+            "REGISTER_PRESSURE"
+          ]
+        }
+      ],
+      "rejected_configs": [
+        {
+          "config": {
+            "BLOCK_M": 64,
+            "BLOCK_N": 64,
+            "BLOCK_K": 128,
+            "num_stages": 8,
+            "num_warps": 4,
+            "dtype_bytes": 2
+          },
+          "status": "sat",
+          "violations": [
+            "SMEM_OVERFLOW"
+          ],
+          "witness": {
+            "M": 4096,
+            "N": 1024,
+            "K": 512,
+            "BLOCK_M": 64,
+            "BLOCK_N": 64,
+            "BLOCK_K": 128,
+            "num_stages": 8,
+            "num_warps": 4,
+            "dtype_bytes": 2,
+            "smem_bytes": 262144,
+            "smem_limit_bytes": 233472,
+            "tma_k_bytes": 256,
+            "tma_n_bytes": 128,
+            "tma_k_remainder": 0,
+            "tma_n_remainder": 0,
+            "register_bytes_per_thread": 128,
+            "register_limit_bytes_per_thread": 1020
+          }
+        },
+        {
+          "config": {
+            "BLOCK_M": 64,
+            "BLOCK_N": 62,
+            "BLOCK_K": 30,
+            "num_stages": 2,
+            "num_warps": 4,
+            "dtype_bytes": 2
+          },
+          "status": "sat",
+          "violations": [
+            "TMA_K_UNALIGNED",
+            "TMA_N_UNALIGNED",
+            "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+            "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16"
+          ],
+          "witness": {
+            "M": 4096,
+            "N": 1024,
+            "K": 512,
+            "BLOCK_M": 64,
+            "BLOCK_N": 62,
+            "BLOCK_K": 30,
+            "num_stages": 2,
+            "num_warps": 4,
+            "dtype_bytes": 2,
+            "smem_bytes": 15120,
+            "smem_limit_bytes": 233472,
+            "tma_k_bytes": 60,
+            "tma_n_bytes": 124,
+            "tma_k_remainder": 12,
+            "tma_n_remainder": 12,
+            "register_bytes_per_thread": 124,
+            "register_limit_bytes_per_thread": 1020
+          }
+        },
+        {
+          "config": {
+            "BLOCK_M": 256,
+            "BLOCK_N": 256,
+            "BLOCK_K": 16,
+            "num_stages": 1,
+            "num_warps": 4,
+            "dtype_bytes": 2
+          },
+          "status": "sat",
+          "violations": [
+            "REGISTER_PRESSURE"
+          ],
+          "witness": {
+            "M": 4096,
+            "N": 1024,
+            "K": 512,
+            "BLOCK_M": 256,
+            "BLOCK_N": 256,
+            "BLOCK_K": 16,
+            "num_stages": 1,
+            "num_warps": 4,
+            "dtype_bytes": 2,
+            "smem_bytes": 16384,
+            "smem_limit_bytes": 233472,
+            "tma_k_bytes": 32,
+            "tma_n_bytes": 512,
+            "tma_k_remainder": 0,
+            "tma_n_remainder": 0,
+            "register_bytes_per_thread": 2048,
+            "register_limit_bytes_per_thread": 1020
+          }
+        }
+      ]
+    }
+  ]
+}

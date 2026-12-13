@@ -1,0 +1,66 @@
+{
+  "model": "Declared launch contracts and offline stage bounds, not a GPU run or ABI proof.",
+  "roundoff": {
+    "fused_relu2": {
+      "terms": 1,
+      "depth": 0,
+      "linear_steps": 0,
+      "unit_roundoff": "1/16777216",
+      "gamma_tree": "0",
+      "gamma_linear": "0",
+      "linear_over_tree": null,
+      "stage": "No summation. FP32 select and square followed by a BF16 RN-even store.",
+      "cast_bound_fp32_significand_ulp": 32768,
+      "cast_unit_roundoff_for_normal_values": "1/256"
+    },
+    "fused_add_rmsnorm": {
+      "terms": 128,
+      "depth": 7,
+      "linear_steps": 127,
+      "unit_roundoff": "1/16777216",
+      "gamma_tree": "7/16777209",
+      "gamma_linear": "127/16777089",
+      "linear_over_tree": "710235181/39146541",
+      "stage": "SM90 sum of 128 already-rounded lane partials per row.",
+      "warp_adds": 5,
+      "cross_warp_adds": 2,
+      "lane_local_roundings": 8,
+      "lane_local_gamma": "1/2097151",
+      "excluded": "Residual addition, normalization and output cast are outside these bounds. A positive exact denominator does not rule out FTZ; the rsqrt approximation and a lower bound on the rounded denominator must be checked separately."
+    }
+  },
+  "pipelines": {
+    "same_stream": [],
+    "cross_stream_event": [],
+    "cross_stream_no_event": [
+      {
+        "code": "unordered_producer",
+        "producer": "grouped_gemm",
+        "consumer": "moe_gather_reduce",
+        "witness": {
+          "producer_start": 1,
+          "producer_finish": 3,
+          "consumer_start": 0,
+          "consumer_finish": 2,
+          "produced_at": 2,
+          "read_at": 1
+        },
+        "writer": null
+      }
+    ],
+    "aliased_workspace": [
+      {
+        "code": "workspace_clobber",
+        "producer": "grouped_gemm",
+        "consumer": "moe_gather_reduce",
+        "witness": {
+          "byte": 4224,
+          "produced_at": 1,
+          "write_at": 8,
+          "read_at": 11
+        },
+        "writer": "workspace"
+      }
+    ]
+  }
+}

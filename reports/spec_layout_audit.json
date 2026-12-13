@@ -1,0 +1,1072 @@
+{
+  "scope": "Checks cover the listed fixed launches with disjoint allocations. The ABI and launch specialization come from the compile and caller contracts; address and mask expressions come from the Triton AST. Z3 checks address arithmetic, not numerical results. CE target values are signed 32-bit integers stored as i64; its gather uses the extracted guard. Only ReLU\u00b2 has PTX replay.",
+  "solver": {
+    "memory_mb": 512,
+    "timeout_ms": 2000
+  },
+  "kernels": [
+    {
+      "kernel": "fused_relu2",
+      "source_sha256": "945f87d07eb3e4af6cee5bb3593a10ae469370184ac8c7ba1a9c1004c3a82aee",
+      "abi": [
+        {
+          "position": 0,
+          "binding": "x_ptr",
+          "type": "*bf16"
+        },
+        {
+          "position": 1,
+          "binding": "y_ptr",
+          "type": "*bf16"
+        },
+        {
+          "position": 2,
+          "binding": "n_elements",
+          "type": "i32"
+        }
+      ],
+      "constexpr": {
+        "BLOCK_SIZE": 1024
+      },
+      "launch": {
+        "grid": [
+          2,
+          1,
+          1
+        ],
+        "threads_per_cta": 128,
+        "scalars": {
+          "n_elements": 1031
+        }
+      },
+      "buffers": {
+        "x_ptr": {
+          "dtype": "bf16",
+          "shape": [
+            1031
+          ],
+          "strides": [
+            1
+          ],
+          "base": 4096,
+          "elements": 1031,
+          "width_bytes": 2
+        },
+        "y_ptr": {
+          "dtype": "bf16",
+          "shape": [
+            1031
+          ],
+          "strides": [
+            1
+          ],
+          "base": 6208,
+          "elements": 1031,
+          "width_bytes": 2
+        }
+      },
+      "accesses": [
+        {
+          "operation": "load",
+          "pointer": "x_ptr",
+          "line": 48,
+          "source_element_offset": "offs",
+          "source_mask": "True",
+          "path": [
+            "base + BLOCK_SIZE <= n_i64"
+          ],
+          "element_offset": "1024*pid + lane",
+          "byte_offset": "2048*pid + 2*lane",
+          "mask": "True"
+        },
+        {
+          "operation": "store",
+          "pointer": "y_ptr",
+          "line": 50,
+          "source_element_offset": "offs",
+          "source_mask": "True",
+          "path": [
+            "base + BLOCK_SIZE <= n_i64"
+          ],
+          "element_offset": "1024*pid + lane",
+          "byte_offset": "2048*pid + 2*lane",
+          "mask": "True"
+        },
+        {
+          "operation": "load",
+          "pointer": "x_ptr",
+          "line": 53,
+          "source_element_offset": "offs",
+          "source_mask": "mask",
+          "path": [
+            "not (base + BLOCK_SIZE <= n_i64)"
+          ],
+          "element_offset": "1024*pid + lane",
+          "byte_offset": "2048*pid + 2*lane",
+          "mask": "Not(1031 <= 1024*pid + lane)"
+        },
+        {
+          "operation": "store",
+          "pointer": "y_ptr",
+          "line": 55,
+          "source_element_offset": "offs",
+          "source_mask": "mask",
+          "path": [
+            "not (base + BLOCK_SIZE <= n_i64)"
+          ],
+          "element_offset": "1024*pid + lane",
+          "byte_offset": "2048*pid + 2*lane",
+          "mask": "Not(1031 <= 1024*pid + lane)"
+        }
+      ],
+      "checks": {
+        "legal_launch": {
+          "status": "proved",
+          "witness": {
+            "n_elements": 1031,
+            "x_ptr": 4096,
+            "y_ptr": 6208,
+            "pid": 0
+          }
+        },
+        "bounds": {
+          "status": "proved"
+        },
+        "alignment": {
+          "status": "proved"
+        },
+        "address_equivalence": {
+          "status": "proved"
+        },
+        "tail_mask": {
+          "status": "proved"
+        },
+        "no_int32_or_int64_wrap": {
+          "status": "proved"
+        },
+        "no_write_overlap": {
+          "status": "proved"
+        },
+        "destination_coverage": {
+          "status": "proved"
+        },
+        "typed_width": {
+          "status": "proved",
+          "scope": "runtime ABI widths and global load/store element widths; not a pointer-provenance check",
+          "ptx": {
+            "sm_90a": {
+              "status": "proved",
+              "abi_matches": true,
+              "ptx_element_bytes": {
+                "ld": [
+                  2
+                ],
+                "st": [
+                  2
+                ]
+              }
+            },
+            "sm_100a": {
+              "status": "proved",
+              "abi_matches": true,
+              "ptx_element_bytes": {
+                "ld": [
+                  2
+                ],
+                "st": [
+                  2
+                ]
+              }
+            },
+            "sm_103a": {
+              "status": "proved",
+              "abi_matches": true,
+              "ptx_element_bytes": {
+                "ld": [
+                  2
+                ],
+                "st": [
+                  2
+                ]
+              }
+            }
+          }
+        }
+      },
+      "ptx_address_and_mask_equivalence": {
+        "sm_90a": {
+          "status": "proved",
+          "sha256": "300ea3564a77c88149e633a89a8b01bdf517e210f9db9078c6971255ea479516",
+          "paths": 2,
+          "bounded_one_writer_byte_coverage": {
+            "missing": null,
+            "duplicate": null,
+            "elements": 1031,
+            "element_width_bytes": 2
+          }
+        },
+        "sm_100a": {
+          "status": "proved",
+          "sha256": "71306553b36b7a61f2d4196e2c0bac91f7da9391507f6cb4df2b56be9320dd4a",
+          "paths": 2,
+          "bounded_one_writer_byte_coverage": {
+            "missing": null,
+            "duplicate": null,
+            "elements": 1031,
+            "element_width_bytes": 2
+          }
+        },
+        "sm_103a": {
+          "status": "proved",
+          "sha256": "0768427f5596d2666161e0997b070f5179716f6adfdf474cb3f3aaae1d04a871",
+          "paths": 2,
+          "bounded_one_writer_byte_coverage": {
+            "missing": null,
+            "duplicate": null,
+            "elements": 1031,
+            "element_width_bytes": 2
+          }
+        }
+      },
+      "spec_layout": "import Spec.SpecDefinition\n\nopen Spec\n\nstructure fused_relu2_Inputs (\u03b1 : Type) where\n  x_ptr : Tensor \u03b1 [1031]\n  n_elements : \u2124\n\nstructure fused_relu2_Outputs (\u03b1 : Type) where\n  y_ptr : Tensor \u03b1 [1031]\n\n-- Specialization: BLOCK_SIZE = 1024\ndef fused_relu2_spec {\u03b1 : Type}\n    (math : Unit \u2192 fused_relu2_Inputs \u03b1 \u2192 fused_relu2_Outputs \u03b1) :\n    KernelSpec (fused_relu2_Inputs \u03b1) (fused_relu2_Outputs \u03b1) where\n  Pre _ input := input.n_elements = 1031\n  f_math := math\n  Layout := with (x_ptr, y_ptr, n_elements)\n    { inputs := [\n        { tensor := input.x_ptr[i]  var := x_ptr  layout := i },\n        { tensor := input.n_elements  var := n_elements },\n        { grid := (2, 1, 1) },\n        { block := (128, 1, 1) },\n        { holds := x_ptr % 2 = 0 },\n        { holds := y_ptr % 2 = 0 },\n        { holds := n_elements = 1031 }\n      ]\n      outputs := [\n        { tensor := output.y_ptr[i]  var := y_ptr  layout := i }\n      ] }"
+    },
+    {
+      "kernel": "softcap_cross_entropy",
+      "source_sha256": "e7a22098463e1e76e95241e73b180466bab715c96530dd7038cdc8a6bf762b6f",
+      "abi": [
+        {
+          "position": 0,
+          "binding": "logits_ptr",
+          "type": "*bf16"
+        },
+        {
+          "position": 1,
+          "binding": "targets_ptr",
+          "type": "*i64"
+        },
+        {
+          "position": 2,
+          "binding": "row_losses_ptr",
+          "type": "*fp32"
+        },
+        {
+          "position": 3,
+          "binding": "row_correct_ptr",
+          "type": "*i32"
+        },
+        {
+          "position": 4,
+          "binding": "row_valid_ptr",
+          "type": "*i32"
+        },
+        {
+          "position": 5,
+          "binding": "n_rows",
+          "type": "i32"
+        },
+        {
+          "position": 6,
+          "binding": "vocab_size",
+          "type": "i32"
+        },
+        {
+          "position": 7,
+          "binding": "stride_logits",
+          "type": "i32"
+        },
+        {
+          "position": 8,
+          "binding": "mult",
+          "type": "fp32"
+        },
+        {
+          "position": 9,
+          "binding": "softcap",
+          "type": "fp32"
+        },
+        {
+          "position": 10,
+          "binding": "mult_over_cap",
+          "type": "fp32"
+        },
+        {
+          "position": 11,
+          "binding": "ignore_index",
+          "type": "i32"
+        }
+      ],
+      "constexpr": {
+        "HAS_SCALE": true,
+        "HAS_SOFTCAP": true,
+        "WRITE_GRAD": true,
+        "BLOCK_V": 2048
+      },
+      "launch": {
+        "grid": [
+          3,
+          1,
+          1
+        ],
+        "threads_per_cta": 256,
+        "scalars": {
+          "n_rows": 3,
+          "vocab_size": 1537,
+          "stride_logits": 1552,
+          "ignore_index": -100,
+          "mult": 2.0,
+          "softcap": 4.0,
+          "mult_over_cap": 0.5
+        }
+      },
+      "buffers": {
+        "targets_ptr": {
+          "dtype": "i64",
+          "shape": [
+            3
+          ],
+          "strides": [
+            1
+          ],
+          "base": 4096,
+          "elements": 3,
+          "width_bytes": 8
+        },
+        "row_losses_ptr": {
+          "dtype": "fp32",
+          "shape": [
+            3
+          ],
+          "strides": [
+            1
+          ],
+          "base": 4160,
+          "elements": 3,
+          "width_bytes": 4
+        },
+        "row_correct_ptr": {
+          "dtype": "i32",
+          "shape": [
+            3
+          ],
+          "strides": [
+            1
+          ],
+          "base": 4224,
+          "elements": 3,
+          "width_bytes": 4
+        },
+        "row_valid_ptr": {
+          "dtype": "i32",
+          "shape": [
+            3
+          ],
+          "strides": [
+            1
+          ],
+          "base": 4288,
+          "elements": 3,
+          "width_bytes": 4
+        },
+        "logits_ptr": {
+          "dtype": "bf16",
+          "shape": [
+            3,
+            1537
+          ],
+          "strides": [
+            1552,
+            1
+          ],
+          "base": 4352,
+          "elements": 4641,
+          "width_bytes": 2
+        }
+      },
+      "accesses": [
+        {
+          "operation": "load",
+          "pointer": "targets_ptr",
+          "line": 184,
+          "source_element_offset": "row_id",
+          "source_mask": "True",
+          "path": [
+            "row_id < n_rows"
+          ],
+          "element_offset": "pid",
+          "byte_offset": "8*pid",
+          "mask": "True"
+        },
+        {
+          "operation": "store",
+          "pointer": "row_losses_ptr",
+          "line": 186,
+          "source_element_offset": "row_id",
+          "source_mask": "True",
+          "path": [
+            "row_id < n_rows",
+            "target == ignore_index"
+          ],
+          "element_offset": "pid",
+          "byte_offset": "4*pid",
+          "mask": "True"
+        },
+        {
+          "operation": "store",
+          "pointer": "row_correct_ptr",
+          "line": 187,
+          "source_element_offset": "row_id",
+          "source_mask": "True",
+          "path": [
+            "row_id < n_rows",
+            "target == ignore_index"
+          ],
+          "element_offset": "pid",
+          "byte_offset": "4*pid",
+          "mask": "True"
+        },
+        {
+          "operation": "store",
+          "pointer": "row_valid_ptr",
+          "line": 188,
+          "source_element_offset": "row_id",
+          "source_mask": "True",
+          "path": [
+            "row_id < n_rows",
+            "target == ignore_index"
+          ],
+          "element_offset": "pid",
+          "byte_offset": "4*pid",
+          "mask": "True"
+        },
+        {
+          "operation": "store",
+          "pointer": "logits_ptr",
+          "line": 193,
+          "source_element_offset": "row_offset + cols.to(tl.int64)",
+          "source_mask": "cols < vocab_size",
+          "path": [
+            "row_id < n_rows",
+            "target == ignore_index",
+            "range(0, vocab_size, BLOCK_V)"
+          ],
+          "element_offset": "1552*pid + 2048*tile + lane",
+          "byte_offset": "3104*pid + 4096*tile + 2*lane",
+          "mask": "Not(1537 <= 2048*tile + lane)"
+        },
+        {
+          "operation": "load",
+          "pointer": "logits_ptr",
+          "line": 201,
+          "source_element_offset": "row_offset + cols.to(tl.int64)",
+          "source_mask": "mask",
+          "path": [
+            "row_id < n_rows",
+            "not (target == ignore_index)",
+            "range(0, vocab_size, BLOCK_V)"
+          ],
+          "element_offset": "1552*pid + 2048*tile + lane",
+          "byte_offset": "3104*pid + 4096*tile + 2*lane",
+          "mask": "Not(1537 <= 2048*tile + lane)"
+        },
+        {
+          "operation": "load",
+          "pointer": "logits_ptr",
+          "line": 229,
+          "source_element_offset": "row_offset + target",
+          "source_mask": "valid_target",
+          "path": [
+            "row_id < n_rows",
+            "not (target == ignore_index)"
+          ],
+          "element_offset": "1552*pid + target",
+          "byte_offset": "3104*pid + 2*target",
+          "mask": "And(0 <= target, Not(1537 <= target))"
+        },
+        {
+          "operation": "store",
+          "pointer": "row_losses_ptr",
+          "line": 237,
+          "source_element_offset": "row_id",
+          "source_mask": "True",
+          "path": [
+            "row_id < n_rows",
+            "not (target == ignore_index)"
+          ],
+          "element_offset": "pid",
+          "byte_offset": "4*pid",
+          "mask": "True"
+        },
+        {
+          "operation": "store",
+          "pointer": "row_correct_ptr",
+          "line": 238,
+          "source_element_offset": "row_id",
+          "source_mask": "True",
+          "path": [
+            "row_id < n_rows",
+            "not (target == ignore_index)"
+          ],
+          "element_offset": "pid",
+          "byte_offset": "4*pid",
+          "mask": "True"
+        },
+        {
+          "operation": "store",
+          "pointer": "row_valid_ptr",
+          "line": 239,
+          "source_element_offset": "row_id",
+          "source_mask": "True",
+          "path": [
+            "row_id < n_rows",
+            "not (target == ignore_index)"
+          ],
+          "element_offset": "pid",
+          "byte_offset": "4*pid",
+          "mask": "True"
+        },
+        {
+          "operation": "load",
+          "pointer": "logits_ptr",
+          "line": 245,
+          "source_element_offset": "row_offset + cols.to(tl.int64)",
+          "source_mask": "mask",
+          "path": [
+            "row_id < n_rows",
+            "not (target == ignore_index)",
+            "range(0, vocab_size, BLOCK_V)"
+          ],
+          "element_offset": "1552*pid + 2048*tile + lane",
+          "byte_offset": "3104*pid + 4096*tile + 2*lane",
+          "mask": "Not(1537 <= 2048*tile + lane)"
+        },
+        {
+          "operation": "store",
+          "pointer": "logits_ptr",
+          "line": 260,
+          "source_element_offset": "row_offset + cols.to(tl.int64)",
+          "source_mask": "mask",
+          "path": [
+            "row_id < n_rows",
+            "not (target == ignore_index)",
+            "range(0, vocab_size, BLOCK_V)"
+          ],
+          "element_offset": "1552*pid + 2048*tile + lane",
+          "byte_offset": "3104*pid + 4096*tile + 2*lane",
+          "mask": "Not(1537 <= 2048*tile + lane)"
+        }
+      ],
+      "checks": {
+        "legal_launch": {
+          "status": "proved",
+          "witness": {
+            "n_rows": 3,
+            "vocab_size": 1537,
+            "stride_logits": 1552,
+            "ignore_index": -100,
+            "mult": 2.0,
+            "softcap": 4.0,
+            "mult_over_cap": 0.5,
+            "targets_ptr": 4096,
+            "row_losses_ptr": 4160,
+            "row_correct_ptr": 4224,
+            "row_valid_ptr": 4288,
+            "logits_ptr": 4352,
+            "pid": 0
+          }
+        },
+        "bounds": {
+          "status": "proved"
+        },
+        "alignment": {
+          "status": "proved"
+        },
+        "address_equivalence": {
+          "status": "proved"
+        },
+        "tail_mask": {
+          "status": "proved"
+        },
+        "no_int32_or_int64_wrap": {
+          "status": "proved"
+        },
+        "no_write_overlap": {
+          "status": "proved"
+        },
+        "destination_coverage": {
+          "status": "proved"
+        },
+        "typed_width": {
+          "status": "proved",
+          "scope": "runtime ABI widths and global load/store element widths; not a pointer-provenance check",
+          "ptx": {
+            "sm_90a": {
+              "status": "proved",
+              "abi_matches": true,
+              "ptx_element_bytes": {
+                "ld": [
+                  2,
+                  8
+                ],
+                "st": [
+                  2,
+                  4
+                ]
+              }
+            },
+            "sm_100a": {
+              "status": "proved",
+              "abi_matches": true,
+              "ptx_element_bytes": {
+                "ld": [
+                  2,
+                  8
+                ],
+                "st": [
+                  2,
+                  4
+                ]
+              }
+            },
+            "sm_103a": {
+              "status": "proved",
+              "abi_matches": true,
+              "ptx_element_bytes": {
+                "ld": [
+                  2,
+                  8
+                ],
+                "st": [
+                  2,
+                  4
+                ]
+              }
+            }
+          }
+        }
+      },
+      "ptx_address_and_mask_equivalence": {
+        "sm_90a": {
+          "status": "unknown",
+          "reason": "no PTX replay for this source case"
+        },
+        "sm_100a": {
+          "status": "unknown",
+          "reason": "no PTX replay for this source case"
+        },
+        "sm_103a": {
+          "status": "unknown",
+          "reason": "no PTX replay for this source case"
+        }
+      },
+      "spec_layout": "import Spec.SpecDefinition\n\nopen Spec\n\nstructure softcap_cross_entropy_Inputs (\u03b1 : Type) where\n  targets_ptr : Tensor \u2124 [3]\n  logits_ptr : Tensor \u03b1 [3, 1537]\n  n_rows : \u2124\n  vocab_size : \u2124\n  stride_logits : \u2124\n  mult : \u03b1\n  softcap : \u03b1\n  mult_over_cap : \u03b1\n  ignore_index : \u2124\n\nstructure softcap_cross_entropy_Outputs (\u03b1 : Type) where\n  row_losses_ptr : Tensor \u03b1 [3]\n  row_correct_ptr : Tensor \u2124 [3]\n  row_valid_ptr : Tensor \u2124 [3]\n  logits_ptr : Tensor \u03b1 [3, 1537]\n\n-- Specialization: HAS_SCALE = True, HAS_SOFTCAP = True, WRITE_GRAD = True, BLOCK_V = 2048\ndef softcap_cross_entropy_spec {\u03b1 : Type}\n    (math : Unit \u2192 softcap_cross_entropy_Inputs \u03b1 \u2192 softcap_cross_entropy_Outputs \u03b1) :\n    KernelSpec (softcap_cross_entropy_Inputs \u03b1) (softcap_cross_entropy_Outputs \u03b1) where\n  Pre _ input := input.n_rows = 3 \u2227\n    input.vocab_size = 1537 \u2227\n    input.stride_logits = 1552 \u2227\n    input.ignore_index = -100 \u2227\n    (\u2200 i : Fin 3, (-2147483648 : \u2124) \u2264 input.targets_ptr[i] \u2227 input.targets_ptr[i] < 2147483648)\n  f_math := math\n  Layout := with (logits_ptr, targets_ptr, row_losses_ptr, row_correct_ptr, row_valid_ptr, n_rows, vocab_size, stride_logits, mult, softcap, mult_over_cap, ignore_index)\n    { inputs := [\n        { tensor := input.targets_ptr[i]  var := targets_ptr  layout := i },\n        { tensor := input.logits_ptr[i, j]  var := logits_ptr  layout := i * 1552 + j },\n        { tensor := input.n_rows  var := n_rows },\n        { tensor := input.vocab_size  var := vocab_size },\n        { tensor := input.stride_logits  var := stride_logits },\n        { tensor := input.mult  var := mult },\n        { tensor := input.softcap  var := softcap },\n        { tensor := input.mult_over_cap  var := mult_over_cap },\n        { tensor := input.ignore_index  var := ignore_index },\n        { grid := (3, 1, 1) },\n        { block := (256, 1, 1) },\n        { holds := targets_ptr % 8 = 0 },\n        { holds := row_losses_ptr % 4 = 0 },\n        { holds := row_correct_ptr % 4 = 0 },\n        { holds := row_valid_ptr % 4 = 0 },\n        { holds := logits_ptr % 2 = 0 },\n        { holds := n_rows = 3 },\n        { holds := vocab_size = 1537 },\n        { holds := stride_logits = 1552 },\n        { holds := ignore_index = (Layout.Expr.lit (-100)) }\n      ]\n      outputs := [\n        { tensor := output.row_losses_ptr[i]  var := row_losses_ptr  layout := i },\n        { tensor := output.row_correct_ptr[i]  var := row_correct_ptr  layout := i },\n        { tensor := output.row_valid_ptr[i]  var := row_valid_ptr  layout := i },\n        { tensor := output.logits_ptr[i, j]  var := logits_ptr  layout := i * 1552 + j }\n      ] }"
+    },
+    {
+      "kernel": "fused_add_rmsnorm",
+      "source_sha256": "ecd1e4c90b3cd156e404df4e9da2306a10e8b52fc8223e24684af8b9f88abcfa",
+      "abi": [
+        {
+          "position": 0,
+          "binding": "res_ptr",
+          "type": "*bf16"
+        },
+        {
+          "position": 1,
+          "binding": "delta_ptr",
+          "type": "*bf16"
+        },
+        {
+          "position": 2,
+          "binding": "w_ptr",
+          "type": "*bf16"
+        },
+        {
+          "position": 3,
+          "binding": "h_out_ptr",
+          "type": "*bf16"
+        },
+        {
+          "position": 4,
+          "binding": "y_ptr",
+          "type": "*bf16"
+        },
+        {
+          "position": 5,
+          "binding": "rstd_ptr",
+          "type": "*fp32"
+        },
+        {
+          "position": 6,
+          "binding": "n_rows",
+          "type": "i32"
+        },
+        {
+          "position": 7,
+          "binding": "eps",
+          "type": "fp32"
+        }
+      ],
+      "constexpr": {
+        "D": 1024,
+        "BLOCK_N": 1024,
+        "ROWS": 2
+      },
+      "launch": {
+        "grid": [
+          2,
+          1,
+          1
+        ],
+        "threads_per_cta": 128,
+        "scalars": {
+          "n_rows": 3,
+          "eps": 1e-06
+        }
+      },
+      "buffers": {
+        "res_ptr": {
+          "dtype": "bf16",
+          "shape": [
+            3,
+            1024
+          ],
+          "strides": [
+            1024,
+            1
+          ],
+          "base": 4096,
+          "elements": 3072,
+          "width_bytes": 2
+        },
+        "delta_ptr": {
+          "dtype": "bf16",
+          "shape": [
+            3,
+            1024
+          ],
+          "strides": [
+            1024,
+            1
+          ],
+          "base": 10240,
+          "elements": 3072,
+          "width_bytes": 2
+        },
+        "h_out_ptr": {
+          "dtype": "bf16",
+          "shape": [
+            3,
+            1024
+          ],
+          "strides": [
+            1024,
+            1
+          ],
+          "base": 16384,
+          "elements": 3072,
+          "width_bytes": 2
+        },
+        "y_ptr": {
+          "dtype": "bf16",
+          "shape": [
+            3,
+            1024
+          ],
+          "strides": [
+            1024,
+            1
+          ],
+          "base": 22528,
+          "elements": 3072,
+          "width_bytes": 2
+        },
+        "w_ptr": {
+          "dtype": "bf16",
+          "shape": [
+            1024
+          ],
+          "strides": [
+            1
+          ],
+          "base": 28672,
+          "elements": 1024,
+          "width_bytes": 2
+        },
+        "rstd_ptr": {
+          "dtype": "fp32",
+          "shape": [
+            3
+          ],
+          "strides": [
+            1
+          ],
+          "base": 30720,
+          "elements": 3,
+          "width_bytes": 4
+        }
+      },
+      "accesses": [
+        {
+          "operation": "load",
+          "pointer": "res_ptr",
+          "line": 67,
+          "source_element_offset": "offs",
+          "source_mask": "mask",
+          "path": [],
+          "element_offset": "2048*pid + 1024*row_lane + lane",
+          "byte_offset": "4096*pid + 2048*row_lane + 2*lane",
+          "mask": "And(Not(3 <= 2*pid + row_lane), Not(1024 <= lane))"
+        },
+        {
+          "operation": "load",
+          "pointer": "delta_ptr",
+          "line": 68,
+          "source_element_offset": "offs",
+          "source_mask": "mask",
+          "path": [],
+          "element_offset": "2048*pid + 1024*row_lane + lane",
+          "byte_offset": "4096*pid + 2048*row_lane + 2*lane",
+          "mask": "And(Not(3 <= 2*pid + row_lane), Not(1024 <= lane))"
+        },
+        {
+          "operation": "store",
+          "pointer": "h_out_ptr",
+          "line": 70,
+          "source_element_offset": "offs",
+          "source_mask": "mask",
+          "path": [],
+          "element_offset": "2048*pid + 1024*row_lane + lane",
+          "byte_offset": "4096*pid + 2048*row_lane + 2*lane",
+          "mask": "And(Not(3 <= 2*pid + row_lane), Not(1024 <= lane))"
+        },
+        {
+          "operation": "load",
+          "pointer": "w_ptr",
+          "line": 73,
+          "source_element_offset": "cols64",
+          "source_mask": "col_mask",
+          "path": [],
+          "element_offset": "lane",
+          "byte_offset": "2*lane",
+          "mask": "Not(1024 <= lane)"
+        },
+        {
+          "operation": "store",
+          "pointer": "y_ptr",
+          "line": 79,
+          "source_element_offset": "offs",
+          "source_mask": "mask",
+          "path": [],
+          "element_offset": "2048*pid + 1024*row_lane + lane",
+          "byte_offset": "4096*pid + 2048*row_lane + 2*lane",
+          "mask": "And(Not(3 <= 2*pid + row_lane), Not(1024 <= lane))"
+        },
+        {
+          "operation": "store",
+          "pointer": "rstd_ptr",
+          "line": 80,
+          "source_element_offset": "rows",
+          "source_mask": "row_mask",
+          "path": [],
+          "element_offset": "2*pid + row_lane",
+          "byte_offset": "8*pid + 4*row_lane",
+          "mask": "Not(3 <= 2*pid + row_lane)"
+        }
+      ],
+      "checks": {
+        "legal_launch": {
+          "status": "proved",
+          "witness": {
+            "n_rows": 3,
+            "eps": 1e-06,
+            "res_ptr": 4096,
+            "delta_ptr": 10240,
+            "h_out_ptr": 16384,
+            "y_ptr": 22528,
+            "w_ptr": 28672,
+            "rstd_ptr": 30720,
+            "pid": 0
+          }
+        },
+        "bounds": {
+          "status": "proved"
+        },
+        "alignment": {
+          "status": "proved"
+        },
+        "address_equivalence": {
+          "status": "proved"
+        },
+        "tail_mask": {
+          "status": "proved"
+        },
+        "no_int32_or_int64_wrap": {
+          "status": "proved"
+        },
+        "no_write_overlap": {
+          "status": "proved"
+        },
+        "destination_coverage": {
+          "status": "proved"
+        },
+        "typed_width": {
+          "status": "proved",
+          "scope": "runtime ABI widths and global load/store element widths; not a pointer-provenance check",
+          "ptx": {
+            "sm_90a": {
+              "status": "proved",
+              "abi_matches": true,
+              "ptx_element_bytes": {
+                "ld": [
+                  2
+                ],
+                "st": [
+                  2,
+                  4
+                ]
+              }
+            },
+            "sm_100a": {
+              "status": "proved",
+              "abi_matches": true,
+              "ptx_element_bytes": {
+                "ld": [
+                  2
+                ],
+                "st": [
+                  2,
+                  4
+                ]
+              }
+            },
+            "sm_103a": {
+              "status": "proved",
+              "abi_matches": true,
+              "ptx_element_bytes": {
+                "ld": [
+                  2
+                ],
+                "st": [
+                  2,
+                  4
+                ]
+              }
+            }
+          }
+        }
+      },
+      "ptx_address_and_mask_equivalence": {
+        "sm_90a": {
+          "status": "unknown",
+          "reason": "no PTX replay for this source case"
+        },
+        "sm_100a": {
+          "status": "unknown",
+          "reason": "no PTX replay for this source case"
+        },
+        "sm_103a": {
+          "status": "unknown",
+          "reason": "no PTX replay for this source case"
+        }
+      },
+      "spec_layout": "import Spec.SpecDefinition\n\nopen Spec\n\nstructure fused_add_rmsnorm_Inputs (\u03b1 : Type) where\n  res_ptr : Tensor \u03b1 [3, 1024]\n  delta_ptr : Tensor \u03b1 [3, 1024]\n  w_ptr : Tensor \u03b1 [1024]\n  n_rows : \u2124\n  eps : \u03b1\n\nstructure fused_add_rmsnorm_Outputs (\u03b1 : Type) where\n  h_out_ptr : Tensor \u03b1 [3, 1024]\n  y_ptr : Tensor \u03b1 [3, 1024]\n  rstd_ptr : Tensor \u03b1 [3]\n\n-- Specialization: D = 1024, BLOCK_N = 1024, ROWS = 2\ndef fused_add_rmsnorm_spec {\u03b1 : Type}\n    (math : Unit \u2192 fused_add_rmsnorm_Inputs \u03b1 \u2192 fused_add_rmsnorm_Outputs \u03b1) :\n    KernelSpec (fused_add_rmsnorm_Inputs \u03b1) (fused_add_rmsnorm_Outputs \u03b1) where\n  Pre _ input := input.n_rows = 3\n  f_math := math\n  Layout := with (res_ptr, delta_ptr, w_ptr, h_out_ptr, y_ptr, rstd_ptr, n_rows, eps)\n    { inputs := [\n        { tensor := input.res_ptr[i, j]  var := res_ptr  layout := i * 1024 + j },\n        { tensor := input.delta_ptr[i, j]  var := delta_ptr  layout := i * 1024 + j },\n        { tensor := input.w_ptr[i]  var := w_ptr  layout := i },\n        { tensor := input.n_rows  var := n_rows },\n        { tensor := input.eps  var := eps },\n        { grid := (2, 1, 1) },\n        { block := (128, 1, 1) },\n        { holds := res_ptr % 2 = 0 },\n        { holds := delta_ptr % 2 = 0 },\n        { holds := h_out_ptr % 2 = 0 },\n        { holds := y_ptr % 2 = 0 },\n        { holds := w_ptr % 2 = 0 },\n        { holds := rstd_ptr % 4 = 0 },\n        { holds := n_rows = 3 }\n      ]\n      outputs := [\n        { tensor := output.h_out_ptr[i, j]  var := h_out_ptr  layout := i * 1024 + j },\n        { tensor := output.y_ptr[i, j]  var := y_ptr  layout := i * 1024 + j },\n        { tensor := output.rstd_ptr[i]  var := rstd_ptr  layout := i }\n      ] }"
+    }
+  ],
+  "mutations": [
+    {
+      "mutation": "wrong_stride",
+      "kernel": "softcap_cross_entropy",
+      "check": "address_equivalence",
+      "status": "rejected",
+      "counterexample": {
+        "pid": 1,
+        "lane": 0,
+        "row_lane": 0,
+        "tile": 0,
+        "target": -100,
+        "other_pid": 0,
+        "other_lane": 0,
+        "other_row_lane": 0,
+        "other_tile": 0,
+        "other_target": 0,
+        "out_row": 0,
+        "out_col": 0
+      },
+      "launch_witness": {
+        "n_rows": 3,
+        "vocab_size": 1537,
+        "stride_logits": 1552,
+        "ignore_index": -100,
+        "mult": 2.0,
+        "softcap": 4.0,
+        "mult_over_cap": 0.5,
+        "targets_ptr": 4096,
+        "row_losses_ptr": 4160,
+        "row_correct_ptr": 4224,
+        "row_valid_ptr": 4288,
+        "logits_ptr": 4352,
+        "pid": 0
+      }
+    },
+    {
+      "mutation": "bad_tail_mask",
+      "kernel": "fused_relu2",
+      "check": "tail_mask",
+      "status": "rejected",
+      "counterexample": {
+        "pid": 1,
+        "lane": 7,
+        "row_lane": 0,
+        "tile": 0,
+        "target": 0,
+        "other_pid": 0,
+        "other_lane": 0,
+        "other_row_lane": 0,
+        "other_tile": 0,
+        "other_target": 0,
+        "out_row": 0,
+        "out_col": 0
+      },
+      "launch_witness": {
+        "n_elements": 1031,
+        "x_ptr": 4096,
+        "y_ptr": 6208,
+        "pid": 0
+      }
+    },
+    {
+      "mutation": "int32_wrap",
+      "kernel": "softcap_cross_entropy",
+      "check": "no_int32_or_int64_wrap",
+      "status": "rejected",
+      "counterexample": {
+        "pid": 2,
+        "lane": 0,
+        "row_lane": 0,
+        "tile": 0,
+        "target": -101,
+        "other_pid": 0,
+        "other_lane": 0,
+        "other_row_lane": 0,
+        "other_tile": 0,
+        "other_target": 0,
+        "out_row": 0,
+        "out_col": 0
+      },
+      "launch_witness": {
+        "n_rows": 3,
+        "vocab_size": 1537,
+        "stride_logits": 1073741824,
+        "ignore_index": -100,
+        "mult": 2.0,
+        "softcap": 4.0,
+        "mult_over_cap": 0.5,
+        "targets_ptr": 4096,
+        "row_losses_ptr": 4160,
+        "row_correct_ptr": 4224,
+        "row_valid_ptr": 4288,
+        "logits_ptr": 4352,
+        "pid": 0
+      }
+    }
+  ]
+}

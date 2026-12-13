@@ -1,0 +1,1381 @@
+{
+  "passed": true,
+  "scope": "The address proof covers all positive integer lengths with 16-byte-aligned BF16 bases and correct CTA dispatch. The compiled ReLU2 ABI takes signed i32 lengths. RMSNorm vectorizes complete rows at D=1024 and retains its row mask. The reciprocal 1/1024 is exactly representable; the proof covers byte addresses, not floating-point values or runtime speed. Autotune receipts apply the shared static resource rules to proxy M/K tiles, not actual register allocation.",
+  "compilation": {
+    "triton_version": "3.6.0",
+    "modal": {
+      "gpu": null,
+      "cpu": 4,
+      "timeout": 180
+    },
+    "specializations": [
+      {
+        "target": "sm_90a",
+        "variant": "before",
+        "kernel": "fused_relu2",
+        "signature": {
+          "x_ptr": "*bf16",
+          "y_ptr": "*bf16",
+          "n_elements": "i32"
+        },
+        "constants": {
+          "BLOCK_SIZE": 1024
+        },
+        "num_warps": 4,
+        "num_stages": 3,
+        "source_sha256": "5c312327b9b9bf2e367461a9f15234170db3a8829bb5b667ce66fc71d1e2b7d9",
+        "aligned_bf16_args": []
+      },
+      {
+        "target": "sm_90a",
+        "variant": "after",
+        "kernel": "fused_relu2",
+        "signature": {
+          "x_ptr": "*bf16",
+          "y_ptr": "*bf16",
+          "n_elements": "i32"
+        },
+        "constants": {
+          "BLOCK_SIZE": 1024
+        },
+        "num_warps": 4,
+        "num_stages": 3,
+        "source_sha256": "3811657c51e4f8270fa50f32ade3ae6a786beec1098c653d79e8912cc774fe7a",
+        "aligned_bf16_args": [
+          "x_ptr",
+          "y_ptr"
+        ]
+      },
+      {
+        "target": "sm_90a",
+        "variant": "before",
+        "kernel": "fused_add_rmsnorm",
+        "signature": {
+          "res_ptr": "*bf16",
+          "delta_ptr": "*bf16",
+          "w_ptr": "*bf16",
+          "h_out_ptr": "*bf16",
+          "y_ptr": "*bf16",
+          "rstd_ptr": "*fp32",
+          "n_rows": "i32",
+          "eps": "fp32"
+        },
+        "constants": {
+          "D": 1024,
+          "BLOCK_N": 1024,
+          "ROWS": 2
+        },
+        "num_warps": 4,
+        "num_stages": 3,
+        "source_sha256": "ffe90e0d91f3a60ccef33cf4ee306fa0b0b041086c7b1e29f67e1035c3d6c860",
+        "aligned_bf16_args": []
+      },
+      {
+        "target": "sm_90a",
+        "variant": "after",
+        "kernel": "fused_add_rmsnorm",
+        "signature": {
+          "res_ptr": "*bf16",
+          "delta_ptr": "*bf16",
+          "w_ptr": "*bf16",
+          "h_out_ptr": "*bf16",
+          "y_ptr": "*bf16",
+          "rstd_ptr": "*fp32",
+          "n_rows": "i32",
+          "eps": "fp32"
+        },
+        "constants": {
+          "D": 1024,
+          "BLOCK_N": 1024,
+          "ROWS": 2,
+          "inv_D": 0.0009765625
+        },
+        "num_warps": 4,
+        "num_stages": 3,
+        "source_sha256": "c82d6c26b1c1a5a70d8bf9dc5ff10f12d2ee14f9dfd93ae1e18f40ef70506ab0",
+        "aligned_bf16_args": [
+          "res_ptr",
+          "delta_ptr",
+          "w_ptr",
+          "h_out_ptr",
+          "y_ptr"
+        ]
+      },
+      {
+        "target": "sm_100a",
+        "variant": "before",
+        "kernel": "fused_relu2",
+        "signature": {
+          "x_ptr": "*bf16",
+          "y_ptr": "*bf16",
+          "n_elements": "i32"
+        },
+        "constants": {
+          "BLOCK_SIZE": 1024
+        },
+        "num_warps": 4,
+        "num_stages": 3,
+        "source_sha256": "5c312327b9b9bf2e367461a9f15234170db3a8829bb5b667ce66fc71d1e2b7d9",
+        "aligned_bf16_args": []
+      },
+      {
+        "target": "sm_100a",
+        "variant": "after",
+        "kernel": "fused_relu2",
+        "signature": {
+          "x_ptr": "*bf16",
+          "y_ptr": "*bf16",
+          "n_elements": "i32"
+        },
+        "constants": {
+          "BLOCK_SIZE": 1024
+        },
+        "num_warps": 4,
+        "num_stages": 3,
+        "source_sha256": "3811657c51e4f8270fa50f32ade3ae6a786beec1098c653d79e8912cc774fe7a",
+        "aligned_bf16_args": [
+          "x_ptr",
+          "y_ptr"
+        ]
+      },
+      {
+        "target": "sm_100a",
+        "variant": "before",
+        "kernel": "fused_add_rmsnorm",
+        "signature": {
+          "res_ptr": "*bf16",
+          "delta_ptr": "*bf16",
+          "w_ptr": "*bf16",
+          "h_out_ptr": "*bf16",
+          "y_ptr": "*bf16",
+          "rstd_ptr": "*fp32",
+          "n_rows": "i32",
+          "eps": "fp32"
+        },
+        "constants": {
+          "D": 1024,
+          "BLOCK_N": 1024,
+          "ROWS": 2
+        },
+        "num_warps": 4,
+        "num_stages": 3,
+        "source_sha256": "ffe90e0d91f3a60ccef33cf4ee306fa0b0b041086c7b1e29f67e1035c3d6c860",
+        "aligned_bf16_args": []
+      },
+      {
+        "target": "sm_100a",
+        "variant": "after",
+        "kernel": "fused_add_rmsnorm",
+        "signature": {
+          "res_ptr": "*bf16",
+          "delta_ptr": "*bf16",
+          "w_ptr": "*bf16",
+          "h_out_ptr": "*bf16",
+          "y_ptr": "*bf16",
+          "rstd_ptr": "*fp32",
+          "n_rows": "i32",
+          "eps": "fp32"
+        },
+        "constants": {
+          "D": 1024,
+          "BLOCK_N": 1024,
+          "ROWS": 2,
+          "inv_D": 0.0009765625
+        },
+        "num_warps": 4,
+        "num_stages": 3,
+        "source_sha256": "c82d6c26b1c1a5a70d8bf9dc5ff10f12d2ee14f9dfd93ae1e18f40ef70506ab0",
+        "aligned_bf16_args": [
+          "res_ptr",
+          "delta_ptr",
+          "w_ptr",
+          "h_out_ptr",
+          "y_ptr"
+        ]
+      },
+      {
+        "target": "sm_103a",
+        "variant": "before",
+        "kernel": "fused_relu2",
+        "signature": {
+          "x_ptr": "*bf16",
+          "y_ptr": "*bf16",
+          "n_elements": "i32"
+        },
+        "constants": {
+          "BLOCK_SIZE": 1024
+        },
+        "num_warps": 4,
+        "num_stages": 3,
+        "source_sha256": "5c312327b9b9bf2e367461a9f15234170db3a8829bb5b667ce66fc71d1e2b7d9",
+        "aligned_bf16_args": []
+      },
+      {
+        "target": "sm_103a",
+        "variant": "after",
+        "kernel": "fused_relu2",
+        "signature": {
+          "x_ptr": "*bf16",
+          "y_ptr": "*bf16",
+          "n_elements": "i32"
+        },
+        "constants": {
+          "BLOCK_SIZE": 1024
+        },
+        "num_warps": 4,
+        "num_stages": 3,
+        "source_sha256": "3811657c51e4f8270fa50f32ade3ae6a786beec1098c653d79e8912cc774fe7a",
+        "aligned_bf16_args": [
+          "x_ptr",
+          "y_ptr"
+        ]
+      },
+      {
+        "target": "sm_103a",
+        "variant": "before",
+        "kernel": "fused_add_rmsnorm",
+        "signature": {
+          "res_ptr": "*bf16",
+          "delta_ptr": "*bf16",
+          "w_ptr": "*bf16",
+          "h_out_ptr": "*bf16",
+          "y_ptr": "*bf16",
+          "rstd_ptr": "*fp32",
+          "n_rows": "i32",
+          "eps": "fp32"
+        },
+        "constants": {
+          "D": 1024,
+          "BLOCK_N": 1024,
+          "ROWS": 2
+        },
+        "num_warps": 4,
+        "num_stages": 3,
+        "source_sha256": "ffe90e0d91f3a60ccef33cf4ee306fa0b0b041086c7b1e29f67e1035c3d6c860",
+        "aligned_bf16_args": []
+      },
+      {
+        "target": "sm_103a",
+        "variant": "after",
+        "kernel": "fused_add_rmsnorm",
+        "signature": {
+          "res_ptr": "*bf16",
+          "delta_ptr": "*bf16",
+          "w_ptr": "*bf16",
+          "h_out_ptr": "*bf16",
+          "y_ptr": "*bf16",
+          "rstd_ptr": "*fp32",
+          "n_rows": "i32",
+          "eps": "fp32"
+        },
+        "constants": {
+          "D": 1024,
+          "BLOCK_N": 1024,
+          "ROWS": 2,
+          "inv_D": 0.0009765625
+        },
+        "num_warps": 4,
+        "num_stages": 3,
+        "source_sha256": "c82d6c26b1c1a5a70d8bf9dc5ff10f12d2ee14f9dfd93ae1e18f40ef70506ab0",
+        "aligned_bf16_args": [
+          "res_ptr",
+          "delta_ptr",
+          "w_ptr",
+          "h_out_ptr",
+          "y_ptr"
+        ]
+      }
+    ]
+  },
+  "solver_limits": {
+    "memory_mb": 512,
+    "timeout_ms_per_query": 2000
+  },
+  "autotune": [
+    {
+      "kernel": "fused_relu2",
+      "selected": [
+        1024,
+        4,
+        3
+      ],
+      "receipt": {
+        "target": "H200",
+        "architecture": "sm_90a",
+        "smem_limit_bytes": 233472,
+        "problem_bounds": {
+          "M": 1,
+          "N": [
+            1,
+            2147483647
+          ],
+          "K": 1
+        },
+        "certified_configs": [
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 3,
+              "num_warps": 4,
+              "dtype_bytes": 2
+            },
+            "status": "unsat",
+            "rules": [
+              "NONPOSITIVE_STAGES_OR_DTYPE",
+              "SMEM_OVERFLOW",
+              "TMA_K_UNALIGNED",
+              "TMA_N_UNALIGNED",
+              "BLOCK_M_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "UNSUPPORTED_NUM_WARPS",
+              "REGISTER_PRESSURE"
+            ],
+            "applicable": true
+          },
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 3,
+              "num_warps": 8,
+              "dtype_bytes": 2
+            },
+            "status": "unsat",
+            "rules": [
+              "NONPOSITIVE_STAGES_OR_DTYPE",
+              "SMEM_OVERFLOW",
+              "TMA_K_UNALIGNED",
+              "TMA_N_UNALIGNED",
+              "BLOCK_M_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "UNSUPPORTED_NUM_WARPS",
+              "REGISTER_PRESSURE"
+            ],
+            "applicable": true
+          },
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 512,
+              "BLOCK_K": 16,
+              "num_stages": 3,
+              "num_warps": 4,
+              "dtype_bytes": 2
+            },
+            "status": "unsat",
+            "rules": [
+              "NONPOSITIVE_STAGES_OR_DTYPE",
+              "SMEM_OVERFLOW",
+              "TMA_K_UNALIGNED",
+              "TMA_N_UNALIGNED",
+              "BLOCK_M_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "UNSUPPORTED_NUM_WARPS",
+              "REGISTER_PRESSURE"
+            ],
+            "applicable": true
+          }
+        ],
+        "rejected_configs": [
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 16,
+              "num_warps": 4,
+              "dtype_bytes": 2
+            },
+            "status": "sat",
+            "violations": [
+              "SMEM_OVERFLOW"
+            ],
+            "witness": {
+              "M": 1,
+              "N": 1073741824,
+              "K": 1,
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 16,
+              "num_warps": 4,
+              "dtype_bytes": 2,
+              "smem_bytes": 532480,
+              "smem_limit_bytes": 233472,
+              "tma_k_bytes": 32,
+              "tma_n_bytes": 2048,
+              "tma_k_remainder": 0,
+              "tma_n_remainder": 0,
+              "register_bytes_per_thread": 512,
+              "register_limit_bytes_per_thread": 1020
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kernel": "fused_add_rmsnorm",
+      "selected": [
+        1024,
+        4,
+        3
+      ],
+      "receipt": {
+        "target": "H200",
+        "architecture": "sm_90a",
+        "smem_limit_bytes": 233472,
+        "problem_bounds": {
+          "M": 1,
+          "N": 1024,
+          "K": 1
+        },
+        "certified_configs": [
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 3,
+              "num_warps": 4,
+              "dtype_bytes": 2
+            },
+            "status": "unsat",
+            "rules": [
+              "NONPOSITIVE_STAGES_OR_DTYPE",
+              "SMEM_OVERFLOW",
+              "TMA_K_UNALIGNED",
+              "TMA_N_UNALIGNED",
+              "BLOCK_M_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "UNSUPPORTED_NUM_WARPS",
+              "REGISTER_PRESSURE"
+            ],
+            "applicable": true
+          },
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 3,
+              "num_warps": 8,
+              "dtype_bytes": 2
+            },
+            "status": "unsat",
+            "rules": [
+              "NONPOSITIVE_STAGES_OR_DTYPE",
+              "SMEM_OVERFLOW",
+              "TMA_K_UNALIGNED",
+              "TMA_N_UNALIGNED",
+              "BLOCK_M_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "UNSUPPORTED_NUM_WARPS",
+              "REGISTER_PRESSURE"
+            ],
+            "applicable": true
+          },
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 512,
+              "BLOCK_K": 16,
+              "num_stages": 3,
+              "num_warps": 4,
+              "dtype_bytes": 2
+            },
+            "status": "unsat",
+            "rules": [
+              "NONPOSITIVE_STAGES_OR_DTYPE",
+              "SMEM_OVERFLOW",
+              "TMA_K_UNALIGNED",
+              "TMA_N_UNALIGNED",
+              "BLOCK_M_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "UNSUPPORTED_NUM_WARPS",
+              "REGISTER_PRESSURE"
+            ],
+            "applicable": false
+          }
+        ],
+        "rejected_configs": [
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 16,
+              "num_warps": 4,
+              "dtype_bytes": 2
+            },
+            "status": "sat",
+            "violations": [
+              "SMEM_OVERFLOW"
+            ],
+            "witness": {
+              "M": 1,
+              "N": 1024,
+              "K": 1,
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 16,
+              "num_warps": 4,
+              "dtype_bytes": 2,
+              "smem_bytes": 532480,
+              "smem_limit_bytes": 233472,
+              "tma_k_bytes": 32,
+              "tma_n_bytes": 2048,
+              "tma_k_remainder": 0,
+              "tma_n_remainder": 0,
+              "register_bytes_per_thread": 512,
+              "register_limit_bytes_per_thread": 1020
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kernel": "fused_relu2",
+      "selected": [
+        1024,
+        4,
+        3
+      ],
+      "receipt": {
+        "target": "B200",
+        "architecture": "sm_100a",
+        "smem_limit_bytes": 233472,
+        "problem_bounds": {
+          "M": 1,
+          "N": [
+            1,
+            2147483647
+          ],
+          "K": 1
+        },
+        "certified_configs": [
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 3,
+              "num_warps": 4,
+              "dtype_bytes": 2
+            },
+            "status": "unsat",
+            "rules": [
+              "NONPOSITIVE_STAGES_OR_DTYPE",
+              "SMEM_OVERFLOW",
+              "TMA_K_UNALIGNED",
+              "TMA_N_UNALIGNED",
+              "BLOCK_M_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "UNSUPPORTED_NUM_WARPS",
+              "REGISTER_PRESSURE"
+            ],
+            "applicable": true
+          },
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 3,
+              "num_warps": 8,
+              "dtype_bytes": 2
+            },
+            "status": "unsat",
+            "rules": [
+              "NONPOSITIVE_STAGES_OR_DTYPE",
+              "SMEM_OVERFLOW",
+              "TMA_K_UNALIGNED",
+              "TMA_N_UNALIGNED",
+              "BLOCK_M_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "UNSUPPORTED_NUM_WARPS",
+              "REGISTER_PRESSURE"
+            ],
+            "applicable": true
+          },
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 512,
+              "BLOCK_K": 16,
+              "num_stages": 3,
+              "num_warps": 4,
+              "dtype_bytes": 2
+            },
+            "status": "unsat",
+            "rules": [
+              "NONPOSITIVE_STAGES_OR_DTYPE",
+              "SMEM_OVERFLOW",
+              "TMA_K_UNALIGNED",
+              "TMA_N_UNALIGNED",
+              "BLOCK_M_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "UNSUPPORTED_NUM_WARPS",
+              "REGISTER_PRESSURE"
+            ],
+            "applicable": true
+          }
+        ],
+        "rejected_configs": [
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 16,
+              "num_warps": 4,
+              "dtype_bytes": 2
+            },
+            "status": "sat",
+            "violations": [
+              "SMEM_OVERFLOW"
+            ],
+            "witness": {
+              "M": 1,
+              "N": 1073741824,
+              "K": 1,
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 16,
+              "num_warps": 4,
+              "dtype_bytes": 2,
+              "smem_bytes": 532480,
+              "smem_limit_bytes": 233472,
+              "tma_k_bytes": 32,
+              "tma_n_bytes": 2048,
+              "tma_k_remainder": 0,
+              "tma_n_remainder": 0,
+              "register_bytes_per_thread": 512,
+              "register_limit_bytes_per_thread": 1020
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kernel": "fused_add_rmsnorm",
+      "selected": [
+        1024,
+        4,
+        3
+      ],
+      "receipt": {
+        "target": "B200",
+        "architecture": "sm_100a",
+        "smem_limit_bytes": 233472,
+        "problem_bounds": {
+          "M": 1,
+          "N": 1024,
+          "K": 1
+        },
+        "certified_configs": [
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 3,
+              "num_warps": 4,
+              "dtype_bytes": 2
+            },
+            "status": "unsat",
+            "rules": [
+              "NONPOSITIVE_STAGES_OR_DTYPE",
+              "SMEM_OVERFLOW",
+              "TMA_K_UNALIGNED",
+              "TMA_N_UNALIGNED",
+              "BLOCK_M_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "UNSUPPORTED_NUM_WARPS",
+              "REGISTER_PRESSURE"
+            ],
+            "applicable": true
+          },
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 3,
+              "num_warps": 8,
+              "dtype_bytes": 2
+            },
+            "status": "unsat",
+            "rules": [
+              "NONPOSITIVE_STAGES_OR_DTYPE",
+              "SMEM_OVERFLOW",
+              "TMA_K_UNALIGNED",
+              "TMA_N_UNALIGNED",
+              "BLOCK_M_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "UNSUPPORTED_NUM_WARPS",
+              "REGISTER_PRESSURE"
+            ],
+            "applicable": true
+          },
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 512,
+              "BLOCK_K": 16,
+              "num_stages": 3,
+              "num_warps": 4,
+              "dtype_bytes": 2
+            },
+            "status": "unsat",
+            "rules": [
+              "NONPOSITIVE_STAGES_OR_DTYPE",
+              "SMEM_OVERFLOW",
+              "TMA_K_UNALIGNED",
+              "TMA_N_UNALIGNED",
+              "BLOCK_M_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "UNSUPPORTED_NUM_WARPS",
+              "REGISTER_PRESSURE"
+            ],
+            "applicable": false
+          }
+        ],
+        "rejected_configs": [
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 16,
+              "num_warps": 4,
+              "dtype_bytes": 2
+            },
+            "status": "sat",
+            "violations": [
+              "SMEM_OVERFLOW"
+            ],
+            "witness": {
+              "M": 1,
+              "N": 1024,
+              "K": 1,
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 16,
+              "num_warps": 4,
+              "dtype_bytes": 2,
+              "smem_bytes": 532480,
+              "smem_limit_bytes": 233472,
+              "tma_k_bytes": 32,
+              "tma_n_bytes": 2048,
+              "tma_k_remainder": 0,
+              "tma_n_remainder": 0,
+              "register_bytes_per_thread": 512,
+              "register_limit_bytes_per_thread": 1020
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kernel": "fused_relu2",
+      "selected": [
+        1024,
+        4,
+        3
+      ],
+      "receipt": {
+        "target": "B300",
+        "architecture": "sm_103a",
+        "smem_limit_bytes": 233472,
+        "problem_bounds": {
+          "M": 1,
+          "N": [
+            1,
+            2147483647
+          ],
+          "K": 1
+        },
+        "certified_configs": [
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 3,
+              "num_warps": 4,
+              "dtype_bytes": 2
+            },
+            "status": "unsat",
+            "rules": [
+              "NONPOSITIVE_STAGES_OR_DTYPE",
+              "SMEM_OVERFLOW",
+              "TMA_K_UNALIGNED",
+              "TMA_N_UNALIGNED",
+              "BLOCK_M_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "UNSUPPORTED_NUM_WARPS",
+              "REGISTER_PRESSURE"
+            ],
+            "applicable": true
+          },
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 3,
+              "num_warps": 8,
+              "dtype_bytes": 2
+            },
+            "status": "unsat",
+            "rules": [
+              "NONPOSITIVE_STAGES_OR_DTYPE",
+              "SMEM_OVERFLOW",
+              "TMA_K_UNALIGNED",
+              "TMA_N_UNALIGNED",
+              "BLOCK_M_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "UNSUPPORTED_NUM_WARPS",
+              "REGISTER_PRESSURE"
+            ],
+            "applicable": true
+          },
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 512,
+              "BLOCK_K": 16,
+              "num_stages": 3,
+              "num_warps": 4,
+              "dtype_bytes": 2
+            },
+            "status": "unsat",
+            "rules": [
+              "NONPOSITIVE_STAGES_OR_DTYPE",
+              "SMEM_OVERFLOW",
+              "TMA_K_UNALIGNED",
+              "TMA_N_UNALIGNED",
+              "BLOCK_M_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "UNSUPPORTED_NUM_WARPS",
+              "REGISTER_PRESSURE"
+            ],
+            "applicable": true
+          }
+        ],
+        "rejected_configs": [
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 16,
+              "num_warps": 4,
+              "dtype_bytes": 2
+            },
+            "status": "sat",
+            "violations": [
+              "SMEM_OVERFLOW"
+            ],
+            "witness": {
+              "M": 1,
+              "N": 1073741824,
+              "K": 1,
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 16,
+              "num_warps": 4,
+              "dtype_bytes": 2,
+              "smem_bytes": 532480,
+              "smem_limit_bytes": 233472,
+              "tma_k_bytes": 32,
+              "tma_n_bytes": 2048,
+              "tma_k_remainder": 0,
+              "tma_n_remainder": 0,
+              "register_bytes_per_thread": 512,
+              "register_limit_bytes_per_thread": 1020
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kernel": "fused_add_rmsnorm",
+      "selected": [
+        1024,
+        4,
+        3
+      ],
+      "receipt": {
+        "target": "B300",
+        "architecture": "sm_103a",
+        "smem_limit_bytes": 233472,
+        "problem_bounds": {
+          "M": 1,
+          "N": 1024,
+          "K": 1
+        },
+        "certified_configs": [
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 3,
+              "num_warps": 4,
+              "dtype_bytes": 2
+            },
+            "status": "unsat",
+            "rules": [
+              "NONPOSITIVE_STAGES_OR_DTYPE",
+              "SMEM_OVERFLOW",
+              "TMA_K_UNALIGNED",
+              "TMA_N_UNALIGNED",
+              "BLOCK_M_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "UNSUPPORTED_NUM_WARPS",
+              "REGISTER_PRESSURE"
+            ],
+            "applicable": true
+          },
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 3,
+              "num_warps": 8,
+              "dtype_bytes": 2
+            },
+            "status": "unsat",
+            "rules": [
+              "NONPOSITIVE_STAGES_OR_DTYPE",
+              "SMEM_OVERFLOW",
+              "TMA_K_UNALIGNED",
+              "TMA_N_UNALIGNED",
+              "BLOCK_M_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "UNSUPPORTED_NUM_WARPS",
+              "REGISTER_PRESSURE"
+            ],
+            "applicable": true
+          },
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 512,
+              "BLOCK_K": 16,
+              "num_stages": 3,
+              "num_warps": 4,
+              "dtype_bytes": 2
+            },
+            "status": "unsat",
+            "rules": [
+              "NONPOSITIVE_STAGES_OR_DTYPE",
+              "SMEM_OVERFLOW",
+              "TMA_K_UNALIGNED",
+              "TMA_N_UNALIGNED",
+              "BLOCK_M_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_N_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "BLOCK_K_NOT_POWER_OF_TWO_OR_BELOW_16",
+              "UNSUPPORTED_NUM_WARPS",
+              "REGISTER_PRESSURE"
+            ],
+            "applicable": false
+          }
+        ],
+        "rejected_configs": [
+          {
+            "config": {
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 16,
+              "num_warps": 4,
+              "dtype_bytes": 2
+            },
+            "status": "sat",
+            "violations": [
+              "SMEM_OVERFLOW"
+            ],
+            "witness": {
+              "M": 1,
+              "N": 1024,
+              "K": 1,
+              "BLOCK_M": 16,
+              "BLOCK_N": 1024,
+              "BLOCK_K": 16,
+              "num_stages": 16,
+              "num_warps": 4,
+              "dtype_bytes": 2,
+              "smem_bytes": 532480,
+              "smem_limit_bytes": 233472,
+              "tma_k_bytes": 32,
+              "tma_n_bytes": 2048,
+              "tma_k_remainder": 0,
+              "tma_n_remainder": 0,
+              "register_bytes_per_thread": 512,
+              "register_limit_bytes_per_thread": 1020
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "address_proofs": [
+    {
+      "status": "unsat",
+      "block_size": 1024,
+      "n_elements": null,
+      "broken_tail_mask": false,
+      "witness": null
+    },
+    {
+      "status": "unsat",
+      "block_size": 1024,
+      "n_elements": 1,
+      "broken_tail_mask": false,
+      "witness": null
+    },
+    {
+      "status": "unsat",
+      "block_size": 1024,
+      "n_elements": 7,
+      "broken_tail_mask": false,
+      "witness": null
+    },
+    {
+      "status": "unsat",
+      "block_size": 1024,
+      "n_elements": 15,
+      "broken_tail_mask": false,
+      "witness": null
+    },
+    {
+      "status": "unsat",
+      "block_size": 1024,
+      "n_elements": 1031,
+      "broken_tail_mask": false,
+      "witness": null
+    },
+    {
+      "status": "sat",
+      "block_size": 1024,
+      "n_elements": 1031,
+      "broken_tail_mask": true,
+      "witness": {
+        "n_elements": 1031,
+        "byte": 2062,
+        "element": 1031,
+        "vector_end": 1024,
+        "output_base": 0
+      }
+    }
+  ],
+  "rmsnorm_address_proof": {
+    "status": "unsat",
+    "witness": null
+  },
+  "pairs": [
+    {
+      "target": "sm_90a",
+      "kernel": "fused_relu2",
+      "before": {
+        "path": "ptx_vectorize_ab/sm_90a__fused_relu2__before.ptx",
+        "sha256": "0323b066f9144095729554cdd948a413efe23a91ec5cffa6535001e5c34b3360",
+        "metrics": {
+          "scalar_loads": 16,
+          "wide_loads": 0,
+          "scalar_stores": 16,
+          "wide_stores": 0,
+          "div_rn": 0,
+          "div_full": 0,
+          "instructions": 219,
+          "global_opcodes": {
+            "ld.global.b16": 16,
+            "st.global.b16": 16
+          }
+        },
+        "findings": []
+      },
+      "after": {
+        "path": "ptx_vectorize_ab/sm_90a__fused_relu2__after.ptx",
+        "sha256": "d37b07dbcdfdb79db512d49f3eecc6cb8a19e4bca88d7c0608bf686adb7a421e",
+        "metrics": {
+          "scalar_loads": 1,
+          "wide_loads": 1,
+          "scalar_stores": 1,
+          "wide_stores": 1,
+          "div_rn": 0,
+          "div_full": 0,
+          "instructions": 93,
+          "global_opcodes": {
+            "ld.global.b16": 1,
+            "ld.global.v4.b32": 1,
+            "st.global.b16": 1,
+            "st.global.v4.b32": 1
+          }
+        },
+        "findings": []
+      },
+      "new_findings": [],
+      "instructions_saved": 126,
+      "passed": true
+    },
+    {
+      "target": "sm_90a",
+      "kernel": "fused_add_rmsnorm",
+      "before": {
+        "path": "ptx_vectorize_ab/sm_90a__fused_add_rmsnorm__before.ptx",
+        "sha256": "bd7eff84c29fb2564f80184692d4c580866a14e39b18d197a07ae002fdb2c7d8",
+        "metrics": {
+          "scalar_loads": 40,
+          "wide_loads": 0,
+          "scalar_stores": 32,
+          "wide_stores": 0,
+          "div_rn": 0,
+          "div_full": 2,
+          "instructions": 515,
+          "global_opcodes": {
+            "ld.global.L1::evict_first.L2::cache_hint.b16": 32,
+            "ld.global.b16": 8,
+            "st.global.L1::evict_first.L2::cache_hint.b16": 32,
+            "st.global.b32": 1
+          }
+        },
+        "findings": []
+      },
+      "after": {
+        "path": "ptx_vectorize_ab/sm_90a__fused_add_rmsnorm__after.ptx",
+        "sha256": "0f7f5f15ae6af434aaa840f0a929930569024336f1b611cd14e43732bd03f4c8",
+        "metrics": {
+          "scalar_loads": 0,
+          "wide_loads": 5,
+          "scalar_stores": 0,
+          "wide_stores": 4,
+          "div_rn": 0,
+          "div_full": 0,
+          "instructions": 244,
+          "global_opcodes": {
+            "ld.global.L1::evict_first.L2::cache_hint.v4.b32": 4,
+            "ld.global.v4.b32": 1,
+            "st.global.L1::evict_first.L2::cache_hint.v4.b32": 4,
+            "st.global.b32": 1
+          }
+        },
+        "findings": []
+      },
+      "new_findings": [],
+      "instructions_saved": 271,
+      "passed": true
+    },
+    {
+      "target": "sm_100a",
+      "kernel": "fused_relu2",
+      "before": {
+        "path": "ptx_vectorize_ab/sm_100a__fused_relu2__before.ptx",
+        "sha256": "86b999e14809e2989608e4d7a307e16f7e486e6cd939f7ffd66c1234b5fcf61f",
+        "metrics": {
+          "scalar_loads": 16,
+          "wide_loads": 0,
+          "scalar_stores": 16,
+          "wide_stores": 0,
+          "div_rn": 0,
+          "div_full": 0,
+          "instructions": 219,
+          "global_opcodes": {
+            "ld.global.b16": 16,
+            "st.global.b16": 16
+          }
+        },
+        "findings": []
+      },
+      "after": {
+        "path": "ptx_vectorize_ab/sm_100a__fused_relu2__after.ptx",
+        "sha256": "624b6400d0fa20543dea79b0cadb26885af738c4dcc3c66f534b050974364b85",
+        "metrics": {
+          "scalar_loads": 1,
+          "wide_loads": 1,
+          "scalar_stores": 1,
+          "wide_stores": 1,
+          "div_rn": 0,
+          "div_full": 0,
+          "instructions": 97,
+          "global_opcodes": {
+            "ld.global.b16": 1,
+            "ld.global.v4.b32": 1,
+            "st.global.b16": 1,
+            "st.global.v4.b32": 1
+          }
+        },
+        "findings": []
+      },
+      "new_findings": [],
+      "instructions_saved": 122,
+      "passed": true
+    },
+    {
+      "target": "sm_100a",
+      "kernel": "fused_add_rmsnorm",
+      "before": {
+        "path": "ptx_vectorize_ab/sm_100a__fused_add_rmsnorm__before.ptx",
+        "sha256": "43d259912917c016ce30983bf6fe693ae39f4d89c9b3503e0478ed5ecf16d79d",
+        "metrics": {
+          "scalar_loads": 40,
+          "wide_loads": 0,
+          "scalar_stores": 32,
+          "wide_stores": 0,
+          "div_rn": 0,
+          "div_full": 2,
+          "instructions": 515,
+          "global_opcodes": {
+            "ld.global.L1::evict_first.L2::cache_hint.b16": 32,
+            "ld.global.b16": 8,
+            "st.global.L1::evict_first.L2::cache_hint.b16": 32,
+            "st.global.b32": 1
+          }
+        },
+        "findings": []
+      },
+      "after": {
+        "path": "ptx_vectorize_ab/sm_100a__fused_add_rmsnorm__after.ptx",
+        "sha256": "3194467002036f6aa1be88ba08c07685122472e7c64cfe6ade0079a04f20d3bb",
+        "metrics": {
+          "scalar_loads": 0,
+          "wide_loads": 5,
+          "scalar_stores": 0,
+          "wide_stores": 4,
+          "div_rn": 0,
+          "div_full": 0,
+          "instructions": 244,
+          "global_opcodes": {
+            "ld.global.L1::evict_first.L2::cache_hint.v4.b32": 4,
+            "ld.global.v4.b32": 1,
+            "st.global.L1::evict_first.L2::cache_hint.v4.b32": 4,
+            "st.global.b32": 1
+          }
+        },
+        "findings": []
+      },
+      "new_findings": [],
+      "instructions_saved": 271,
+      "passed": true
+    },
+    {
+      "target": "sm_103a",
+      "kernel": "fused_relu2",
+      "before": {
+        "path": "ptx_vectorize_ab/sm_103a__fused_relu2__before.ptx",
+        "sha256": "65603b56ba2fff97a5c5a74a0ca57e8298ebff35cb27a2334b8d9d19826f4d8a",
+        "metrics": {
+          "scalar_loads": 16,
+          "wide_loads": 0,
+          "scalar_stores": 16,
+          "wide_stores": 0,
+          "div_rn": 0,
+          "div_full": 0,
+          "instructions": 219,
+          "global_opcodes": {
+            "ld.global.b16": 16,
+            "st.global.b16": 16
+          }
+        },
+        "findings": []
+      },
+      "after": {
+        "path": "ptx_vectorize_ab/sm_103a__fused_relu2__after.ptx",
+        "sha256": "adf3d87d7f75a258329de09bbe56e66430dd964753f9b4dbfe1ee4d362f2e060",
+        "metrics": {
+          "scalar_loads": 1,
+          "wide_loads": 1,
+          "scalar_stores": 1,
+          "wide_stores": 1,
+          "div_rn": 0,
+          "div_full": 0,
+          "instructions": 97,
+          "global_opcodes": {
+            "ld.global.b16": 1,
+            "ld.global.v4.b32": 1,
+            "st.global.b16": 1,
+            "st.global.v4.b32": 1
+          }
+        },
+        "findings": []
+      },
+      "new_findings": [],
+      "instructions_saved": 122,
+      "passed": true
+    },
+    {
+      "target": "sm_103a",
+      "kernel": "fused_add_rmsnorm",
+      "before": {
+        "path": "ptx_vectorize_ab/sm_103a__fused_add_rmsnorm__before.ptx",
+        "sha256": "583b833e1318a883ee5987baeea1b3795a8dd1afaf2d61fea7987d35f37679ca",
+        "metrics": {
+          "scalar_loads": 40,
+          "wide_loads": 0,
+          "scalar_stores": 32,
+          "wide_stores": 0,
+          "div_rn": 0,
+          "div_full": 2,
+          "instructions": 515,
+          "global_opcodes": {
+            "ld.global.L1::evict_first.L2::cache_hint.b16": 32,
+            "ld.global.b16": 8,
+            "st.global.L1::evict_first.L2::cache_hint.b16": 32,
+            "st.global.b32": 1
+          }
+        },
+        "findings": []
+      },
+      "after": {
+        "path": "ptx_vectorize_ab/sm_103a__fused_add_rmsnorm__after.ptx",
+        "sha256": "5590f56a4d7b0148eb903012748eb45387c9eaa17c045da11842e22b8a739ee5",
+        "metrics": {
+          "scalar_loads": 0,
+          "wide_loads": 5,
+          "scalar_stores": 0,
+          "wide_stores": 4,
+          "div_rn": 0,
+          "div_full": 0,
+          "instructions": 244,
+          "global_opcodes": {
+            "ld.global.L1::evict_first.L2::cache_hint.v4.b32": 4,
+            "ld.global.v4.b32": 1,
+            "st.global.L1::evict_first.L2::cache_hint.v4.b32": 4,
+            "st.global.b32": 1
+          }
+        },
+        "findings": []
+      },
+      "new_findings": [],
+      "instructions_saved": 271,
+      "passed": true
+    }
+  ]
+}

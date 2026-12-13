@@ -1,0 +1,261 @@
+{
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.34.0",
+    "build": "Build completed successfully (5 jobs).",
+    "sorry_ax": 0,
+    "custom_axioms": 0,
+    "axioms_by_theorem": {
+      "max_neg_consensus_iff_all_equal": [
+        "propext",
+        "Quot.sound"
+      ],
+      "coordinated_refusal_no_hang": [
+        "propext",
+        "Quot.sound"
+      ],
+      "no_read_before_publish": [
+        "propext"
+      ],
+      "no_overwrite_before_retire": [
+        "propext"
+      ],
+      "reservation_within_capacity": [
+        "propext"
+      ],
+      "token_conservation": [
+        "propext",
+        "Quot.sound"
+      ],
+      "local_flush_insufficient": []
+    }
+  },
+  "model": {
+    "sender": 0,
+    "receiver": 1,
+    "slot": 0,
+    "generations": [
+      0,
+      1
+    ],
+    "ticks": [
+      0,
+      23
+    ],
+    "absent_event_or_padding": -1,
+    "handle_by_wire_position": [
+      {
+        "token": 0,
+        "expert": 0,
+        "weight": 2
+      },
+      {
+        "token": 0,
+        "expert": 1,
+        "weight": 3
+      },
+      null
+    ]
+  },
+  "scenarios": {
+    "synchronized": {
+      "DEEPEP_MISSING_SIGNAL": {
+        "status": "unsat"
+      },
+      "DEEPEP_EARLY_SLOT_REUSE": {
+        "status": "unsat"
+      },
+      "DEEPEP_SPLIT_BRAIN_CAPACITY_REFUSAL": {
+        "status": "unsat"
+      },
+      "DEEPEP_TOKEN_CONSERVATION_MISMATCH": {
+        "status": "unsat"
+      }
+    },
+    "coordinated_refusal": {
+      "DEEPEP_MISSING_SIGNAL": {
+        "status": "unsat"
+      },
+      "DEEPEP_EARLY_SLOT_REUSE": {
+        "status": "unsat"
+      },
+      "DEEPEP_SPLIT_BRAIN_CAPACITY_REFUSAL": {
+        "status": "unsat"
+      },
+      "DEEPEP_TOKEN_CONSERVATION_MISMATCH": {
+        "status": "unsat"
+      }
+    },
+    "DEEPEP_MISSING_SIGNAL": {
+      "DEEPEP_MISSING_SIGNAL": {
+        "status": "sat",
+        "witness": {
+          "r0_capacity_ok": 1,
+          "r1_capacity_ok": 1,
+          "g0_received_0": 0,
+          "g0_received_1": 1,
+          "g0_received_2": -1,
+          "g0_recombined_0": 1,
+          "g0_recombined_1": 0,
+          "r0_vote": 0,
+          "r0_enter": 1,
+          "r1_vote": 0,
+          "r1_enter": 1,
+          "g0_reserve": 2,
+          "g0_publish": 5,
+          "g0_local_flush": 3,
+          "g0_signal": -1,
+          "g0_acquire": -1,
+          "g0_read": 4,
+          "g0_combine": 5,
+          "g0_retire": 6,
+          "g1_reserve": 7,
+          "g1_publish": 8,
+          "g1_local_flush": -1,
+          "g1_signal": 9,
+          "g1_acquire": 10,
+          "g1_read": 11,
+          "g1_combine": 12,
+          "g1_retire": 13
+        }
+      },
+      "DEEPEP_EARLY_SLOT_REUSE": {
+        "status": "unsat"
+      },
+      "DEEPEP_SPLIT_BRAIN_CAPACITY_REFUSAL": {
+        "status": "unsat"
+      },
+      "DEEPEP_TOKEN_CONSERVATION_MISMATCH": {
+        "status": "unsat"
+      }
+    },
+    "DEEPEP_EARLY_SLOT_REUSE": {
+      "DEEPEP_MISSING_SIGNAL": {
+        "status": "unsat"
+      },
+      "DEEPEP_EARLY_SLOT_REUSE": {
+        "status": "sat",
+        "witness": {
+          "r0_capacity_ok": 1,
+          "r1_capacity_ok": 1,
+          "g0_received_0": 0,
+          "g0_received_1": 1,
+          "g0_received_2": -1,
+          "g0_recombined_0": 1,
+          "g0_recombined_1": 0,
+          "r0_vote": 0,
+          "r0_enter": 1,
+          "r1_vote": 0,
+          "r1_enter": 1,
+          "g0_reserve": 2,
+          "g0_publish": 3,
+          "g0_local_flush": -1,
+          "g0_signal": 4,
+          "g0_acquire": 5,
+          "g0_read": 6,
+          "g0_combine": 7,
+          "g0_retire": 8,
+          "g1_reserve": 3,
+          "g1_publish": 4,
+          "g1_local_flush": -1,
+          "g1_signal": 5,
+          "g1_acquire": 6,
+          "g1_read": 7,
+          "g1_combine": 8,
+          "g1_retire": 9
+        }
+      },
+      "DEEPEP_SPLIT_BRAIN_CAPACITY_REFUSAL": {
+        "status": "unsat"
+      },
+      "DEEPEP_TOKEN_CONSERVATION_MISMATCH": {
+        "status": "unsat"
+      }
+    },
+    "DEEPEP_SPLIT_BRAIN_CAPACITY_REFUSAL": {
+      "DEEPEP_MISSING_SIGNAL": {
+        "status": "unsat"
+      },
+      "DEEPEP_EARLY_SLOT_REUSE": {
+        "status": "unsat"
+      },
+      "DEEPEP_SPLIT_BRAIN_CAPACITY_REFUSAL": {
+        "status": "sat",
+        "witness": {
+          "r0_capacity_ok": 1,
+          "r1_capacity_ok": 0,
+          "g0_received_0": -1,
+          "g0_received_1": -1,
+          "g0_received_2": -1,
+          "g0_recombined_0": -1,
+          "g0_recombined_1": -1,
+          "r0_vote": 0,
+          "r0_enter": 1,
+          "r1_vote": 0,
+          "r1_enter": -1,
+          "g0_reserve": -1,
+          "g0_publish": -1,
+          "g0_local_flush": -1,
+          "g0_signal": -1,
+          "g0_acquire": -1,
+          "g0_read": -1,
+          "g0_combine": -1,
+          "g0_retire": -1,
+          "g1_reserve": -1,
+          "g1_publish": -1,
+          "g1_local_flush": -1,
+          "g1_signal": -1,
+          "g1_acquire": -1,
+          "g1_read": -1,
+          "g1_combine": -1,
+          "g1_retire": -1
+        }
+      },
+      "DEEPEP_TOKEN_CONSERVATION_MISMATCH": {
+        "status": "unsat"
+      }
+    },
+    "DEEPEP_TOKEN_CONSERVATION_MISMATCH": {
+      "DEEPEP_MISSING_SIGNAL": {
+        "status": "unsat"
+      },
+      "DEEPEP_EARLY_SLOT_REUSE": {
+        "status": "unsat"
+      },
+      "DEEPEP_SPLIT_BRAIN_CAPACITY_REFUSAL": {
+        "status": "unsat"
+      },
+      "DEEPEP_TOKEN_CONSERVATION_MISMATCH": {
+        "status": "sat",
+        "witness": {
+          "r0_capacity_ok": 1,
+          "r1_capacity_ok": 1,
+          "g0_received_0": 0,
+          "g0_received_1": 1,
+          "g0_received_2": -1,
+          "g0_recombined_0": 0,
+          "g0_recombined_1": 0,
+          "r0_vote": 0,
+          "r0_enter": 1,
+          "r1_vote": 0,
+          "r1_enter": 1,
+          "g0_reserve": 2,
+          "g0_publish": 3,
+          "g0_local_flush": -1,
+          "g0_signal": 4,
+          "g0_acquire": 5,
+          "g0_read": 6,
+          "g0_combine": 7,
+          "g0_retire": 8,
+          "g1_reserve": 9,
+          "g1_publish": 10,
+          "g1_local_flush": -1,
+          "g1_signal": 11,
+          "g1_acquire": 12,
+          "g1_read": 13,
+          "g1_combine": 14,
+          "g1_retire": 15
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+name = "halo-certs"
+defaultTargets = ["HaloSpec", "HaloCerts", "FrozenSpecs"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "HaloSpec"
+
+[[lean_lib]]
+name = "HaloCerts"
+
+[[lean_lib]]
+name = "FrozenSpecs"

@@ -1,0 +1,15 @@
+name = "deepep"
+defaultTargets = ["DeepEPSpec", "DeepEP", "FrozenSpecs"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "DeepEPSpec"
+
+[[lean_lib]]
+name = "DeepEP"
+
+[[lean_lib]]
+name = "FrozenSpecs"
